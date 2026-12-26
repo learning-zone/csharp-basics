@@ -62,19 +62,91 @@ Focus: Architecture, scalability, performance, and deployment strategies.
 
 <br>
 
-## Q. What is object-oriented programming?
+## Q. What is object-oriented programming in C#?
 
-Object-oriented programming (OOP) in C# is a programming paradigm based on the concept of "objects", which are instances of classes. OOP enables developers to structure software in a modular way by organizing code into reusable components.
+**Object-Oriented Programming (OOP)** in C# is a programming paradigm that organizes code into **objects** and **classes**, making applications easier to develop, maintain, reuse, and scale. C# is a fully object-oriented language and supports that four core OOP principles: **Encapsulation**, **Abstraction**, **Inheritance** and **Polymorphism**. 
 
 **Key principles:**
 
-* **Encapsulation**: Bundles data and methods that operate on the data into a single unit called a class, and restricts direct access to some of the object\'s components.
+**1. Encapsulation (Data Hiding)** 
 
-* **Inheritance**: Allows a class to inherit members (fields, methods, properties) from another class, promoting code reuse.
+Bundles data and methods that operate on the data into a single unit called a class, and restricts direct access to some of the object\'s components. C# uses Access Modifiers to control access to object members and Properties to shield private variables.
 
-* **Polymorphism**: Enables objects to be treated as instances of their parent class rather than their actual class, allowing for flexible and interchangeable code.
+```cs
+public class Employee
+{
+    private decimal _salary; // Private field cannot be accessed directly outside
 
-* **Abstraction**: Hides complex implementation details and exposes only the necessary features of an object.
+    public decimal Salary // Public property acts as a guard
+    {
+        get => _salary;
+        set => _salary = value > 0 ? value : 0; // Validation logic
+    }
+}
+```
+
+- **Key C# Keywords**: `public`, `private`, `protected`, `internal`, `get`, `set`.
+
+**2. Inheritance (Code Reuse)** 
+
+Allows a class to inherit members (fields, methods, properties) from another class, promoting code reuse. C# allows a child class to inherit fields, properties, and methods from a single parent class using the `:` syntax.
+
+```cs
+public class User 
+{ 
+    public string Username { get; set; } 
+}
+
+// Admin inherits everything from User and adds a new field
+public class Admin : User 
+{ 
+    public string AdminToken { get; set; } 
+}
+```
+
+- **Key C# Keywords**: `base` (used to call parent constructor or parent methods).
+
+**3. Polymorphism (Multi-Form Behaviors)**
+
+Enables objects to be treated as instances of their parent class rather than their actual class, allowing for flexible and interchangeable code. C# supports Runtime Polymorphism via method overriding and Compile-time Polymorphism via method overloading.
+
+```cs
+public class Printer
+{
+    // Method Overloading (Compile-time)
+    public void Print(string text) => Console.WriteLine(text);
+    public int Print(int number) => number;
+
+    // Method Overriding preparation (Runtime)
+    public virtual void GetStatus() => Console.WriteLine("Online");
+}
+
+public class AdvancedPrinter : Printer
+{
+    // Overriding parent behavior
+    public override void GetStatus() => Console.WriteLine("Online: Toner 80%");
+}
+```
+
+- **Key C# Keywords**: `virtual`, `override`, `new` (to hide base members).
+
+**4. Abstraction (Hiding Complexity)**
+
+Hides complex implementation details and exposes only the necessary features of an object. C# hides complex internal mechanics by using Interfaces (pure structural design templates) and Abstract Classes (partial object structures)
+
+```cs
+public interface ISmartDevice
+{
+    void TurnOn(); // No implementation details allowed here
+}
+
+public class Smartphone : ISmartDevice
+{
+    public void TurnOn() => Console.WriteLine("Screen booting up...");
+}
+```
+
+- **Key C# Keywords**: `interface`, `abstract`.
 
 <div align="right">
     <b><a href="#table-of-contents">↥ back to top</a></b>
@@ -82,211 +154,380 @@ Object-oriented programming (OOP) in C# is a programming paradigm based on the c
 
 ## Q. What is a constructor in C# and what are its different types?
 
-A **constructor** is a special method that is automatically called when an object is instantiated. It initializes the object\'s state. Constructors have the same name as the class and no return type.
+A **constructor** is a special method that is automatically called when an object of a class is created. Its primary purpose is to initialize the object\'s state (**fields/properties**). A constructor has the same name as the class and does not have a return type.
 
-**Types of constructors in C# (.NET 10 / C# 14):**
+**Types of Constructors**
 
 **1. Default (Parameterless) Constructor:**
 
-Automatically provided by the compiler if no constructor is defined.
+A constructor that accepts no parameters. It initializes all internal fields to their default values (e.g., integers to `0`, booleans to `false`, references to `null`).
+
+**Example:**
 
 ```cs
-public class Person
-{
-    public string Name { get; set; }
-    public int Age { get; set; }
-}
+using System;
 
-var p = new Person(); // default constructor
+namespace CarApplication
+{
+    // 1. Define the class structure here
+    public class Car
+    {
+        public string Model { get; set; }
+
+        // Default Constructor
+        public Car()
+        {
+            Model = "Unknown";
+        }
+
+        // Overriding ToString tells Console.WriteLine exactly what to print
+        public override string ToString()
+        {
+            return $"Car Model: {Model}";
+        }
+    }
+
+    // 2. Put executable code inside a Program class / Main method
+    public class Program
+    {
+        public static void Main(string[] args)
+        {
+            Car c = new Car(); // Triggers the default constructor
+            
+            Console.WriteLine(c); // Output: Car Model: Unknown
+        }
+    }
+}
 ```
 
 **2. Parameterized Constructor:**
 
-```cs
-public class Person
-{
-    public string Name { get; set; }
-    public int Age { get; set; }
+A constructor that accepts arguments. This allows you to pass specific data values to the object at the exact moment you create it.
 
-    public Person(string name, int age)
+**Example:**
+
+```cs
+using System;
+
+namespace CarApplication
+{
+    public class Car
     {
-        Name = name;
-        Age = age;
+        public string Model { get; set; }
+
+        // Parameterized Constructor
+        public Car(string modelName)
+        {
+            Model = modelName;
+        }
+
+        // Overriding ToString tells Console.WriteLine exactly what to print
+        public override string ToString()
+        {
+            return $"Car Model: {Model}";
+        }
+    }
+
+    public class Program
+    {
+        public static void Main(string[] args)
+        {
+            // Triggers the parameterized constructor, NOT default
+            Car c = new Car("Sedan"); 
+            
+            // The actual console output will match your passed argument
+            Console.WriteLine(c); // Actual Output: Car Model: Sedan
+        }
     }
 }
-
-var p = new Person("Pradeep", 30);
 ```
 
-**3. Primary Constructor (C# 12+):**
+**3. Copy Constructor:**
 
-Parameters declared directly on the class — concise and idiomatic in .NET 8+.
+C# does not have a native copy constructor keyword, but you create this pattern by passing an instance of the same class as a parameter to duplicate its data into a new instance.
+
+**Example:**
 
 ```cs
-public class Employee(string name, int id)
-{
-    public string Name { get; } = name;
-    public int Id { get; } = id;
-    public override string ToString() => $"{Id}: {Name}";
-}
+using System;
 
-var emp = new Employee("Pradeep", 101);
-Console.WriteLine(emp); // Output: 101: Pradeep
+namespace CarApplication
+{
+    public class Car
+    {
+        public string Model { get; set; }
+
+        // 1. Parameterized Constructor (Needed to create the initial car1 object)
+        public Car(string model)
+        {
+            Model = model;
+        }
+
+        // 2. Your Copy Constructor (Duplicates data from car1 into car2)
+        public Car(Car standardCar)
+        {
+            Model = standardCar.Model;
+        }
+    }
+
+    public class Program
+    {
+        public static void Main(string[] args)
+        {
+            // Triggers the Parameterized Constructor
+            Car car1 = new Car("SUV");
+            
+            // Triggers your Copy Constructor
+            Car car2 = new Car(car1); 
+
+            // Verify both objects hold the same data independently
+            Console.WriteLine($"car1 model: {car1.Model}"); // Output: SUV
+            Console.WriteLine($"car2 model: {car2.Model}"); // Output: SUV
+        }
+    }
+}
 ```
 
-**4. Copy Constructor:**
+**4. Private Constructor:**
 
-Creates a new object as a copy of an existing object.
+A constructor marked with the `private` access modifier. It prevents external code from creating instances of the class using the `new` keyword. This is heavily used in the **Singleton Design Pattern** or for utility classes containing only static methods.
+
+**Example:**
 
 ```cs
-public class Point
+public class DatabaseConnection
 {
-    public int X, Y;
-    public Point(int x, int y) { X = x; Y = y; }
-    public Point(Point other) { X = other.X; Y = other.Y; } // copy
+    // Private Constructor
+    private DatabaseConnection() { }
+
+    public static void Connect() => Console.WriteLine("Connected");
 }
+// Usage: DatabaseConnection db = new DatabaseConnection(); // ERROR: Inaccessible
 ```
 
 **5. Static Constructor:**
 
-Called once before any static members are accessed or any instance is created. Cannot have parameters or access modifiers.
+A unique constructor used to initialize `static` data fields or perform actions that only need to happen once. It is executed automatically by the runtime **before** the very first instance is created or any static members are accessed. It cannot take access modifiers (`public`/`private`) and cannot take parameters.
+
+**Example:**
 
 ```cs
-public class Config
+public class Configuration
 {
-    public static readonly string AppName;
+    public static string ConnectionString { get; set; }
 
-    static Config()
+    // Static Constructor
+    static Configuration()
     {
-        AppName = "MyApp"; // runs once, automatically
-        Console.WriteLine("Static constructor called");
+        ConnectionString = "Server=MyServer;Database=MyDB;";
     }
 }
 ```
 
-**6. Private Constructor:**
+**6. Constructor Chaining (`this()` / `base()`):**
 
-Used in Singleton patterns or factory methods to prevent direct instantiation.
+Constructor Chaining in C# is a technique where one constructor calls another constructor within the same class (or from a parent class) using the `this` keyword. This eliminates duplicate code by centralizing initialization logic into a single constructor.
+
+**Example:**
 
 ```cs
-public class Singleton
+using System;
+
+namespace ConstructorChaining
 {
-    private static readonly Singleton _instance = new();
-    private Singleton() { }
-    public static Singleton Instance => _instance;
+    public class Car
+    {
+        public string Model { get; set; }
+        public string Color { get; set; }
+
+        // 1. The Master Constructor (Handles the actual work)
+        public Car(string model, string color)
+        {
+            Model = model;
+            Color = color;
+        }
+
+        // 2. The Chained Constructor (Passes a default color "White" automatically)
+        public Car(string model) : this(model, "White")
+        {
+            // No extra code needed here! Data is already sent to the master above.
+        }
+    }
+
+    public class Program
+    {
+        public static void Main(string[] args)
+        {
+            // Only provide a model name; the chain fills in "White" automatically
+            Car myCar = new Car("SUV");
+
+            Console.WriteLine($"Model: {myCar.Model}, Color: {myCar.Color}");
+            // Output: Model: SUV, Color: White
+        }
+    }
 }
 ```
 
-**7. Constructor Chaining (`this()` / `base()`):**
+**7. Primary Constructors:**
+
+Introduced in C# 12, Primary Constructors allow you to declare your constructor parameters directly in the class header line. This completely eliminates the boilerplate code of writing fields and assignments inside curly braces.
+
+**Example:**
 
 ```cs
-public class Shape
+using System;
+
+namespace PrimaryConstructorDemo
 {
-    public string Color { get; }
-    public Shape(string color) { Color = color; }
-}
-
-public class Circle : Shape
-{
-    public double Radius { get; }
-
-    public Circle(double radius) : this(radius, "Red") { }
-
-    public Circle(double radius, string color) : base(color)
+    public class Car
     {
-        Radius = radius;
+        // 1. Declare standard properties
+        public string Model { get; set; }
+        public string Color { get; set; }
+
+        // 2. Fall back to a traditional Parameterized Constructor
+        public Car(string model, string color)
+        {
+            Model = model;
+            Color = color;
+        }
+    }
+
+    public class Program
+    {
+        public static void Main(string[] args)
+        {
+            Car myCar = new Car("SUV", "Black");
+
+            Console.WriteLine($"Model: {myCar.Model}, Color: {myCar.Color}");
+            // Output: Model: SUV, Color: Black
+        }
     }
 }
-
-var c = new Circle(5.0);
-Console.WriteLine($"{c.Color} circle, radius={c.Radius}"); // Red circle, radius=5
 ```
 
 <div align="right">
     <b><a href="#table-of-contents">↥ back to top</a></b>
 </div>
 
-## Q. Can you explain the use of the "this" keyword in C#?
+## Q. Explain the use of the "this" keyword in C#?
 
-The `this` keyword refers to the **current instance** of a class. It has several uses:
+In C#, the `this` keyword refers to the **current instance** of the class. It is commonly used inside instance methods, constructors, and properties to access the current object\'s members.
 
-| Use | Purpose |
-|-----|---------|
-| Disambiguate | Distinguish between a field and a parameter with the same name |
-| Constructor chaining | Call another constructor in the same class via `this(...)` |
-| Pass self as argument | Pass the current instance to a method or event |
-| Extension methods | First parameter of an extension method refers to `this` |
+**Common Uses of `this`**
+
+**1. Disambiguating Field and Parameter Names**
+
+The most common use of this is to hide conflict when a method or constructor parameter has the exact same name as a class field
+
+**Example:**
 
 ```cs
-// 1. Disambiguate field vs parameter
-public class Person
+public class Employee
 {
     private string name;
-    private int age;
 
-    public Person(string name, int age)
+    public Employee(string name)
     {
-        this.name = name; // 'this.name' = field; 'name' = parameter
-        this.age  = age;
+        // "this.name" refers to the class field
+        // "name" refers to the constructor parameter
+        this.name = name; 
     }
 }
+```
 
-// 2. Constructor chaining — delegate to another constructor
-public class Order
+**2. Constructor Chaining**
+
+You can use `this` to call another constructor within the same class. This helps eliminate duplicate initialization code.
+
+**Example:**
+
+```cs
+public class Car
 {
-    public int    Id       { get; }
-    public string Product  { get; }
-    public int    Quantity { get; }
+    public string Model { get; set; }
+    public int Year { get; set; }
 
-    public Order(int id, string product) : this(id, product, 1) { }
-
-    public Order(int id, string product, int quantity)
+    // Main constructor
+    public Car(string model, int year)
     {
-        Id       = id;
-        Product  = product;
-        Quantity = quantity;
+        this.Model = model;
+        this.Year = year;
+    }
+
+    // This constructor calls the main constructor above
+    public Car(string model) : this(model, 2026) 
+    {
     }
 }
+```
 
-var o1 = new Order(1, "Laptop");       // quantity defaults to 1
-var o2 = new Order(2, "Phone", 3);
-Console.WriteLine($"{o1.Product} x{o1.Quantity}"); // Laptop x1
-Console.WriteLine($"{o2.Product} x{o2.Quantity}"); // Phone x3
+**3. Creating Extension Methods**
 
-// 3. Pass current instance as argument
-public class Button
-{
-    public event Action<Button>? Clicked;
-    public void Click() => Clicked?.Invoke(this); // passes self
-}
+To write an extension method in C#, you must use the this keyword before the first parameter of a static method. This tells the compiler which type the method is extending
 
-// 4. Extension method — 'this' marks the extended type
+**Example:**
+
+```cs
 public static class StringExtensions
 {
-    public static string Shorten(this string value, int maxLength) =>
-        value.Length <= maxLength ? value : value[..maxLength] + "...";
+    // The "this" keyword attaches this method to the string class
+    public static bool IsNumeric(this string value)
+    {
+        return double.TryParse(value, out _);
+    }
 }
 
-Console.WriteLine("Hello, World!".Shorten(5)); // Hello...
-
-// 5. Fluent builder — return 'this' for method chaining
-public class QueryBuilder
-{
-    private readonly List<string> _parts = [];
-
-    public QueryBuilder Select(string cols) { _parts.Add($"SELECT {cols}"); return this; }
-    public QueryBuilder From(string table)  { _parts.Add($"FROM {table}");  return this; }
-    public QueryBuilder Where(string cond)  { _parts.Add($"WHERE {cond}");  return this; }
-    public string Build() => string.Join(" ", _parts);
-}
-
-string sql = new QueryBuilder()
-    .Select("*")
-    .From("Products")
-    .Where("Price > 100")
-    .Build();
-Console.WriteLine(sql); // SELECT * FROM Products WHERE Price > 100
+// Usage:
+// string text = "123";
+// bool result = text.IsNumeric();
 ```
+
+**4. Passing the Current Object as a Parameter**
+
+If an object needs to pass itself into a method of another class, it uses this as the argument.
+
+**Example:**
+
+```cs
+public class TaxCalculator
+{
+    public void CalculateTax(Order order) { /* ... */ }
+}
+
+public class Order
+{
+    public void Process()
+    {
+        TaxCalculator calc = new TaxCalculator();
+        calc.CalculateTax(this); // Passes this entire specific order object
+    }
+}
+```
+
+**5. Declaring Indexers**
+
+Indexers allow instances of a class or struct to be indexed just like arrays. You use the `this` keyword to define them.
+
+**Example:**
+
+```cs
+public class DataCollection
+{
+    private string[] arr = new string[10];
+
+    // Indexer declaration using "this"
+    public string this[int index]
+    {
+        get => arr[index];
+        set => arr[index] = value;
+    }
+}
+```
+
+**Note:**
+
+You cannot use `this` inside a `static` method, property, or constructor. Static members belong to the class itself, not to any specific object instance, so the "current instance" does not exist.
 
 <div align="right">
     <b><a href="#table-of-contents">↥ back to top</a></b>
@@ -294,57 +535,44 @@ Console.WriteLine(sql); // SELECT * FROM Products WHERE Price > 100
 
 ## Q. How are static constructors executed in a Parent/Child class hierarchy?
 
-Static constructors are **type-initializers** — each runs exactly once, the first time its own class is used (accessed or instantiated). The execution order follows a simple rule: **the static constructor of the base class runs before the static constructor of the derived class**.
+In C#, static constructors are executed from the Child class first, down to the Parent class, which is the exact opposite of how instance constructors work. Static constructors are **type-initializers** — each runs exactly once, the first time its own class is used (accessed or instantiated).
+
+**Example:**
 
 ```cs
-public class Base
+using System;
+
+public class Parent
 {
-    public static string Config;
-
-    static Base()
-    {
-        Config = "Base initialized";
-        Console.WriteLine("Base static constructor");
-    }
-
-    public Base() => Console.WriteLine("Base instance constructor");
+    static Parent() => Console.WriteLine("1. Parent Static Constructor");
+    public Parent() => Console.WriteLine("3. Parent Instance Constructor");
 }
 
-public class Derived : Base
+public class Child : Parent
 {
-    public static string Extra;
-
-    static Derived()
-    {
-        Extra = "Derived initialized";
-        Console.WriteLine("Derived static constructor");
-    }
-
-    public Derived() => Console.WriteLine("Derived instance constructor");
+    static Child() => Console.WriteLine("2. Child Static Constructor");
+    public Child() => Console.WriteLine("4. Child Instance Constructor");
 }
 
-// First use of Derived — triggers type initialization
-var d = new Derived();
-Console.WriteLine(Base.Config);
-Console.WriteLine(Derived.Extra);
+// Execution:
+// Child c = new Child();
 ```
 
 **Output:**
 ```
-Base static constructor
-Derived static constructor
-Base instance constructor
-Derived instance constructor
-Base initialized
-Derived initialized
+2. Child Static Constructor
+1. Parent Static Constructor
+3. Parent Instance Constructor
+4. Child Instance Constructor
 ```
 
-**Key rules:**
-- Static constructors run **before any instance constructor** of the same class.
-- Base static constructor always runs **before** the derived static constructor.
-- Static constructors are called **at most once** per AppDomain — guaranteed by the CLR.
-- They run automatically; you cannot call them explicitly.
-- They are thread-safe — the CLR ensures only one thread executes a static constructor.
+**Key Trigger Rules:**
+
+- **Strictly Once**: A static constructor runs exactly once per application domain lifetime.
+
+- **Lazy Evaluation**: It triggers automatically right before the very first instance is created, or before any static member (field, method) of that specific class is accessed.
+
+- **No Implicit Chains**: Unlike instance constructors, the compiler does not explicitly pass a call from the child static constructor to the parent static constructor. They are triggered independently by the runtime system as each type is referenced.
 
 <div align="right">
     <b><a href="#table-of-contents">↥ back to top</a></b>
@@ -352,212 +580,62 @@ Derived initialized
 
 ## Q. If a base class has overloaded constructors, can you enforce a call from an inherited constructor to a specific base constructor?
 
-**Yes.** Use the `base(...)` initializer to chain to a specific base constructor. This is evaluated before the derived constructor body runs.
+Yes, you can enforce a call to a specific base constructor by using the `base` keyword right after the child constructor\'s signature.
+
+If you do not explicitly use `base`, C# will always try to call the parameterless constructor of the parent class by default.
+
+**Example:**
 
 ```cs
-public class Vehicle
+public class Parent
 {
-    public string Make  { get; }
-    public string Model { get; }
-    public int    Year  { get; }
-
-    public Vehicle(string make, string model)
-        : this(make, model, DateTime.UtcNow.Year) { }
-
-    public Vehicle(string make, string model, int year)
+    // Constructor 1: Parameterless
+    public Parent() 
     {
-        Make  = make;
-        Model = model;
-        Year  = year;
-        Console.WriteLine($"Vehicle({make}, {model}, {year})");
+        System.Console.WriteLine("Parent default called");
+    }
+
+    // Constructor 2: Overloaded with parameters
+    public Parent(string message, int code) 
+    {
+        System.Console.WriteLine($"Parent overloaded called: {message} ({code})");
     }
 }
 
-public class ElectricVehicle : Vehicle
+public class Child : Parent
 {
-    public int BatteryKwh { get; }
-
-    // Explicitly calls Vehicle(make, model) — two-param base constructor
-    public ElectricVehicle(string make, string model, int batteryKwh)
-        : base(make, model)
+    // Enforcing a call to Constructor 2 using the "base" keyword
+    public Child(string text) : base(text, 100)
     {
-        BatteryKwh = batteryKwh;
-        Console.WriteLine($"ElectricVehicle battery={batteryKwh} kWh");
-    }
-
-    // Explicitly calls Vehicle(make, model, year) — three-param base constructor
-    public ElectricVehicle(string make, string model, int year, int batteryKwh)
-        : base(make, model, year)
-    {
-        BatteryKwh = batteryKwh;
-        Console.WriteLine($"ElectricVehicle battery={batteryKwh} kWh");
+        System.Console.WriteLine("Child constructor called");
     }
 }
 
-var ev1 = new ElectricVehicle("Tesla", "Model 3", 82);
-// Vehicle(Tesla, Model 3, 2026)
-// ElectricVehicle battery=82 kWh
-
-var ev2 = new ElectricVehicle("Tesla", "Cybertruck", 2023, 123);
-// Vehicle(Tesla, Cybertruck, 2023)
-// ElectricVehicle battery=123 kWh
+// Execution:
+// Child c = new Child("Hello World!");
 ```
 
-**Rules:**
-- `base(...)` must be the **first** thing executed — before the derived constructor body.
-- You can only call **one** base constructor per derived constructor.
-- If no `base(...)` is specified, the compiler implicitly calls the **parameterless** base constructor; if none exists, the code will not compile.
+**Output:**
+```
+Parent overloaded called: Hello World (100)
+Child constructor called
+```
+
+**Key Execution Rules:**
+
+- **Explicit Targeting**: The arguments inside `base(text, 100)` must match the exact data types and order of the parent constructor you want to trigger.
+
+- **Order of Execution**: The chosen `base` constructor executes completely before the code block inside the child constructor runs.
+
+- **Compilation Errors**: If the parent class only has overloaded constructors with parameters, and you do not use the `base` keyword in the child class, the code will fail to compile.
 
 <div align="right">
     <b><a href="#table-of-contents">↥ back to top</a></b>
 </div>
 
-## Q. How do you access the constructor of one class from another class?
+## Q. Explain the difference between a static and an instance method in C#?
 
-There are several ways to invoke or chain constructors across classes:
-
-```cs
-// 1. base() — call a specific base class constructor from a derived constructor
-public class Animal
-{
-    public string Name { get; }
-    public Animal(string name) { Name = name; }
-}
-
-public class Dog : Animal
-{
-    public string Breed { get; }
-    public Dog(string name, string breed) : base(name) // calls Animal(string)
-    {
-        Breed = breed;
-    }
-}
-
-var dog = new Dog("Rex", "Labrador");
-Console.WriteLine($"{dog.Name} — {dog.Breed}"); // Rex — Labrador
-
-// 2. this() — call another constructor in the SAME class
-public class Point
-{
-    public int X { get; }
-    public int Y { get; }
-    public int Z { get; }
-
-    public Point(int x, int y) : this(x, y, 0) { }       // delegates to 3-param ctor
-    public Point(int x, int y, int z) { X = x; Y = y; Z = z; }
-}
-
-// 3. Factory method — control instantiation from outside the class
-public class Connection
-{
-    private Connection(string connectionString) { /* init */ }
-
-    public static Connection Create(string connStr) => new Connection(connStr);
-    public static Connection CreateDefault()       => new Connection("Server=localhost;");
-}
-
-var conn = Connection.Create("Server=prod;Database=MyDb;");
-
-// 4. Activator.CreateInstance — dynamic instantiation via reflection
-object instance = Activator.CreateInstance(typeof(Dog), "Buddy", "Poodle")!;
-Console.WriteLine(((Dog)instance).Name); // Buddy
-
-// 5. Dependency Injection (Microsoft.Extensions.DependencyInjection)
-// The DI container resolves and calls constructors automatically
-// services.AddScoped<IRepository, SqlRepository>();
-// Constructor of SqlRepository is called by the container when resolved
-```
-
-<div align="right">
-    <b><a href="#table-of-contents">↥ back to top</a></b>
-</div>
-
-## Q. What is the use of static constructors?
-
-A **static constructor** (also called a type initializer) is used to initialize **static fields** or perform **one-time setup logic** that runs before any static member is accessed or any instance of the class is created. It is declared with `static` and no access modifier or parameters.
-
-**Common use cases:**
-
-```cs
-// 1. Initialize static fields that require computation
-public class MathConstants
-{
-    public static readonly double GoldenRatio;
-    public static readonly double NaturalLog2;
-
-    static MathConstants()
-    {
-        GoldenRatio = (1 + Math.Sqrt(5)) / 2;
-        NaturalLog2 = Math.Log(2);
-        Console.WriteLine("MathConstants initialized");
-    }
-}
-
-Console.WriteLine(MathConstants.GoldenRatio); // 1.618...
-
-// 2. Load configuration or resources once
-public class AppConfig
-{
-    public static readonly Dictionary<string, string> Settings;
-
-    static AppConfig()
-    {
-        // Load from environment / file on first use — only once
-        Settings = new Dictionary<string, string>
-        {
-            ["AppName"] = Environment.GetEnvironmentVariable("APP_NAME") ?? "MyApp",
-            ["Version"] = "1.0.0",
-        };
-    }
-}
-
-// 3. Register types / set up factories
-public class SerializerFactory
-{
-    private static readonly Dictionary<string, Func<string, object>> _parsers;
-
-    static SerializerFactory()
-    {
-        _parsers = new()
-        {
-            ["json"] = data => System.Text.Json.JsonDocument.Parse(data),
-            ["csv"]  = data => data.Split(','),
-        };
-    }
-
-    public static object Parse(string format, string data) =>
-        _parsers.TryGetValue(format, out var parser)
-            ? parser(data)
-            : throw new NotSupportedException(format);
-}
-
-// 4. Guarantee thread-safe singleton initialization (CLR ensures this automatically)
-public class Singleton
-{
-    public static readonly Singleton Instance;
-
-    static Singleton()
-    {
-        Instance = new Singleton();
-        Console.WriteLine("Singleton created");
-    }
-
-    private Singleton() { }
-}
-```
-
-**Key properties:**
-- Runs **at most once** per AppDomain.
-- Runs **before** the first instance is created or any static member is accessed.
-- Is **thread-safe** — CLR guarantees single execution.
-- Cannot have parameters or an access modifier.
-- Cannot be called directly.
-
-<div align="right">
-    <b><a href="#table-of-contents">↥ back to top</a></b>
-</div>
-
-## Q. Can you explain the difference between a static and an instance method in C#?
+The primary difference is that a static method belongs to the class itself, while an instance method belongs to a specific object created from that class.
 
 | | Static Method | Instance Method |
 |-|--------------|----------------|
@@ -569,56 +647,54 @@ public class Singleton
 | **Memory** | One copy per type | Logically one per instance (code shared, state per instance) |
 | **Overridable** | Cannot be `virtual`/`override` | Can be `virtual`, `abstract`, `override` |
 
+**Example:**
+
 ```cs
-public class Counter
+using System;
+
+public class BankAccount
 {
-    // Static field — shared across all instances
-    private static int _totalCreated = 0;
+    // Instance field (Unique to each bank account object)
+    public decimal Balance;
 
-    // Instance field — each object has its own copy
-    private int _count = 0;
-    public string Name { get; }
+    // Static field (Shared across ALL bank accounts)
+    public static decimal InterestRate = 0.05m;
 
-    public Counter(string name)
+    // 1. Instance Method: Operates on a specific account
+    public void Deposit(decimal amount)
     {
-        Name = name;
-        _totalCreated++;           // modify shared state
+        Balance += amount; // Can access the instance field 'Balance'
     }
 
-    // Instance method — operates on this specific object\'s _count
-    public void Increment() => _count++;
-    public void Decrement() => _count--;
-    public int  GetCount()  => _count;
-
-    // Static method — no 'this', accesses only static members
-    public static int GetTotalCreated() => _totalCreated;
-    public static Counter Create(string name) => new Counter(name); // factory
+    // 2. Static Method: Operates globally, independent of any account
+    public static void UpdateInterestRate(decimal newRate)
+    {
+        InterestRate = newRate; // Can only access static fields
+        // Balance = 0; // Error! Static methods cannot access instance fields
+    }
 }
 
-var a = new Counter("A");
-var b = new Counter("B");
-
-a.Increment(); a.Increment(); a.Increment(); // a._count = 3
-b.Increment();                               // b._count = 1
-
-Console.WriteLine(a.GetCount());             // 3
-Console.WriteLine(b.GetCount());             // 1
-Console.WriteLine(Counter.GetTotalCreated()); // 2 (shared across all instances)
-
-// Static utility classes — all static methods, no instance needed
-public static class MathHelper
+public class Program
 {
-    public static double CircleArea(double radius)  => Math.PI * radius * radius;
-    public static double HypotenuseLeg(double a, double b) => Math.Sqrt(a * a + b * b);
-}
+    public static void Main()
+    {
+        // Calling the STATIC method directly using the Class Name
+        BankAccount.UpdateInterestRate(0.06m);
 
-Console.WriteLine(MathHelper.CircleArea(5));       // 78.54...
-Console.WriteLine(MathHelper.HypotenuseLeg(3, 4)); // 5
+        // Creating instances to call the INSTANCE method
+        BankAccount account1 = new BankAccount();
+        account1.Deposit(500); // Modifies account1\'s balance
+
+        BankAccount account2 = new BankAccount();
+        account2.Deposit(1000); // Modifies account2\'s balance
+    }
+}
 ```
 
 **When to choose:**
-- **Static:** Pure functions, factory methods, utility/helper methods, operations that don\'t depend on instance state.
-- **Instance:** Operations that read or modify object state; methods that should be polymorphic (`virtual`/`override`).
+
+- Use a **static method** when the code performs a generic utility calculation that does not rely on any state data from an object (e.g., `Math.Sqrt()`, `Int32.Parse()`).
+- Use an **instance method** when the action reads or modifies data belonging exclusively to a single object instance (e.g., changing a specific user\'s email address).
 
 <div align="right">
     <b><a href="#table-of-contents">↥ back to top</a></b>
@@ -626,7 +702,9 @@ Console.WriteLine(MathHelper.HypotenuseLeg(3, 4)); // 5
 
 ## Q. What is an abstract class in C# and when is it used?
 
-An **abstract class** is a class that cannot be instantiated directly. It acts as a base class providing shared implementation while forcing derived classes to implement specific members via `abstract` methods.
+An **abstract class** is a special type of class in C# that cannot be instantiated directly. It is designed purely to act as a base blueprint for other classes to inherit from.
+
+It allows you to provide a mix of pre-written code (concrete methods) and incomplete code (abstract methods) that child classes *must* implement.
 
 **Key characteristics:**
 
@@ -635,46 +713,52 @@ An **abstract class** is a class that cannot be instantiated directly. It acts a
 - Can have constructors, fields, properties, and access modifiers.
 - A derived class must implement all abstract members unless it is also abstract.
 
-**Example (.NET 10):**
+**Example:**
 
 ```cs
-public abstract class Animal
+using System;
+
+// The abstract base class - defines the blueprint for all payment types
+public abstract class PaymentProcessor
 {
-    public string Name { get; }
+    // Abstract method - each payment system captures funds differently
+    public abstract void ProcessPayment(decimal amount);
 
-    protected Animal(string name) => Name = name;
-
-    // Abstract: must be overridden by derived classes
-    public abstract string MakeSound();
-
-    // Concrete: shared implementation
-    public void Describe() =>
-        Console.WriteLine($"{Name} says: {MakeSound()}");
+    // Concrete method - all payment methods print receipts the exact same way
+    public void PrintReceipt(decimal amount)
+    {
+        Console.WriteLine($"Receipt: Paid ${amount} successfully.");
+    }
 }
 
-public class Dog(string name) : Animal(name)
+// Concrete child class
+public class CreditCardProcessor : PaymentProcessor
 {
-    public override string MakeSound() => "Woof!";
+    // Providing the specific implementation for Credit Cards
+    public override void ProcessPayment(decimal amount)
+    {
+        Console.WriteLine($"Connecting to Visa/Mastercard network... Charged ${amount}");
+    }
 }
 
-public class Cat(string name) : Animal(name)
+public class Program
 {
-    public override string MakeSound() => "Meow!";
+    public static void Main()
+    {
+        CreditCardProcessor cardProcessor = new CreditCardProcessor();
+        
+        cardProcessor.ProcessPayment(45.99m); // Outputs: Connecting to Visa/Mastercard network... Charged $45.99
+        cardProcessor.PrintReceipt(45.99m);   // Outputs: Receipt: Paid $45.99 successfully.
+    }
 }
 
-Animal[] animals = [new Dog("Rex"), new Cat("Whiskers")];
-foreach (var animal in animals)
-    animal.Describe();
-// Output:
-// Rex says: Woof!
-// Whiskers says: Meow!
 ```
 
 **When to use abstract classes:**
 
 - When multiple related classes share a common base implementation.
 - When you want to enforce a contract (abstract members) while providing shared code.
-- When you need constructors, state (fields), or access modifiers — things interfaces cannot provide (before C# 8).
+- When you need constructors, state (fields), or access modifiers — things interfaces cannot provide.
 
 <div align="right">
     <b><a href="#table-of-contents">↥ back to top</a></b>
@@ -682,41 +766,120 @@ foreach (var animal in animals)
 
 ## Q. What is the difference between an abstract class and an interface?
 
-Both define contracts for derived types, but they differ in usage, capabilities, and design intent.
+The fundamental difference is that an abstract class defines what an **object is** (identity), while an interface defines what an **object can** do (capability). 
 
-| Feature                          | Abstract Class                     | Interface (C# 8+)                      |
-|----------------------------------|-------------------------------------|----------------------------------------|
-| Instantiation                    | Cannot be instantiated              | Cannot be instantiated                 |
-| Multiple inheritance             | Single base class only              | A class can implement many interfaces  |
-| Fields / State                   | Can have fields and state           | No fields (only properties/methods)    |
-| Constructors                     | Can have constructors               | Cannot have constructors               |
-| Access modifiers                 | Supports all modifiers              | Members public by default              |
-| Default implementations          | Yes (concrete methods)              | Yes (C# 8+ default interface methods)  |
-| Static members                   | Yes                                 | Yes (C# 8+)                            |
-| Use case                         | Shared base for related types       | Capability contract (unrelated types)  |
+A class can inherit from only one abstract class, but it can implement multiple interfaces.
 
-**Abstract class example:**
+| Feature                 | Abstract Class                      | Interface         |
+|-------------------------|-------------------------------------|-------------------|
+| Inheritance             | A class can inherit from only one abstract class. | A class can implement multiple interfaces  |
+| Fields / State          | Can contain instance fields, properties, and constants.  | Cannot contain instance fields (cannot hold object state). |
+| Constructors            | Can have constructors (used by child classes). | Cannot have constructors    |
+| Access modifiers        | Supports all modifiers              | Members public by default              |
+| Default implementations | Yes (concrete methods)              | Yes                                    |
+| Static members          | Yes                                 | Yes                                    |
+| Use case                | Shared base for related types       | Capability contract (unrelated types)  |
+
+**Example:** Abstract Class
 
 ```cs
-public abstract class Logger
+using System;
+
+// 1. Abstract Class (The Base Blueprint)
+public abstract class Payment
 {
-    private readonly string _prefix = "[LOG]";
-    public abstract void Write(string message);
-    public void Info(string msg) => Write($"{_prefix} INFO: {msg}");
+    public decimal Amount { get; set; } // Shared Variable
+
+    public abstract void Process();     // Must be written by child classes
+
+    public void PrintReceipt()          // Shared Code (written only once)
+    {
+        Console.WriteLine($"Receipt paid: {Amount}");
+    }
+}
+
+// 2. Child Class 1
+public class Cash : Payment
+{
+    public override void Process()
+    {
+        Console.WriteLine($"Processing cash payment of {Amount}");
+    }
+}
+
+// 3. Child Class 2
+public class Card : Payment
+{
+    public override void Process()
+    {
+        Console.WriteLine($"Processing card payment of {Amount}");
+    }
+}
+
+// 4. Usage
+class Program
+{
+    static void Main()
+    {
+        Payment payment1 = new Cash() { Amount = 10 };
+        Payment payment2 = new Card() { Amount = 20 };
+
+        payment1.Process(); // Unique action
+        payment2.Process(); // Unique action
+
+        payment1.PrintReceipt(); // Reused action
+        payment2.PrintReceipt(); // Reused action
+    }
 }
 ```
 
-**Interface with default implementation (C# 8+):**
+**Example:** Interface with default implementation
 
 ```cs
-public interface ILogger
+using System;
+
+// 1. The Interface (The Rule)
+public interface ILoggable
 {
-    void Write(string message);
-    void Info(string msg) => Write($"[LOG] INFO: {msg}"); // default impl
+    void Log(); // Just a checklist item. No code allowed.
+}
+
+// 2. Class 1 obeys the rule
+public class File : ILoggable
+{
+    public void Log() 
+    {
+        Console.WriteLine("Writing to a file...");
+    }
+}
+
+// 3. Class 2 obeys the rule
+public class Database : ILoggable
+{
+    public void Log() 
+    {
+        Console.WriteLine("Writing to a database...");
+    }
+}
+
+// 4. Usage
+class Program
+{
+    static void Main()
+    {
+        ILoggable tool1 = new File();
+        ILoggable tool2 = new Database();
+
+        tool1.Log(); // Outputs: Writing to a file...
+        tool2.Log(); // Outputs: Writing to a database...
+    }
 }
 ```
 
-**Guideline:** Use an **interface** to define a capability shared across unrelated types. Use an **abstract class** when related types share code and state.
+**Note:** 
+
+- Use an **interface** to define a capability shared across unrelated types. 
+- Use an **abstract class** when related types share code and state.
 
 <div align="right">
     <b><a href="#table-of-contents">↥ back to top</a></b>
@@ -728,51 +891,95 @@ public interface ILogger
 
 **Common uses:** Serialization frameworks, dependency injection containers, ORMs, test runners, and source generators.
 
-**Example — inspecting a type at runtime:**
+**1. Inspecting Type Metadata**
+
+**Example:**
 
 ```cs
+using System;
 using System.Reflection;
 
-public class Product
+public class Person
 {
-    public required string Name { get; init; }
-    public decimal Price { get; init; }
-    public void Display() => Console.WriteLine($"{Name}: {Price:C}");
+    public string Name { get; set; }
+    public void SayHello() => Console.WriteLine($"Hello, I'm {Name}");
 }
 
-// Inspect type
-Type type = typeof(Product);
-Console.WriteLine($"Type: {type.Name}");
+class Program
+{
+    static void Main()
+    {
+        // Obtain the Type object
+        Type type = typeof(Person);
+        Console.WriteLine($"Class Name: {type.Name}");
 
-foreach (var prop in type.GetProperties())
-    Console.WriteLine($"  Property: {prop.Name} ({prop.PropertyType.Name})");
-
-foreach (var method in type.GetMethods(BindingFlags.Public | BindingFlags.Instance | BindingFlags.DeclaredOnly))
-    Console.WriteLine($"  Method: {method.Name}");
+        // Inspect properties
+        Console.WriteLine("Properties:");
+        foreach (PropertyInfo prop in type.GetProperties())
+        {
+            Console.WriteLine($" - {prop.PropertyType.Name} {prop.Name}");
+        }
+    }
+}
 ```
 
-**Example — dynamic instantiation and method invocation:**
+**2. Creating Instances Dynamically (Late Binding)**
+
+If you only know the type name at runtime (e.g., from a config file or user input), you can instantiate it using `Activator.CreateInstance`.
+
+**Example:**
 
 ```cs
-object instance = Activator.CreateInstance(typeof(Product),
-    new object[] { }) ?? throw new InvalidOperationException();
+Type type = typeof(Person);
 
-// Set properties via reflection
-PropertyInfo? nameProp = typeof(Product).GetProperty("Name");
-nameProp?.SetValue(instance, "Laptop");
+// Create an instance dynamically at runtime
+object personInstance = Activator.CreateInstance(type);
 
-// Invoke method
-MethodInfo? display = typeof(Product).GetMethod("Display");
-display?.Invoke(instance, null); // Output: Laptop: $0.00
+// Set a property value dynamically
+PropertyInfo propInfo = type.GetProperty("Name");
+propInfo.SetValue(personInstance, "Pradeep");
 ```
 
-** .NET 10 note — prefer Source Generators over Reflection:**
+**3. Invoking Methods Dynamically**
 
-Reflection has runtime overhead and is incompatible with **Native AOT**. In modern .NET, prefer:
-- `System.Text.Json` source generators for serialization
-- `Microsoft.Extensions.DependencyInjection` for DI
-- `[GeneratedRegex]` for compiled regex
-- `IIncrementalGenerator` for compile-time code generation
+You can dynamically trigger a method using `MethodInfo.Invoke`
+
+**Example:**
+
+```cs
+MethodInfo methodInfo = type.GetMethod("SayHello");
+
+// Invokes SayHello() on our personInstance
+methodInfo.Invoke(personInstance, null); 
+```
+
+**4. Reading Custom Attributes**
+
+Reflection is essential for parsing custom behavior or validation frameworks driven by metadata tags.
+
+**Example:**
+
+```cs
+[Serializable]
+public class DataModel { }
+
+// Check if the attribute exists
+Type type = typeof(DataModel);
+bool isSerializable = type.IsDefined(typeof(SerializableAttribute), true);
+```
+
+**Common Real-World Use Cases**
+
+Reflection is heavily utilized by the .NET ecosystem to build flexible framework architectures:
+
+- **Extensible Plugin Architectures**: Dynamically scanning a folder for `.dll` files, loading them via `Assembly.LoadFrom`, finding classes implementing an `IPlugin` interface, and executing them.
+
+- **Serialization/Deserialization Libraries**: Tools like `Newtonsoft.Json` parse an object\'s properties at runtime to translate them into JSON or XML format.
+
+- **Object-Relational Mapping (ORMs)**: Entity Framework reads entity properties to match code models directly to database tables and columns.
+
+- **Unit Testing Frameworks**: Tools like NUnit or xUnit use reflection to look for classes with `[Test]` or `[Fact]` attributes and automatically run those specific methods.
+
 
 <div align="right">
     <b><a href="#table-of-contents">↥ back to top</a></b>
@@ -780,43 +987,44 @@ Reflection has runtime overhead and is incompatible with **Native AOT**. In mode
 
 ## Q. What is a sealed class in C# and why is it used?
 
-A **sealed class** is a class that cannot be inherited. Applying the `sealed` modifier prevents other classes from deriving from it.
+A **sealed class** in C# is a class that cannot be inherited by any other class. You define a sealed class by placing the `sealed` keyword before the class definition. While you cannot use a sealed class as a base/parent class, you can still instantiate it normally using the `new` keyword to create objects and call its members.
 
-**Why use it:**
-- **Security & correctness:** Prevents unintended overriding that could break invariants.
-- **Performance:** The JIT compiler and Native AOT can devirtualize sealed class method calls, improving performance.
-- **Design intent:** Signals that the type is complete and not designed for extension.
+**Why Use a Sealed Class**?
+
+- **Preventing Unintended Inheritance**: It locks down a class definition so other developers (or users of your class library) cannot extend or alter its structural behavior.
+
+- **Security and Predictability**: If a class contains security-sensitive logic or relies on a precise internal state, preventing subclasses ensures that protected or virtual members cannot be manipulated or overridden maliciously.
+
+- **Performance Optimizations**: Because the JIT (Just-In-Time) compiler knows a sealed class has no derived classes, it can safely optimize and convert virtual method invocations on that class\'s instances into faster, non-virtual (direct) function calls.
+
+- **Designing Utility/Helper Classes**: When a class groups related functionality that is complete on its own and has no logical "parent-child" relationship requirement, sealing it clearly communicates design intent.
 
 **Example:**
 
 ```cs
-public sealed class ImmutablePoint
-{
-    public int X { get; }
-    public int Y { get; }
+using System;
 
-    public ImmutablePoint(int x, int y) => (X, Y) = (x, y);
-    public double DistanceTo(ImmutablePoint other)
-        => Math.Sqrt(Math.Pow(X - other.X, 2) + Math.Pow(Y - other.Y, 2));
-    public override string ToString() => $"({X}, {Y})";
+// Declaring a sealed class
+public sealed class Logger
+{
+    public void LogMessage(string message)
+    {
+        Console.WriteLine($"Log: {message}");
+    }
 }
 
-// var p = new DerivedPoint(); // Compile error — cannot inherit from sealed class
-```
+// Attempting to inherit from Logger will cause a compile-time error:
+// "cannot derive from sealed type 'Logger'"
+// public class DetailedLogger : Logger { }
 
-**Sealed methods in unsealed classes:**
-
-You can seal a specific `override` to stop further overriding while keeping the class inheritable:
-
-```cs
-public class Base
+class Program
 {
-    public virtual void Render() => Console.WriteLine("Base.Render");
-}
-
-public class Derived : Base
-{
-    public sealed override void Render() => Console.WriteLine("Derived.Render"); // no further override
+    static void Main()
+    {
+        // Instantiation works just like a normal class
+        Logger logger = new Logger();
+        logger.LogMessage("System started.");
+    }
 }
 ```
 
@@ -826,70 +1034,11 @@ public class Derived : Base
     <b><a href="#table-of-contents">↥ back to top</a></b>
 </div>
 
-## Q. What are the benefits of using a sealed class in C#?
-
-**1. Performance (JIT / Native AOT devirtualization):**
-
-When the JIT compiler or Native AOT knows a class is `sealed`, it can replace virtual method dispatch with direct calls — eliminating the vtable lookup overhead.
-
-```cs
-public sealed class PriceCalculator
-{
-    public decimal Calculate(decimal basePrice, decimal taxRate)
-        => basePrice * (1 + taxRate);
-}
-
-var calc = new PriceCalculator();
-// JIT devirtualizes Calculate() — compiled as a direct call, no vtable
-Console.WriteLine(calc.Calculate(100m, 0.18m)); // Output: 118
-```
-
-**2. Security & design correctness:**
-
-Prevents derived classes from overriding behaviour in ways that break invariants or security contracts.
-
-```cs
-public sealed class JwtTokenValidator
-{
-    private readonly string _secret;
-    public JwtTokenValidator(string secret) => _secret = secret;
-
-    public bool Validate(string token)
-    {
-        // Cannot be overridden and weakened by a subclass
-        return token.StartsWith("valid"); // simplified
-    }
-}
-```
-
-**3. Signals clear design intent:**
-
-Tells consumers of your API: *"This type is complete — do not extend it."*
-
-**4. Supports pattern matching optimisation:**
-
-The C# compiler and JIT can generate exhaustiveness checks and optimise `switch` expressions when the type hierarchy is closed (via `sealed`).
-
-```cs
-public abstract class Shape { }
-public sealed class Circle(double Radius) : Shape;
-public sealed class Rectangle(double W, double H) : Shape;
-
-double Area(Shape s) => s switch
-{
-    Circle c    => Math.PI * c.Radius * c.Radius,
-    Rectangle r => r.W * r.H,
-    _           => throw new ArgumentOutOfRangeException()
-};
-```
-
-<div align="right">
-    <b><a href="#table-of-contents">↥ back to top</a></b>
-</div>
-
 ## Q. Is it possible for a sealed class to be used as a base class in C#?
 
 **No.** A `sealed` class cannot be used as a base class. Attempting to inherit from it produces a compile-time error.
+
+The primary purpose of the `sealed` keyword is to prevent inheritance. If you attempt to derive another class from a sealed class, the C# compiler will block it and throw a compile-time error (CS0509).
 
 ```cs
 public sealed class Logger
@@ -918,83 +1067,9 @@ public class FileLogger
 }
 ```
 
-**Note:** Many .NET BCL types are sealed for this reason — `string`, `StringBuilder`, `HttpClient`, `DateTime`. You extend their behaviour via extension methods or wrapper classes, not inheritance.
+**Note:** 
 
-<div align="right">
-    <b><a href="#table-of-contents">↥ back to top</a></b>
-</div>
-
-## Q. Is it possible for a sealed class in C# to define virtual methods?
-
-**No.** A `sealed` class cannot declare new `virtual` methods. Since the class cannot be inherited, virtual methods would serve no purpose and the compiler rejects them.
-
-```cs
-// Compile error: 'SealedClass.Method()' cannot be virtual because 'SealedClass' is sealed
-// public sealed class SealedClass
-// {
-//     public virtual void Method() { }
-// }
-```
-
-**However**, a `sealed` class **can override** a `virtual` method from a base class, and it can mark that override as `sealed override` to stop further overriding (though once the class itself is sealed, no further derivation is possible anyway).
-
-```cs
-public abstract class Animal
-{
-    public virtual string Speak() => "...";
-}
-
-public sealed class Cat : Animal
-{
-    // OK: overriding a virtual method from the base class
-    public override string Speak() => "Meow";
-}
-
-var cat = new Cat();
-Console.WriteLine(cat.Speak()); // Output: Meow
-```
-
-<div align="right">
-    <b><a href="#table-of-contents">↥ back to top</a></b>
-</div>
-
-## Q. Is it possible for a non-child class to define sealed methods in C#?
-
-**No.** The `sealed` modifier on a method is only valid on an **override** method — it means *"stop allowing further overriding of this inherited virtual method"*. A class that is not part of an inheritance chain cannot use `sealed` on a method.
-
-```cs
-// Compile error: 'MyClass.Method()' cannot be sealed because it is not an override
-// public class MyClass
-// {
-//     public sealed void Method() { }  // ERROR
-// }
-```
-
-**Valid use — `sealed override` in a derived class:**
-
-```cs
-public class Base
-{
-    public virtual void Render() => Console.WriteLine("Base.Render");
-}
-
-public class Derived : Base
-{
-    // sealed override: stops any further class from overriding Render()
-    public sealed override void Render() => Console.WriteLine("Derived.Render");
-}
-
-public class LeafDerived : Derived
-{
-    // Compile error: cannot override sealed member 'Derived.Render()'
-    // public override void Render() { }
-}
-
-var d = new Derived();
-d.Render(); // Output: Derived.Render
-```
-
-**Summary:** `sealed` on a method requires the method to be an `override`. It cannot be applied to brand-new methods or methods in classes that are not part of an inheritance chain.
+Many .NET BCL types are sealed for this reason — `string`, `StringBuilder`, `HttpClient`, `DateTime`. You extend their behavior via extension methods or wrapper classes, not inheritance.
 
 <div align="right">
     <b><a href="#table-of-contents">↥ back to top</a></b>
@@ -1002,11 +1077,15 @@ d.Render(); // Output: Derived.Render
 
 ## Q. How can abstract classes be used to implement the Template Method design pattern?
 
-The **Template Method** pattern defines the skeleton of an algorithm in a base class, deferring specific steps to derived classes. The base class calls abstract (or virtual) methods in a fixed sequence — derived classes fill in the details without altering the overall flow.
+The Template Method pattern defines a skeleton algorithm in a base class, letting subclasses fill in specific steps without changing the overall structure.
 
-**Abstract classes are ideal here** because they can have both the concrete template method (the skeleton) and abstract hook methods (the steps).
+**How it works:**
 
-**Example — Report generation pipeline (.NET 10):**
+- Abstract base class defines the **template method** (the algorithm skeleton) — usually sealed or non-virtual
+- Abstract methods mark the **variable steps** subclasses must implement
+- Virtual methods provide **optional hook steps** subclasses can override
+
+**Example — Report generation pipeline**
 
 ```cs
 public abstract class ReportGenerator
@@ -1028,7 +1107,8 @@ public abstract class ReportGenerator
     protected virtual void SendReport()
         => Console.WriteLine("Report saved locally.");
 }
-
+```
+```cs
 public class PdfReportGenerator : ReportGenerator
 {
     protected override void FetchData()   => Console.WriteLine("Fetching data from SQL...");
@@ -1067,162 +1147,16 @@ Rendering Excel file...
 Report saved locally.
 ```
 
-**Key takeaway:** The base class (`ReportGenerator`) controls *when* each step runs. Subclasses control *what* each step does.
+**Key Points:**
 
-<div align="right">
-    <b><a href="#table-of-contents">↥ back to top</a></b>
-</div>
+|Concept  |Role   |
+|---------|-------|
+|`abstract` base class| Holds the template method and enforces the contract|
+|`abstract` methods| Steps subclasses **must** implement|
+|`virtual` methods| Optional hooks subclasses **may** override|
+|Private/non-virtual methods|	Invariant steps that never change|
 
-## Q. Can you give an example of how abstract classes can lead to implementation of anti-patterns such as the God Object pattern?
-
-The **God Object** anti-pattern occurs when a single class takes on too many responsibilities. If a poorly-designed abstract base class accumulates abstractions for unrelated concerns, every subclass inherits this bloat — making the hierarchy rigid, hard to test, and hard to maintain.
-
-**Bad example — God Object abstract class:**
-
-```cs
-// BAD: one abstract class handles authentication, logging, emailing, AND data access
-public abstract class BaseService
-{
-    public abstract bool Authenticate(string username, string password);
-    public abstract void LogActivity(string message);
-    public abstract void SendEmail(string to, string body);
-    public abstract IEnumerable<object> GetData(string query);
-    public abstract void SaveData(object entity);
-    public abstract void GenerateReport();
-}
-
-// Every derived class is forced to implement ALL of the above
-public class UserService : BaseService
-{
-    public override bool Authenticate(string u, string p) => true;
-    public override void LogActivity(string msg) => Console.WriteLine(msg);
-    public override void SendEmail(string to, string body) { /* email logic */ }
-    public override IEnumerable<object> GetData(string q) => Enumerable.Empty<object>();
-    public override void SaveData(object e) { }
-    public override void GenerateReport() { /* report logic */ }
-}
-```
-
-**Problems:**
-- Violates **SRP** — one class owns authentication, logging, email, data, and reports.
-- Every subclass is forced to implement unrelated methods.
-- Testing `UserService` requires stubbing all six unrelated concerns.
-
-**Good example — Segregated interfaces + abstract class per concern (SOLID):**
-
-```cs
-public interface IAuthService   { bool Authenticate(string username, string password); }
-public interface IEmailService  { void Send(string to, string body); }
-public interface IDataRepository<T> { IEnumerable<T> GetAll(); void Save(T entity); }
-
-public abstract class BaseUserService(IAuthService auth, IEmailService email)
-{
-    protected readonly IAuthService Auth = auth;
-    protected readonly IEmailService Email = email;
-
-    public abstract void OnUserRegistered(string username);
-}
-
-public class UserRegistrationService(IAuthService auth, IEmailService email)
-    : BaseUserService(auth, email)
-{
-    public override void OnUserRegistered(string username)
-    {
-        Email.Send(username, "Welcome!");
-        Console.WriteLine($"User {username} registered.");
-    }
-}
-```
-
-**Key takeaway:** Abstract classes should represent a single coherent abstraction. Use interfaces to compose unrelated capabilities rather than cramming them into one base class.
-
-<div align="right">
-    <b><a href="#table-of-contents">↥ back to top</a></b>
-</div>
-
-## Q. How can abstract classes be used to implement the Factory Method pattern?
-
-The **Factory Method** pattern defines an abstract method for creating an object, letting subclasses decide which concrete type to instantiate. The base class orchestrates the workflow but delegates object creation to derived classes.
-
-**Example — Notification system (.NET 10):**
-
-```cs
-// Product: the object being created
-public abstract class Notification
-{
-    public abstract void Send(string recipient, string message);
-}
-
-public class EmailNotification : Notification
-{
-    public override void Send(string recipient, string message)
-        => Console.WriteLine($"Email to {recipient}: {message}");
-}
-
-public class SmsNotification : Notification
-{
-    public override void Send(string recipient, string message)
-        => Console.WriteLine($"SMS to {recipient}: {message}");
-}
-
-public class PushNotification : Notification
-{
-    public override void Send(string recipient, string message)
-        => Console.WriteLine($"Push to {recipient}: {message}");
-}
-
-// Creator: defines the factory method and uses it in a template
-public abstract class NotificationService
-{
-    // Factory method — subclasses decide what type to create
-    protected abstract Notification CreateNotification();
-
-    // Template: uses the factory method
-    public void Notify(string recipient, string message)
-    {
-        var notification = CreateNotification(); // polymorphic creation
-        notification.Send(recipient, message);
-    }
-}
-
-// Concrete creators
-public class EmailNotificationService : NotificationService
-{
-    protected override Notification CreateNotification() => new EmailNotification();
-}
-
-public class SmsNotificationService : NotificationService
-{
-    protected override Notification CreateNotification() => new SmsNotification();
-}
-
-public class PushNotificationService : NotificationService
-{
-    protected override Notification CreateNotification() => new PushNotification();
-}
-
-// Usage — client code depends on the abstract creator, not concrete types
-NotificationService[] services =
-[
-    new EmailNotificationService(),
-    new SmsNotificationService(),
-    new PushNotificationService(),
-];
-
-foreach (var service in services)
-    service.Notify("pradeep@example.com", "Your order has shipped!");
-```
-
-**Output:**
-```
-Email to pradeep@example.com: Your order has shipped!
-SMS to pradeep@example.com: Your order has shipped!
-Push to pradeep@example.com: Your order has shipped!
-```
-
-**Key benefits:**
-- Client code (`Notify`) is decoupled from concrete notification types.
-- Adding a new channel (e.g., `WhatsAppNotification`) requires only a new subclass — no changes to existing code (**Open/Closed Principle**).
+The abstract class is essential here — it can hold the template method\'s implementation while still forcing subclasses to provide the missing pieces, which an interface alone cannot do.
 
 <div align="right">
     <b><a href="#table-of-contents">↥ back to top</a></b>
@@ -1230,7 +1164,7 @@ Push to pradeep@example.com: Your order has shipped!
 
 ## Q. What are the SOLID principles in C#?
 
-**SOLID** is an acronym for five object-oriented design principles that lead to more maintainable, scalable, and testable software.
+The **SOLID** principles are five essential object-oriented design guidelines that help to write clean, maintainable, and highly flexible C# code. Originally introduced by Robert C. Martin, they prevent software architecture from becoming rigid, fragile, and difficult to test.
 
 **1. S — Single Responsibility Principle (SRP)**
 
@@ -1247,7 +1181,7 @@ public class ReportSaver { public void Save(string data, string path) => File.Wr
 
 **2. O — Open/Closed Principle (OCP)**
 
-Open for extension, closed for modification. Use abstractions and polymorphism.
+Code should be open for extension, closed for modification. Add behavior via inheritance/interfaces, not by editing existing code.
 
 ```cs
 public abstract class Discount { public abstract decimal Apply(decimal price); }
@@ -1257,7 +1191,7 @@ public class LoyaltyDiscount : Discount { public override decimal Apply(decimal 
 
 **3. L — Liskov Substitution Principle (LSP)**
 
-Derived types must be substitutable for their base types without altering correctness.
+Subclasses must be fully substitutable for their base classes.
 
 ```cs
 public class Bird { public virtual void Fly() => Console.WriteLine("Flying"); }
@@ -1267,7 +1201,7 @@ public class Eagle : Bird { public override void Fly() => Console.WriteLine("Eag
 
 **4. I — Interface Segregation Principle (ISP)**
 
-Clients should not be forced to depend on interfaces they don\'t use.
+Clients shouldn\'t be forced to implement methods they don\'t use. Prefer small, focused interfaces.
 
 ```cs
 public interface IPrintable { void Print(); }
@@ -1307,62 +1241,15 @@ public class OrderService(IEmailSender emailSender) // DI via primary constructo
 // services.AddScoped<OrderService>();
 ```
 
-<div align="right">
-    <b><a href="#table-of-contents">↥ back to top</a></b>
-</div>
+**Quick Summary**
 
-## Q. How can abstract classes be used to implement the Dependency Inversion principle?
-
-The **Dependency Inversion Principle (DIP)** states that high-level modules should depend on abstractions (abstract classes or interfaces), not on concrete implementations. Abstract classes act as the abstraction layer.
-
-**Example — payment processing (.NET 10):**
-
-```cs
-// Abstraction (abstract class)
-public abstract class PaymentProcessor
-{
-    public abstract bool ProcessPayment(decimal amount);
-    public abstract void Refund(decimal amount);
-
-    // Shared template logic
-    public bool ExecuteTransaction(decimal amount)
-    {
-        Console.WriteLine($"Processing transaction: {amount:C}");
-        return ProcessPayment(amount);
-    }
-}
-
-// Low-level modules (concrete implementations)
-public class StripeProcessor : PaymentProcessor
-{
-    public override bool ProcessPayment(decimal amount)
-    { Console.WriteLine($"Stripe charge: {amount:C}"); return true; }
-    public override void Refund(decimal amount)
-        => Console.WriteLine($"Stripe refund: {amount:C}");
-}
-
-public class PayPalProcessor : PaymentProcessor
-{
-    public override bool ProcessPayment(decimal amount)
-    { Console.WriteLine($"PayPal charge: {amount:C}"); return true; }
-    public override void Refund(decimal amount)
-        => Console.WriteLine($"PayPal refund: {amount:C}");
-}
-
-// High-level module depends on abstraction, NOT on Stripe or PayPal
-public class OrderService(PaymentProcessor processor)
-{
-    public void PlaceOrder(string item, decimal price)
-    {
-        Console.WriteLine($"Order: {item}");
-        processor.ExecuteTransaction(price);
-    }
-}
-
-// Usage — swap processor without changing OrderService
-var service = new OrderService(new StripeProcessor());
-service.PlaceOrder("Laptop", 999m);
-```
+| Principle| Meaning       |
+|----------|--------------|
+| Single Responsibility Principle | One class, one responsibility |
+| Open/Closed Principle | open for extension, closed for modification |
+| Liskov Substitution Principle | Subclasses should be replaceable for base classes |
+| Interface Segregation Principle | Clients should not be forced to depend on interfaces they don\'t use.|
+| Dependency Inversion Principle| High-level modules should depend on abstractions, not concrete implementations.|
 
 <div align="right">
     <b><a href="#table-of-contents">↥ back to top</a></b>
@@ -1370,10 +1257,17 @@ service.PlaceOrder("Laptop", 999m);
 
 ## Q. What is the difference between an abstract class and a concrete class in C#, and how does this relate to the Open-Closed principle?
 
-- **Abstract class**: Cannot be instantiated; may have abstract (bodyless) members that subclasses must implement. Defines *what* must be done.
-- **Concrete class**: Can be instantiated; provides full implementations for all members.
+An **abstract class** is a blueprint that cannot be instantiated on its own and often contains incomplete members that must be implemented by derived classes, whereas a concrete class is a complete, fully implemented class that can be instantiated directly using the `new` keyword.
 
-**Relationship to Open-Closed Principle (OCP):** A system is *open for extension* (add new concrete subclasses) but *closed for modification* (the abstract base class never changes). You extend behavior by adding new subclasses rather than editing existing code.
+**Relationship to Open-Closed Principle (OCP):** 
+
+The Open-Closed Principle—the "O" in SOLID principles—states that software entities should be open for extension but closed for modification.
+
+- **Closed for Modification**: An abstract class acts as a stable contract. When new behavior is needed, you do not modify the existing source code of the abstract class or the core engine running it.
+
+- **Open for Extension**: You extend the system by creating new concrete classes that inherit from the abstract base class and implement the required behavior.
+
+**Example:**
 
 ```cs
 // Abstract base — CLOSED for modification
@@ -1392,133 +1286,12 @@ public class IndianTaxCalculator : TaxCalculator { public override decimal GetRa
 TaxCalculator[] calculators = [new UkTaxCalculator(), new UsTaxCalculator(), new IndianTaxCalculator()];
 foreach (var c in calculators)
     Console.WriteLine($"{c.GetType().Name}: {c.Calculate(1000m):C}");
+
 // Output:
 // UkTaxCalculator: £200.00 ... etc.
 ```
 
 Adding a `CanadaTaxCalculator` requires **no changes** to `TaxCalculator` or existing classes — that is OCP in action.
-
-<div align="right">
-    <b><a href="#table-of-contents">↥ back to top</a></b>
-</div>
-
-## Q. Can you give an example of how abstract classes can help to enforce the Interface Segregation principle?
-
-The **Interface Segregation Principle (ISP)** says clients should not be forced to depend on methods they don\'t use. Abstract classes enforce ISP by providing small, focused abstractions — each abstract class defines only the operations relevant to one concern.
-
-```cs
-// Focused abstract classes (not one God class with 10 abstract methods)
-public abstract class DataReader
-{
-    public abstract IEnumerable<string> Read(string source);
-}
-
-public abstract class DataWriter
-{
-    public abstract void Write(string destination, IEnumerable<string> data);
-}
-
-public abstract class DataTransformer
-{
-    public abstract IEnumerable<string> Transform(IEnumerable<string> input);
-}
-
-// Concrete implementations only inherit what they need
-public class CsvReader : DataReader
-{
-    public override IEnumerable<string> Read(string path) =>
-        File.ReadAllLines(path);
-}
-
-public class UpperCaseTransformer : DataTransformer
-{
-    public override IEnumerable<string> Transform(IEnumerable<string> input) =>
-        input.Select(s => s.ToUpperInvariant());
-}
-
-public class ConsoleWriter : DataWriter
-{
-    public override void Write(string _, IEnumerable<string> data)
-    {
-        foreach (var line in data) Console.WriteLine(line);
-    }
-}
-
-// Pipeline: each class only depends on its own focused abstraction
-var reader      = new CsvReader();
-var transformer = new UpperCaseTransformer();
-var writer      = new ConsoleWriter();
-
-var lines = reader.Read("data.csv");
-var transformed = transformer.Transform(lines);
-writer.Write("", transformed);
-```
-
-**Key takeaway:** `CsvReader` never knows about writing; `ConsoleWriter` never knows about reading — each abstract class is small and focused.
-
-<div align="right">
-    <b><a href="#table-of-contents">↥ back to top</a></b>
-</div>
-
-## Q. How can abstract classes be used to implement the Strategy design pattern?
-
-The **Strategy** pattern defines a family of algorithms, encapsulates each one, and makes them interchangeable. Abstract classes serve as the strategy contract, while concrete subclasses are the actual strategies.
-
-**Example — sorting strategies (.NET 10):**
-
-```cs
-// Strategy contract
-public abstract class SortStrategy
-{
-    public abstract void Sort(List<int> data);
-    public void Execute(List<int> data)
-    {
-        Console.WriteLine($"Before: {string.Join(", ", data)}");
-        Sort(data);
-        Console.WriteLine($"After:  {string.Join(", ", data)}");
-    }
-}
-
-// Concrete strategies
-public class BubbleSortStrategy : SortStrategy
-{
-    public override void Sort(List<int> data)
-    {
-        // simplified bubble sort
-        for (int i = 0; i < data.Count - 1; i++)
-            for (int j = 0; j < data.Count - 1 - i; j++)
-                if (data[j] > data[j + 1])
-                    (data[j], data[j + 1]) = (data[j + 1], data[j]);
-    }
-}
-
-public class LinqSortStrategy : SortStrategy
-{
-    public override void Sort(List<int> data)
-    {
-        var sorted = data.OrderBy(x => x).ToList();
-        data.Clear();
-        data.AddRange(sorted);
-    }
-}
-
-// Context: accepts any strategy at runtime
-public class Sorter(SortStrategy strategy)
-{
-    private SortStrategy _strategy = strategy;
-    public void SetStrategy(SortStrategy strategy) => _strategy = strategy;
-    public void Sort(List<int> data) => _strategy.Execute(data);
-}
-
-// Usage — swap strategies at runtime
-var data = new List<int> { 5, 3, 8, 1, 9, 2 };
-var sorter = new Sorter(new BubbleSortStrategy());
-sorter.Sort(data);
-
-data = [5, 3, 8, 1, 9, 2];
-sorter.SetStrategy(new LinqSortStrategy());
-sorter.Sort(data);
-```
 
 <div align="right">
     <b><a href="#table-of-contents">↥ back to top</a></b>
@@ -1545,6 +1318,8 @@ error CS0621: 'MyClass.Method()': virtual or abstract members cannot be private
 | `private`            |  No — compile error       |
 | `private protected`  |  No — compile error       |
 
+**Example:**
+
 ```cs
 public abstract class Shape
 {
@@ -1560,7 +1335,9 @@ public abstract class Shape
 
 ## Q. Is it possible for an abstract class to contain a main method in C#?
 
-**Yes.** An abstract class can contain a `static void Main` (or `static Task Main`) method. The `Main` method is `static`, so it belongs to the type itself — not to any instance — and can coexist with abstract instance members.
+Yes, it is possible for an abstract class to contain a Main method in C#. Because the `Main` method is a `static` method, it belongs to the class itself rather than an instance of the class. Since `abstract` classes can contain `static` members, the C# compiler can safely execute the `Main` method without ever needing to instantiate the abstract class.
+
+**Example:**
 
 ```cs
 public abstract class ApplicationBase
@@ -1634,140 +1411,10 @@ svc.Log(svc.Format("hello")); // Output: [LOG] HELLO
     <b><a href="#table-of-contents">↥ back to top</a></b>
 </div>
 
-## Q. What is the difference between a sealed class and an unsealed class in C#?
-
-| Feature              | Sealed class                         | Unsealed class                         |
-|----------------------|--------------------------------------|----------------------------------------|
-| Inheritance          | Cannot be inherited                  | Can be inherited                       |
-| Virtual methods      | Cannot declare new `virtual` methods | Can declare `virtual` methods          |
-| Performance          | JIT can devirtualize — faster calls  | Virtual dispatch overhead              |
-| Design intent        | Type is complete, extension forbidden| Type is designed to be extended        |
-| Example in BCL       | `string`, `HttpClient`, `DateTime`   | `Stream`, `Exception`, `DbContext`     |
-
-```cs
-// Sealed — cannot inherit
-public sealed class Circle
-{
-    public double Radius { get; }
-    public Circle(double r) => Radius = r;
-    public double Area() => Math.PI * Radius * Radius;
-}
-
-// Unsealed — can be inherited and extended
-public class Shape
-{
-    public virtual double Area() => 0;
-}
-
-public class Rectangle(double w, double h) : Shape
-{
-    public override double Area() => w * h;
-}
-
-Shape s = new Rectangle(4, 5);
-Console.WriteLine(s.Area()); // Output: 20
-```
-
-**When to seal:** Use `sealed` when you want to prevent unintended subclassing, improve performance, or express that the type is intentionally final.
-
-<div align="right">
-    <b><a href="#table-of-contents">↥ back to top</a></b>
-</div>
-
-## Q. How can you use a sealed class to prevent inheritance in C#?
-
-Apply the `sealed` modifier to a class declaration. The compiler will then reject any attempt to derive from it.
-
-```cs
-public sealed class DatabaseConnection
-{
-    private readonly string _connectionString;
-
-    public DatabaseConnection(string cs) => _connectionString = cs;
-
-    public void Open()  => Console.WriteLine($"Opening: {_connectionString}");
-    public void Close() => Console.WriteLine("Closing connection.");
-}
-
-// Compile error: cannot derive from sealed type 'DatabaseConnection'
-// public class SqlConnection : DatabaseConnection { }
-```
-
-**To seal only a specific method** in an otherwise inheritable class, use `sealed override`:
-
-```cs
-public class Vehicle
-{
-    public virtual void StartEngine() => Console.WriteLine("Engine started");
-}
-
-public class ElectricCar : Vehicle
-{
-    // No subclass of ElectricCar can override StartEngine further
-    public sealed override void StartEngine() => Console.WriteLine("Silent electric start");
-}
-```
-
-<div align="right">
-    <b><a href="#table-of-contents">↥ back to top</a></b>
-</div>
-
-## Q. Can we do Multiple inheritance with Abstract classes?
-
-**No.** C# does not support multiple class inheritance — a class can have only **one** base class, whether abstract or concrete. This prevents the diamond-inheritance ambiguity problem.
-
-```cs
-public abstract class Flyable  { public abstract void Fly(); }
-public abstract class Swimmable { public abstract void Swim(); }
-
-// Compile error: cannot have multiple base classes
-// public class Duck : Flyable, Swimmable { }
-```
-
-**Solution — use multiple interfaces:**
-
-```cs
-public interface IFlyable  { void Fly(); }
-public interface ISwimmable { void Swim(); }
-
-public class Duck : IFlyable, ISwimmable
-{
-    public void Fly()  => Console.WriteLine("Duck flying");
-    public void Swim() => Console.WriteLine("Duck swimming");
-}
-
-var duck = new Duck();
-duck.Fly();   // Output: Duck flying
-duck.Swim();  // Output: Duck swimming
-```
-
-A class can inherit from **one abstract class** and implement **many interfaces** simultaneously.
-
-<div align="right">
-    <b><a href="#table-of-contents">↥ back to top</a></b>
-</div>
-
-## Q. What is the difference between Abstract class and interface?
-
-See the detailed comparison in [What is the difference between an abstract class and an interface?](#q-what-is-the-difference-between-an-abstract-class-and-an-interface) above.
-
-**Quick summary:**
-
-| Aspect            | Abstract Class             | Interface (C# 8+)           |
-|-------------------|----------------------------|-----------------------------|
-| Inheritance       | Single only                | Implement many              |
-| State (fields)    | Yes                        | No                          |
-| Constructors      | Yes                        | No                          |
-| Default methods   | Yes (concrete methods)     | Yes (C# 8+ default impl)    |
-| Use when          | Related types share state/code | Unrelated types share a capability |
-
-<div align="right">
-    <b><a href="#table-of-contents">↥ back to top</a></b>
-</div>
-
 ## Q. Why simple base class replace Abstract class?
 
 A simple (concrete) base class **can** replace an abstract class when:
+
 - Every method has a sensible default implementation (no unimplemented contract needed).
 - You want to allow instantiation of the base class itself.
 - Derived classes are optional extensions, not mandatory completions.
@@ -1795,7 +1442,7 @@ log.Log("Starting app");
 
 **When abstract is the right choice:** Use `abstract` when the base class cannot meaningfully function on its own and derived classes *must* provide implementation (e.g., `Area()` on `Shape`).
 
-**Rule of thumb:** If the base class can stand alone and all methods have reasonable defaults ’ concrete base class. If the base class is incomplete without subclasses ’ abstract class.
+**Rule of thumb:** If the base class can stand alone and all methods have reasonable defaults concrete base class. If the base class is incomplete without subclasses abstract class.
 
 <div align="right">
     <b><a href="#table-of-contents">↥ back to top</a></b>
@@ -1803,12 +1450,27 @@ log.Log("Starting app");
 
 ## Q. What are nested classes and when to use them?
 
-A **nested class** is a class defined inside another class. It has access to the outer class\'s private members and is logically tied to it.
+A **nested class** is a class declared inside another class. It is used to logically group related types, improve encapsulation, hide implementation details, and provide helper functionality that is only relevant to the containing class. Common example includes TreeNode classes, builders, iterators, and singleton helpers.
 
 **When to use:**
+
 - The nested type is an implementation detail of the outer class only.
 - The nested type only makes sense in the context of the outer class (e.g., `Node` inside `LinkedList<T>`).
 - Builder or helper types that assist the outer class.
+
+**Core Mechanics & Access Rules**
+
+Nested classes have unique privileges and limitations that set them apart from standard classes:
+
+- **Access to Private Members**: A nested class has direct access to all members of its outer class, including `private` and `protected` fields, methods, or properties.
+
+- **Default Visibility**: Unlike top-level classes which default to `internal`, nested classes default to `private`.
+
+- **Full Modifiers**: A nested class inside a parent class can be marked as `public`, `protected`, `internal`, `private`, `protected internal`, or `private protected`.
+
+- **Instantiation**: To instantiate a `public` nested class from outside the outer class, you must use the outer class name as a qualifier.
+
+**Example:**
 
 ```cs
 public class LinkedList<T>
@@ -1847,152 +1509,50 @@ list.Print(); // Output: 3 2 1
     <b><a href="#table-of-contents">↥ back to top</a></b>
 </div>
 
-## Q. Can Nested class access outer class variables?
-
-**Yes**, a nested class can access `private` and `protected` **static** members of the outer class directly. For **instance** members of the outer class, the nested class needs a reference to the outer instance.
-
-```cs
-public class Outer
-{
-    private static string _staticSecret = "outer-static";
-    private string _instanceSecret = "outer-instance";
-
-    public class Inner
-    {
-        public void ShowStatic()
-            => Console.WriteLine(_staticSecret); // … direct access to outer static
-
-        public void ShowInstance(Outer outer)
-            => Console.WriteLine(outer._instanceSecret); // … via outer reference
-    }
-}
-
-var inner = new Outer.Inner();
-inner.ShowStatic();               // Output: outer-static
-inner.ShowInstance(new Outer());  // Output: outer-instance
-```
-
-**Key point:** The nested class has special visibility into the outer class\'s `private` members — this is unlike a regular external class.
-
-<div align="right">
-    <b><a href="#table-of-contents">↥ back to top</a></b>
-</div>
-
-## Q. Can we have public, protected access modifiers in nested class?
-
-**Yes.** A nested class can have any access modifier: `public`, `protected`, `internal`, `private`, `protected internal`, or `private protected`.
-
-```cs
-public class OuterClass
-{
-    // public nested — accessible from anywhere
-    public class PublicNested
-    {
-        public void Hello() => Console.WriteLine("Public nested");
-    }
-
-    // protected nested — accessible only in OuterClass and its subclasses
-    protected class ProtectedNested
-    {
-        public void Hello() => Console.WriteLine("Protected nested");
-    }
-
-    // private nested — only accessible within OuterClass
-    private class PrivateNested
-    {
-        public void Hello() => Console.WriteLine("Private nested");
-    }
-
-    public void Demo()
-    {
-        new PublicNested().Hello();    // …
-        new ProtectedNested().Hello(); // …
-        new PrivateNested().Hello();   // …
-    }
-}
-
-public class Derived : OuterClass
-{
-    public void Test()
-    {
-        new PublicNested().Hello();    // …
-        new ProtectedNested().Hello(); // … — accessible via inheritance
-        // new PrivateNested().Hello(); //  not accessible
-    }
-}
-
-// From outside:
-new OuterClass.PublicNested().Hello(); // …
-// new OuterClass.ProtectedNested();   // 
-```
-
-<div align="right">
-    <b><a href="#table-of-contents">↥ back to top</a></b>
-</div>
-
-## Q. Are private class members inherited to the derived class?
-
-**Private members are inherited but not accessible** in derived classes. They exist in the derived object\'s memory layout but cannot be referenced by name in the derived class code.
-
-```cs
-public class Base
-{
-    private int _secret = 42;             // inherited but inaccessible
-    protected int Protected = 100;        // inherited and accessible
-    public string Name { get; set; } = "Base";
-}
-
-public class Derived : Base
-{
-    public void Show()
-    {
-        Console.WriteLine(Name);      // … public member
-        Console.WriteLine(Protected); // … protected member
-        // Console.WriteLine(_secret); //  compile error — private
-    }
-}
-```
-
-**Note:** You can access `private` base members indirectly via `public` or `protected` methods/properties of the base class.
-
-<div align="right">
-    <b><a href="#table-of-contents">↥ back to top</a></b>
-</div>
-
 ## Q. Where is a protected class-level variable available?
 
-A `protected` member is available:
-1. Within the **same class** where it is declared.
-2. In any **derived class** (regardless of assembly).
+A `protected` class-level variable in C# is available inside the class where it is declared and within any classes derived from that class. It restricts access purely along the inheritance chain, preventing any external or unrelated classes from reading or modifying the data.
+
+**Scope of Availability**
+
+- **Within the base class**: Any method, property, or inner nested class inside the declaring class can access it.
+
+- **Within derived classes**: Any child class that inherits from the base class can access it directly, regardless of which assembly (project) the child class lives in.
+
+- **Unavailable to instances**: It cannot be accessed via an instance object variable (e.g., myObject.ProtectedVariable will fail to compile).
+
+- **Unavailable to unrelated classes**: Even if another class is in the same namespace or assembly, it cannot access the variable unless it inherits from the base class.
 
 It is **not** accessible from unrelated classes or from outside the inheritance hierarchy.
 
+**Example:**
+
 ```cs
-public class Animal
+public class BaseClass
 {
-    protected string Species = "Unknown"; // available here and in subclasses
+    // Available here and to any child classes
+    protected int currentHealth = 100; 
 }
 
-public class Dog : Animal
+public class DerivedClass : BaseClass
 {
-    public void ShowSpecies()
-        => Console.WriteLine(Species); // … accessible in derived class
+    public void TakeDamage(int damage)
+    {
+        // ALLOWED: DerivedClass inherits currentHealth
+        currentHealth -= damage; 
+    }
 }
 
-// Outside the hierarchy:
-var a = new Animal();
-// Console.WriteLine(a.Species); //  compile error — not accessible here
+public class UnrelatedClass
+{
+    public void Test()
+    {
+        BaseClass baseObj = new BaseClass();
+        // COMPILER ERROR: 'BaseClass.currentHealth' is inaccessible due to its protection level
+        // baseObj.currentHealth = 50; 
+    }
+}
 ```
-
-<div align="right">
-    <b><a href="#table-of-contents">↥ back to top</a></b>
-</div>
-
-## Q. Are private class-level variables inherited?
-
-Yes, they are part of the object\'s memory, but **not accessible by name** in derived classes. See [Are private class members inherited to the derived class?](#q-are-private-class-members-inherited-to-the-derived-class) above for a full example.
-
-**Quick answer:** `private` members are **inherited (exist in memory)** but **not accessible (compile error if referenced)** in derived classes.
 
 <div align="right">
     <b><a href="#table-of-contents">↥ back to top</a></b>
@@ -2000,7 +1560,21 @@ Yes, they are part of the object\'s memory, but **not accessible by name** in de
 
 ## Q. Which class is at the top of .NET class hierarchy?
 
-`System.Object` (`object` in C#) is at the top of the .NET class hierarchy. Every class, struct (when boxed), and record ultimately derives from `System.Object`.
+`System.Object` (`object` in C#) is at the root of the .NET class hierarchy. Every type in .NET including classes, structs, enums, delegates and interfaces (through their implementations), ultimately derives from **System.Object**, either directly or indirectly.
+
+**Common Methods Provided by System.Object**
+
+Every type in C# inherits these methods:
+
+```cs
+ToString()
+Equals()
+GetHashCode()
+GetType()
+ReferenceEquals()
+```
+
+**Example:**
 
 ```cs
 // All of these inherit from System.Object:
@@ -2023,7 +1597,9 @@ Console.WriteLine(o.GetType()); // System.Object
 
 ## Q. What is the .NET collection class that allows an element to be accessed using a unique key?
 
-`Dictionary<TKey, TValue>` is the primary class for key-based element access. It provides O(1) average-time lookups.
+`Dictionary<TKey, TValue>` is the primary .NET collection class used to access elements using a unique key. It belongs to the `System.Collections.Generic` namespace and is implemented as a hash table, meaning lookups, additions, and removals are extremely fast. It provides `O(1)` average-time lookups.
+
+**Example:**
 
 ```cs
 var capitals = new Dictionary<string, string>
@@ -2051,7 +1627,7 @@ foreach (var (country, city) in capitals)
 |------------------------------|--------------------------------------------|
 | `Dictionary<K,V>`            | General mutable key-value store            |
 | `ConcurrentDictionary<K,V>`  | Thread-safe key-value store                |
-| `FrozenDictionary<K,V>` (.NET 8+) | Immutable, read-optimised dictionary  |
+| `FrozenDictionary<K,V>` (.NET 8+) | Immutable, read-optimized dictionary  |
 | `SortedDictionary<K,V>`      | Keys kept in sorted order                  |
 | `Hashtable`                  | Non-generic legacy (avoid in new code)     |
 
@@ -2061,15 +1637,30 @@ foreach (var (country, city) in capitals)
 
 ## Q. Explain the three services model commonly known as a three-tier application?
 
-A **three-tier architecture** separates an application into three logical layers, each with a distinct responsibility:
+A three-tier application architecture organizes software into three separate physical or logical layers: **Presentation**, **Business Logic**, and **Data Access**.
 
-| Tier                  | Also called       | Responsibility                              |
-|-----------------------|-------------------|---------------------------------------------|
-| **Presentation Layer**| UI / Front-end    | User interaction, display, input validation |
-| **Business Logic Layer** | Application / BLL | Business rules, workflows, calculations  |
-| **Data Access Layer** | DAL / Persistence | Database or external service communication  |
+In C# development, this structure decouples your user interface from your database operations. This separation ensures that changing your UI technology (e.g., switching from a desktop app to a web app) or changing your database engine will not break your core business calculations.
 
-**Example — ASP.NET Core Web API (.NET 10):**
+```
++-------------------------------------------------------+
+|                Presentation Tier (UI)                 |
+|   (ASP.NET Core MVC / Blazor / WPF / WinForms)        |
++---------------------------+---------------------------+
+                            |
+                            v
++-------------------------------------------------------+
+|             Business Logic Tier (BLL)                 |
+|            (C# Class Library / Services)              |
++---------------------------+---------------------------+
+                            |
+                            v
++-------------------------------------------------------+
+|              Data Access Tier (DAL)                   |
+|         (Entity Framework Core / Dapper / ADO.NET)    |
++-------------------------------------------------------+
+```
+
+**Example — ASP.NET Core Web API:**
 
 ```cs
 // 1. Data Access Layer (DAL)
@@ -2083,7 +1674,8 @@ public class ProductRepository(AppDbContext db) : IProductRepository
     public async Task<Product?> GetByIdAsync(int id)
         => await db.Products.FindAsync(id);
 }
-
+```
+```cs
 // 2. Business Logic Layer (BLL)
 public class ProductService(IProductRepository repo)
 {
@@ -2094,7 +1686,8 @@ public class ProductService(IProductRepository repo)
         return product.Name.ToUpperInvariant(); // business rule
     }
 }
-
+```
+```cs
 // 3. Presentation Layer (Controller / API endpoint)
 [ApiController, Route("api/products")]
 public class ProductsController(ProductService service) : ControllerBase
@@ -2114,31 +1707,13 @@ public class ProductsController(ProductService service) : ControllerBase
     <b><a href="#table-of-contents">↥ back to top</a></b>
 </div>
 
-## Q. Can you prevent your class from being inherited by another class?
-
-**Yes** — apply the `sealed` modifier to the class:
-
-```cs
-public sealed class Singleton
-{
-    private static readonly Singleton _instance = new();
-    private Singleton() { }
-    public static Singleton Instance => _instance;
-
-    public void DoWork() => Console.WriteLine("Working...");
-}
-
-// Compile error: cannot derive from sealed type 'singleton'
-// public class MySingleton : Singleton { }
-```
-
-<div align="right">
-    <b><a href="#table-of-contents">↥ back to top</a></b>
-</div>
-
 ## Q. Can you allow a class to be inherited, but prevent the method from being over-ridden?
 
-**Yes** — apply `sealed` on a specific `override` method, while keeping the class itself unsealed:
+**Yes**, you can allow a class to be inherited while preventing specific methods from being overridden by using the `sealed` keyword on those methods.
+
+However, in C#, methods are **not virtual by default**. This means you only need to use the `sealed` modifier if you are stopping a method that was already marked as `virtual` or `override` higher up in the inheritance chain.
+
+**Example:**
 
 ```cs
 public class BaseLogger
@@ -2171,7 +1746,11 @@ public class AdvancedFileLogger : FileLogger
 
 ## Q. When do you absolutely have to declare a class as abstract?
 
-You **must** declare a class `abstract` when it contains one or more `abstract` members (methods, properties, indexers, or events with no implementation). The compiler requires this because an incomplete class cannot be instantiated.
+You **must** declare a class `abstract` when it contains one or more `abstract` members (methods, properties, indexers, or events with no implementation). 
+
+Because an abstract member has no implementation code (no body), the containing class cannot be instantiated. Therefore, C# enforces a strict rule: the class type itself must be marked as `abstract`.
+
+**Example:**
 
 ```cs
 // Must be abstract — it has an abstract member
@@ -2186,6 +1765,7 @@ public abstract class Shape
 ```
 
 **Other scenarios where abstract is the right choice (design decision, not enforced):**
+
 - The class represents a concept that has no meaningful standalone instance (e.g., `Animal`, `Vehicle`).
 - You want to enforce a contract while providing shared implementation.
 
@@ -2195,7 +1775,9 @@ public abstract class Shape
 
 ## Q. What is the implicit name of the parameter that gets passed into the set method/property of a class?
 
-The implicit parameter name is **`value`**. It holds the value being assigned to the property.
+The implicit name of the parameter passed into a property `set` accessor in C# is `value`. The compiler automatically creates this variable behind the scenes. It matches the data type of the property itself and holds the incoming data being assigned to the property.
+
+**Example:**
 
 ```cs
 public class Person
@@ -2226,96 +1808,13 @@ In C# 13+, the `field` keyword is also available inside property accessors to re
     <b><a href="#table-of-contents">↥ back to top</a></b>
 </div>
 
-## Q. When you inherit a protected class-level variable, who is it available to?
-
-A `protected` variable is available to:
-- The **class that declares it**.
-- Any **derived class** in any assembly (unless `private protected`, which restricts to the same assembly).
-
-It is **not** available to unrelated classes, even within the same assembly (use `internal` for that).
-
-```cs
-public class Base { protected int Value = 10; }
-
-public class Child : Base
-{
-    public void Show() => Console.WriteLine(Value); // … accessible
-}
-
-public class Unrelated
-{
-    public void Test(Base b)
-    {
-        // Console.WriteLine(b.Value); //  not accessible from unrelated class
-    }
-}
-```
-
-<div align="right">
-    <b><a href="#table-of-contents">↥ back to top</a></b>
-</div>
-
-## Q. What is the top .NET class that everything is derived from?
-
-`System.Object` (alias `object`). See [Which class is at the top of .NET class hierarchy?](#q-which-class-is-at-the-top-of-net-class-hierarchy) above.
-
-<div align="right">
-    <b><a href="#table-of-contents">↥ back to top</a></b>
-</div>
-
-## Q. When do you absolutely have to declare a class as abstract (as opposed to free-willed educated choice or decision based on UML diagram)?
-
-You are **forced** by the compiler to use `abstract` when the class contains **at least one `abstract` member** (a member declared without a body). Without `abstract` on the class, the code will not compile.
-
-```cs
-// FORCED: contains abstract member ’ class must be abstract
-public abstract class DataExporter //  required by compiler
-{
-    public abstract void Export(string data); //  forces class to be abstract
-    public void Log(string msg) => Console.WriteLine(msg);
-}
-```
-
-In all other cases, `abstract` is a design choice — you opt in to signal that the type is incomplete by intent.
-
-<div align="right">
-    <b><a href="#table-of-contents">↥ back to top</a></b>
-</div>
-
-## Q. Is it namespace class or class namespace?
-
-The correct syntax is **`namespace` then `class`** — namespaces contain classes, not the other way around.
-
-```cs
-// Correct: namespace wraps the class
-namespace MyApp.Services
-{
-    public class OrderService
-    {
-        public void Process() => Console.WriteLine("Processing order");
-    }
-}
-
-// File-scoped namespace (C# 10+) — preferred modern style
-namespace MyApp.Services;
-
-public class OrderService
-{
-    public void Process() => Console.WriteLine("Processing order");
-}
-```
-
-A class belongs to a namespace; a namespace cannot belong to a class.
-
-<div align="right">
-    <b><a href="#table-of-contents">↥ back to top</a></b>
-</div>
-
 ## Q. What is the default Access Modifier for the members of the class?
 
 The default access modifier for **class members** (fields, methods, properties, etc.) is **`private`**.
 
 The default for the **class itself** (when declared directly in a namespace) is **`internal`**.
+
+**Example:**
 
 ```cs
 namespace MyApp;
@@ -2342,167 +1841,27 @@ class MyClass          // default: internal (visible only within the assembly)
     <b><a href="#table-of-contents">↥ back to top</a></b>
 </div>
 
-## Q. How to Call the Default constructor of one class with the parameterized constructor of same class?
-
-Use **constructor chaining** with the `this()` keyword:
-
-```cs
-public class Person
-{
-    public string Name { get; }
-    public int Age { get; }
-    public string Country { get; }
-
-    // Default constructor chains to the parameterized one with defaults
-    public Person() : this("Unknown", 0, "India") { }
-
-    // Partial parameterized chains to the full constructor
-    public Person(string name) : this(name, 0, "India") { }
-
-    // Full parameterized constructor — all others delegate here
-    public Person(string name, int age, string country)
-    {
-        Name    = name;
-        Age     = age;
-        Country = country;
-    }
-}
-
-var p1 = new Person();                    // Name=Unknown, Age=0, Country=India
-var p2 = new Person("Pradeep");           // Name=Pradeep, Age=0, Country=India
-var p3 = new Person("Pradeep", 30, "IN"); // Name=Pradeep, Age=30, Country=IN
-
-Console.WriteLine($"{p1.Name}, {p1.Country}"); // Unknown, India
-Console.WriteLine($"{p2.Name}, {p2.Country}"); // Pradeep, India
-```
-
-<div align="right">
-    <b><a href="#table-of-contents">↥ back to top</a></b>
-</div>
-
-## Q. What is scope of a Protected Internal member variable of a C# class?
-
-A `protected internal` member is accessible:
-- From **anywhere within the same assembly** (like `internal`), AND
-- From **derived classes in any assembly** (like `protected`).
-
-It is the **most permissive** combined modifier.
-
-```cs
-// Assembly A
-public class Base
-{
-    protected internal string Data = "shared";
-}
-
-// Assembly A — unrelated class (same assembly ’ internal part grants access)
-public class Unrelated
-{
-    public void Test(Base b) => Console.WriteLine(b.Data); // …
-}
-
-// Assembly B — derived class (protected part grants access)
-public class Derived : Base
-{
-    public void Show() => Console.WriteLine(Data); // …
-}
-
-// Assembly B — unrelated class
-public class External
-{
-    // Console.WriteLine(new Base().Data); //  not accessible
-}
-```
-
-<div align="right">
-    <b><a href="#table-of-contents">↥ back to top</a></b>
-</div>
-
-## Q. What is the difference between Virtual method and Abstract method?
-
-| Feature             | `virtual` method                       | `abstract` method                      |
-|---------------------|----------------------------------------|----------------------------------------|
-| Body                | Has a default implementation           | No body — derived class must implement |
-| Class requirement   | Class can be concrete or abstract      | Class must be `abstract`               |
-| Override required   | Optional — derived class may override  | Mandatory — derived class must override|
-| Instantiation       | Containing class can be instantiated   | Containing class cannot be instantiated|
-
-```cs
-public abstract class Animal
-{
-    // abstract — NO body, MUST be overridden
-    public abstract string MakeSound();
-
-    // virtual — HAS a body, CAN be overridden
-    public virtual string Describe()
-        => $"I am a {GetType().Name} and I say {MakeSound()}";
-}
-
-public class Dog : Animal
-{
-    public override string MakeSound() => "Woof"; // required
-    // Describe() not overridden — uses base implementation
-}
-
-public class Cat : Animal
-{
-    public override string MakeSound() => "Meow";   // required
-    public override string Describe() => "I'm a cat. Meow!"; // optional
-}
-
-Animal[] animals = [new Dog(), new Cat()];
-foreach (var a in animals)
-    Console.WriteLine(a.Describe());
-// Output:
-// I am a Dog and I say Woof
-// I'm a cat. Meow!
-```
-
-<div align="right">
-    <b><a href="#table-of-contents">↥ back to top</a></b>
-</div>
-
-## Q. What is scope of a Internal member variable of a C# class?
-
-An `internal` member is accessible from **anywhere within the same assembly** (project/DLL), but **not** from external assemblies.
-
-```cs
-// Assembly A (MyApp.dll)
-public class Configuration
-{
-    internal string ConnectionString = "Server=localhost;"; // same assembly only
-    public string AppName = "MyApp"; // accessible everywhere
-}
-
-// Same assembly — OK
-public class DatabaseService
-{
-    public void Connect()
-    {
-        var config = new Configuration();
-        Console.WriteLine(config.ConnectionString); // … same assembly
-    }
-}
-
-// Assembly B — external project referencing MyApp.dll
-// var cfg = new Configuration();
-// Console.WriteLine(cfg.ConnectionString); //  not accessible externally
-```
-
-**Tip:** Use `[assembly: InternalsVisibleTo("TestProject")]` to expose `internal` members to a test assembly without making them `public`.
-
-<div align="right">
-    <b><a href="#table-of-contents">↥ back to top</a></b>
-</div>
-
 ## Q. How would you implement multiple interfaces with the same method name in the same class?
 
-Use **explicit interface implementation** to resolve the naming conflict:
+In C#, it allows to implement multiple interfaces with the same method name using **Explicit Interface Implementation**. This technique allows you to provide completely separate logic for each interface method and prevents conflicts in your class.
+
+**Example:**
 
 ```cs
-public interface IDrawable { void Draw(); }
-public interface IPrintable { void Draw(); } // same method name
+using System;
 
+public interface IDrawable 
+{ 
+    void Draw(); 
+}
+
+public interface IPrintable 
+{ 
+    void Draw(); // same method name
+} 
+```
+```cs
+// The class implements both interfaces
 public class Document : IDrawable, IPrintable
 {
     // Explicit implementation — called only via the interface reference
@@ -2532,7 +1891,9 @@ printable.Draw(); // Output: Printing to paper
 
 ## Q. How can you create a derived class object from a base class?
 
-You cannot directly instantiate an abstract base class, but you can hold a derived class object in a base class reference (polymorphism):
+In C#, you cannot directly create a derived-class object from an existing base-class object unless the object is already an instance of the derived type. Inheritance allows a derived class to be assigned to a base-class reference, but not the other way around.
+
+**Example:**
 
 ```cs
 public abstract class Animal
@@ -2554,7 +1915,9 @@ if (animal is Dog dog)
     Console.WriteLine($"Dog instance: {dog.Sound()}");
 ```
 
-**With factory / virtual constructor pattern (.NET 10):**
+**With factory / virtual constructor pattern:**
+
+**Example:**
 
 ```cs
 public abstract class Shape
@@ -2576,81 +1939,96 @@ Console.WriteLine(s.Area()); // Output: 78.54...
     <b><a href="#table-of-contents">↥ back to top</a></b>
 </div>
 
-## Q. Which is the parent class of all classes which we create in C#?
-
-**`System.Object`** (`object`) is the implicit parent of every class in C#. When you define a class without an explicit base, it implicitly inherits from `object`.
-
-```cs
-public class MyClass { } // implicitly: public class MyClass : object { }
-
-var obj = new MyClass();
-Console.WriteLine(obj.GetType());        // MyClass
-Console.WriteLine(obj.ToString());       // MyClass
-Console.WriteLine(obj.GetHashCode());    // some hash
-Console.WriteLine(obj.Equals(new MyClass())); // False (reference equality by default)
-```
-
-Methods inherited from `object`: `Equals()`, `GetHashCode()`, `ToString()`, `GetType()`, `MemberwiseClone()`, `Finalize()`.
-
-<div align="right">
-    <b><a href="#table-of-contents">↥ back to top</a></b>
-</div>
-
-## Q. What is the base class in .NET framework from which all the classes have been developed?
-
-`System.Object` is the ultimate base class for all types in .NET. In .NET 10 (CoreCLR), this is the same — `System.Object` sits at the root of the entire type hierarchy.
-
-```cs
-// Verify any type\'s chain back to System.Object
-Type t = typeof(HttpClient);
-while (t != null)
-{
-    Console.WriteLine(t.FullName);
-    t = t.BaseType!;
-}
-// Output (partial):
-// System.Net.Http.HttpClient
-// System.Object
-```
-
-<div align="right">
-    <b><a href="#table-of-contents">↥ back to top</a></b>
-</div>
-
 ## Q. How do you implement a custom attribute in C#?
 
-Derive a class from `System.Attribute`, mark it with `[AttributeUsage]`, and apply it with `[...]` syntax.
+In C#, a custom attribute is a class that inherits from **System.Attribute**. Attributes allow you to attach **metadata** to classes, methods, properties, parameters, and other program elements.
+
+**1. Create the Custom Attribute Class**
+
+By convention, custom attribute class names should always end with the suffix Attribute. C# allows you to omit this suffix when you apply the attribute to your code.
 
 ```cs
-// 1. Define the attribute
-[AttributeUsage(AttributeTargets.Class | AttributeTargets.Method, AllowMultiple = false)]
-public class AuditAttribute : Attribute
-{
-    public string Author { get; }
-    public string Version { get; }
+using System;
 
-    public AuditAttribute(string author, string version = "1.0")
+// Limit where the attribute can be applied (e.g., Classes or Methods)
+[AttributeUsage(AttributeTargets.Class | AttributeTargets.Method, AllowMultiple = false)]
+public class DeveloperInfoAttribute : Attribute
+{
+    // Positional parameter (Required)
+    public string DeveloperName { get; }
+
+    // Named parameter (Optional)
+    public string ProjectVersion { get; set; } = "1.0";
+
+    // Constructor defines the required positional parameters
+    public DeveloperInfoAttribute(string developerName)
     {
-        Author  = author;
-        Version = version;
+        DeveloperName = developerName;
     }
 }
-
-// 2. Apply the attribute
-[Audit("Pradeep", "2.0")]
-public class OrderService
-{
-    [Audit("Pradeep")]
-    public void PlaceOrder(string item) => Console.WriteLine($"Order: {item}");
-}
-
-// 3. Read the attribute via reflection
-var attr = typeof(OrderService).GetCustomAttribute<AuditAttribute>();
-Console.WriteLine($"Author: {attr?.Author}, Version: {attr?.Version}");
-// Output: Author: Pradeep, Version: 2.0
 ```
 
-** Note for .NET 10 / Native AOT:** Reflection-based attribute reading works but is trimmed by the AOT compiler. Prefer source generators or `[DynamicallyAccessedMembers]` annotations when targeting Native AOT.
+**2. Apply the Attribute to Your Code**
+
+You can now decorate classes, methods, or other elements with your new attribute. You pass the required constructor arguments first, followed by any optional named properties.
+
+```cs
+// "DeveloperInfoAttribute" can be abbreviated to "DeveloperInfo"
+[DeveloperInfo("Pradeep Kumar", ProjectVersion = "2.4")]
+public class AccountService
+{
+    [DeveloperInfo("Alex Jones")]
+    public void ProcessPayment()
+    {
+        // Payment logic here
+    }
+}
+```
+
+**3. Read the Attribute Using Reflection**
+
+Attributes are passive metadata. To make them functional, you must read them at runtime using Reflection.
+
+```cs
+using System;
+using System.Reflection;
+
+class Program
+{
+    static void Main()
+    {
+        // Get the type of the target class
+        Type type = typeof(AccountService);
+
+        // Fetch the custom attribute from the class
+        var classAttribute = type.GetCustomAttribute<DeveloperInfoAttribute>();
+
+        if (classAttribute != null)
+        {
+            Console.WriteLine($"Class Developer: {classAttribute.DeveloperName}");
+            Console.WriteLine($"Class Version: {classAttribute.ProjectVersion}");
+        }
+
+        // Fetch the custom attribute from a specific method
+        MethodInfo method = type.GetMethod("ProcessPayment");
+        var methodAttribute = method.GetCustomAttribute<DeveloperInfoAttribute>();
+
+        if (methodAttribute != null)
+        {
+            Console.WriteLine($"Method Developer: {methodAttribute.DeveloperName}");
+            Console.WriteLine($"Method Version: {methodAttribute.ProjectVersion}"); // Defaults to 1.0
+        }
+    }
+}
+```
+
+**Key Properties of `[AttributeUsage]`**
+
+When defining your attribute, the `[AttributeUsage]` decorator controls its behavior via three parameters:
+
+* `AttributeTargets`: An enum specifying which code elements (e.g., `Class`, `Method`, `Property`, `Field`, `All`) the attribute can target.
+* `AllowMultiple`: A boolean determining whether the same attribute can be applied more than once to a single code target. (Defaults to `false`).
+* `Inherited`: A boolean determining whether classes derived from your target class automatically inherit this attribute metadata. (Defaults to true).
 
 <div align="right">
     <b><a href="#table-of-contents">↥ back to top</a></b>
@@ -2658,7 +2036,23 @@ Console.WriteLine($"Author: {attr?.Author}, Version: {attr?.Version}");
 
 ## Q. What are the `System.String` and `System.Text.StringBuilder` classes?
 
-Both represent text, but with different performance characteristics:
+**System.String** and **System.Text.StringBuilder** are two core types in C# used to handle text, but they handle memory and modifications differently.
+
+**1. System.String**
+
+* **Definition**: A sequence of Unicode characters representing text. The C# keyword `string` is an alias for the `System.String` class.
+* **Mutability**: Immutable. Once created, its value cannot be changed. Any modification (like concatenation or replacement) creates a brand-new string object in memory and leaves the old one for garbage collection.
+* **Namespace**: `System`
+* **Best Use**: Short, fixed, or rarely changed text where simplicity matters most.
+
+**2. System.Text.StringBuilder**
+
+* **Definition**: A dynamic object that represents a mutable sequence of characters.
+* **Mutability**: Mutable. It uses an internal buffer (an array of characters) to perform additions, updates, or removals directly on the existing object without allocating new memory for every change.
+* **Namespace**: `System.Text`
+* **Best Use**: Large amounts of text or repetitive string manipulations inside loops.
+
+**Comparison** 
 
 | Feature            | `System.String`                 | `System.Text.StringBuilder`          |
 |--------------------|---------------------------------|--------------------------------------|
@@ -2668,7 +2062,7 @@ Both represent text, but with different performance characteristics:
 | Memory             | New allocation per modification | Single buffer, grows as needed       |
 | Namespace          | `System`                        | `System.Text`                        |
 
-**String (immutable):**
+**Example:** String
 
 ```cs
 string s = "Hello";
@@ -2676,7 +2070,7 @@ s += " World"; // creates a new string object
 Console.WriteLine(s); // Hello World
 ```
 
-**StringBuilder (mutable):**
+**Example:** StringBuilder
 
 ```cs
 using System.Text;
@@ -2689,7 +2083,9 @@ string result = sb.ToString();
 Console.WriteLine(result);
 ```
 
-**Rule:** Use `string` for a small number of operations. Use `StringBuilder` for loops or building large strings dynamically.
+**Note:** 
+
+Use `string` for a small number of operations. Use `StringBuilder` for loops or building large strings dynamically.
 
 <div align="right">
     <b><a href="#table-of-contents">↥ back to top</a></b>
@@ -2697,44 +2093,49 @@ Console.WriteLine(result);
 
 ## Q. What are I/O classes in C#?
 
-The `System.IO` namespace provides classes for reading from and writing to files, directories, and streams.
+The Input/Output (I/O) classes in C# are classes in the **System.IO namespace** that allow your application to read data from and write data to files, directories, memory, streams, network resources, and other sources.
 
-**Key I/O classes:**
+**Common I/O classes:**
 
 | Class             | Purpose                                      |
 |-------------------|----------------------------------------------|
-| `File`            | Static methods for quick file operations     |
+| `File`            | Static methods for file operations           |
 | `FileInfo`        | Instance-based file metadata and operations  |
 | `Directory`       | Static methods for directory operations      |
-| `StreamReader`    | Read text from a stream                      |
-| `StreamWriter`    | Write text to a stream                       |
-| `FileStream`      | Low-level binary file stream                 |
-| `MemoryStream`    | In-memory stream (no file system)            |
-| `BinaryReader/Writer` | Read/write primitive types as binary   |
-| `Path`            | Platform-safe path manipulation              |
+| `StreamReader`/`StreamWriter` | Read/Write text from a stream    |
+| `FileStream`      | Read/Write bytes from files                  |
+| `MemoryStream`    | Store data in memory instead of a file       |
+| `BinaryReader/BinaryWriter` | Read/write primitive types as binary   |
+| `Path`            | Manipulate file and directory paths          |
+| `BufferedStream`  | Improves I/O performance using buffering     |
+| `DriveInfo`  | Get drive information (free space, disk type, etc.) |
 
-**Example — modern async file I/O (.NET 10):**
+**Example:** File Class
 
 ```cs
 using System.IO;
 
-// Write
-await File.WriteAllTextAsync("output.txt", "Hello, .NET 10!");
+File.WriteAllText("file.txt", "Hello World");
 
-// Read all lines
-string[] lines = await File.ReadAllLinesAsync("output.txt");
-foreach (var line in lines)
-    Console.WriteLine(line);
+string content = File.ReadAllText("file.txt");
 
-// Stream-based read (large files)
-await using var reader = new StreamReader("output.txt");
-while (await reader.ReadLineAsync() is { } line)
-    Console.WriteLine(line);
+Console.WriteLine(content); // Hello World
+```
 
-// Directory operations
-string dir = Path.Combine("MyApp", "Logs");
-Directory.CreateDirectory(dir);
-Console.WriteLine(Directory.Exists(dir)); // True
+**Example:** StreamReader and StreamWriter
+
+```cs
+using System.IO;
+
+using(StreamWriter writer = new StreamWriter("log.txt"))
+{
+    write.WriteLine("Application Started");
+}
+
+using(StreamReader reader = new StreamReader("log.txt"))
+{
+    Console.WriteLine(reader.ReadToEnd());
+}
 ```
 
 <div align="right">
@@ -2746,6 +2147,8 @@ Console.WriteLine(Directory.Exists(dir)); // True
 **No** — you cannot add extension methods *to* a static class (i.e., you cannot extend a static class\'s API with new instance-style methods, because static classes cannot be used as a type that has instances or be referenced via `this`).
 
 However, you can **create extension methods in a static class** to extend other types (including non-static classes):
+
+**Example:**
 
 ```cs
 // Extension methods LIVE IN a static class, but they extend OTHER types
@@ -2776,37 +2179,16 @@ public static class MathHelper { }
     <b><a href="#table-of-contents">↥ back to top</a></b>
 </div>
 
-## Q. Can you create sealed abstract class in C#?
-
-**No.** `sealed` and `abstract` are contradictory modifiers:
-- `abstract` means the class *must* be inherited (it cannot be instantiated directly).
-- `sealed` means the class *cannot* be inherited.
-
-Combining them produces a compile error:
-
-```cs
-// Compile error: abstract and sealed cannot be combined
-// public sealed abstract class MyClass { }
-```
-
-The closest valid pattern is a `static` class — it cannot be instantiated or inherited and can contain only static members:
-
-```cs
-public static class Utilities
-{
-    public static string Reverse(string s) => new string(s.Reverse().ToArray());
-}
-```
-
-<div align="right">
-    <b><a href="#table-of-contents">↥ back to top</a></b>
-</div>
-
 ## Q. Can you inherit multiple interfaces?
 
-**Yes.** A class (or struct) can implement any number of interfaces:
+**Yes.** C# allows multiple interface inheritance, even though it does not support multiple class inheritance. A class can implement any number of interfaces.
+
+**Example:**
 
 ```cs
+/**
+ * A Class Implementing Multiple Interfaces
+ */
 public interface IReadable  { string Read(); }
 public interface IWritable  { void Write(string data); }
 public interface ICloseable { void Close(); }
@@ -2837,31 +2219,48 @@ public interface IReadWritable : IReadable, IWritable { }
     <b><a href="#table-of-contents">↥ back to top</a></b>
 </div>
 
-## Q. What interface should your data structure implement to make the "Where" method work?
+## Q. What interface should your data structure implement to make the "`.Where()`" method work?
 
-Your type must implement **`IEnumerable<T>`** (from `System.Collections.Generic`). LINQ extension methods including `Where`, `Select`, `OrderBy` etc. operate on any `IEnumerable<T>`.
+To make the `.Where()` method work on your data structure via LINQ, your collection must implement the `IEnumerable<T>` interface. The `.Where()` method is an extension method defined on `IEnumerable<T>` inside the `System.Linq` namespace.
+
+**Example:**
 
 ```cs
+using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq; // Required for .Where()
 
-public class NumberBag : IEnumerable<int>
+public class MyCustomCollection<T> : IEnumerable<T>
 {
-    private readonly List<int> _numbers = [];
+    private List<T> _internalList = new List<T>();
 
-    public void Add(int n) => _numbers.Add(n);
+    public void Add(T item) => _internalList.Add(item);
 
-    // Required by IEnumerable<int>
-    public IEnumerator<int> GetEnumerator() => _numbers.GetEnumerator();
-    IEnumerator IEnumerable.GetEnumerator() => GetEnumerator();
+    // 1. Implement the generic GetEnumerator (Required for LINQ)
+    public IEnumerator<T> GetEnumerator()
+    {
+        return _internalList.GetEnumerator();
+    }
+
+    // 2. Implement the non-generic GetEnumerator (Required by the interface)
+    IEnumerator IEnumerable.GetEnumerator()
+    {
+        return GetEnumerator();
+    }
 }
 
-var bag = new NumberBag();
-foreach (var n in new[] { 1, 2, 3, 4, 5, 6 }) bag.Add(n);
+// Usage:
+class Program
+{
+    static void Main()
+    {
+        var numbers = new MyCustomCollection<int> { 1, 2, 3, 4, 5 };
 
-// Where works because NumberBag implements IEnumerable<int>
-var evens = bag.Where(n => n % 2 == 0).ToList();
-Console.WriteLine(string.Join(", ", evens)); // Output: 2, 4, 6
+        // .Where() now works automatically!
+        var evenNumbers = numbers.Where(n => n % 2 == 0); 
+    }
+}
 ```
 
 <div align="right">
@@ -2870,7 +2269,9 @@ Console.WriteLine(string.Join(", ", evens)); // Output: 2, 4, 6
 
 ## Q. Can we define methods as private in interface?
 
-**Yes** — since **C# 8 / .NET Core 3**, interfaces can define `private` methods. Private interface methods can only be called from within the interface itself (typically from default implementations) and cannot be overridden by implementing classes.
+**Yes** — since **C# 8**, interfaces can define `private` methods. Private interface methods can only be called from within the interface itself (typically from default implementations) and cannot be overridden by implementing classes.
+
+**Example:**
 
 ```cs
 public interface IGreeter
@@ -2932,35 +2333,7 @@ public interface ILogger2 : ILogger { void LogWarning(string message); }
 
 If you anticipate change, an abstract class with virtual methods is easier to evolve without breaking consumers.
 
-**4. Avoid changing interface signatures** if the interface is in a public NuGet package or shared library — use extension methods or wrapper interfaces instead.
-
-<div align="right">
-    <b><a href="#table-of-contents">↥ back to top</a></b>
-</div>
-
-## Q. Can we create instance of interface?
-
-**No.** You cannot instantiate an interface directly with `new`. An interface is a contract — it has no concrete implementation or constructor.
-
-```cs
-// Compile error: cannot create an instance of an abstract type/interface
-// ILogger logger = new ILogger();
-```
-
-**What you can do:** Create an instance of a class that implements the interface, and hold it in an interface-typed variable:
-
-```cs
-public interface ILogger { void Log(string msg); }
-public class ConsoleLogger : ILogger
-{
-    public void Log(string msg) => Console.WriteLine(msg);
-}
-
-ILogger logger = new ConsoleLogger(); // … interface reference to concrete instance
-logger.Log("Hello!"); // Output: Hello!
-```
-
-**Exception:** Anonymous types implementing interfaces via `static` methods (not common), or using mock frameworks in tests that generate proxy implementations at runtime.
+**4. Avoid changing interface signatures:**  if the interface is in a public NuGet package or shared library — use extension methods or wrapper interfaces instead.
 
 <div align="right">
     <b><a href="#table-of-contents">↥ back to top</a></b>
@@ -2968,12 +2341,14 @@ logger.Log("Hello!"); // Output: Hello!
 
 ## Q. Explain the differences between covariance and contravariance in C# for delegates and interfaces.
 
-**Covariance** allows a more derived type to be used where a less derived type is expected (output positions — return types).  
-**Contravariance** allows a less derived type to be used where a more derived type is expected (input positions — parameter types).
+Covariance and Contravariance are **variance concepts** in C# that allow more flexible assignments between related types while maintaining type safety. They are primarily used with **generic interfaces** and **delegates**.
 
-Enabled with `out` (covariance) and `in` (contravariance) on generic type parameters.
+- **Covariance** allows a more derived type to be used where a less derived type is expected (output positions — return types).  
+- **Contravariance** allows a less derived type to be used where a more derived type is expected (input positions — parameter types).
 
-**Covariance (`out`) — return type can be more derived:**
+**1. Covariance (`out`)**
+
+Covariance allows you to use a **more derived type** where a **base type** is expected.
 
 ```cs
 public class Animal { }
@@ -2988,7 +2363,9 @@ Func<Dog> getDog = () => new Dog();
 Func<Animal> getAnimal = getDog; // … covariant
 ```
 
-**Contravariance (`in`) — parameter type can be less derived:**
+**2. Contravariance (`in`)**
+
+Contravariance allow you to use a **less derived (more general) type** where a **more derived type** is expected.
 
 ```cs
 // Action<T> is contravariant (in T)
@@ -3011,6 +2388,17 @@ public class DogProducer : IProducer<Dog>
 IProducer<Animal> producer = new DogProducer(); // … covariant
 ```
 
+**Common .NET Example**
+
+| Type | Variance | Reason |
+|--------|---------|--------|
+|`IEnumerable<out T>`|Covariant|Produces values|
+|`IReadOnlyCollection<out T>`|Covariant|Read-only output|
+|`IComparer<in T>`|Contravariant|Consumes values|
+|`IEqualityComparer<in T>`|Contravariant|Consumes values|
+|`Func<out TResult>`|Covariant|Returns value|
+|`Action<in T>`|Contravariant|Accepts parameter|
+
 **Summary:**
 
 | Keyword | Type parameter | Allowed direction | Example                       |
@@ -3024,12 +2412,15 @@ IProducer<Animal> producer = new DogProducer(); // … covariant
 
 ## Q. What is an abstraction?
 
-**Abstraction** is the OOP principle of exposing only the **relevant details** of an object and hiding the internal complexity. It allows you to work with high-level concepts without knowing the underlying implementation.
+**Abstraction** in C# is a foundational object-oriented programming (OOP) principle that hides complex internal implementation details and exposes only the essential features to the user. It allows a developer to focus on *what* an object does rather than *how* it does it, reducing code complexity and enhancing overall security.
 
 In C#, abstraction is achieved through:
-- **Abstract classes** (partial implementation, enforced contract)
-- **Interfaces** (pure contract, no implementation)
-- **Access modifiers** (hide internal details)
+
+- **Abstract classes** - partial implementation, enforced contract
+- **Interfaces** - pure contract, no implementation
+- **Access modifiers** - hide internal details
+
+**Example:**
 
 ```cs
 // Abstraction: caller uses IPayment without knowing Stripe or PayPal internals
@@ -3066,7 +2457,9 @@ public class CheckoutService(IPayment payment)
 
 ## Q. Is it compulsory to implement Abstract methods?
 
-**Yes** — any non-abstract class that inherits from an abstract class **must** implement all abstract methods. Failure to do so is a compile error.
+**Yes**, it is compulsory to implement abstract methods in C#, but only if the inheriting class is a concrete (non-abstract) class. If the derived class is also declared as an abstract class, it does not have to implement them.
+
+**Example:**
 
 ```cs
 public abstract class Shape
@@ -3106,7 +2499,17 @@ public abstract class AbstractDerived : Shape
 
 ## Q. What is the method MemberwiseClone() doing?
 
-`MemberwiseClone()` is a `protected` method inherited from `System.Object`. It creates a **shallow copy** of the current object — all value-type fields are copied by value, but reference-type fields are copied by reference (both objects share the same referenced object).
+In C#, the `MemberwiseClone()` method creates a shallow copy of the current object. It is a **protected** method inherited by every class from the base `System.Object` class, and it creates a new object instance and then copies the non-static fields of the current object to the new object.
+
+**Shallow Copy Behavior**
+
+A "shallow copy" means that the method handles value types and reference types differently:
+
+- **Value Types (`int`, `bool`, `struct`, etc.)**: The method performs a bit-by-bit copy of the data. Changes to these values in the new object do not affect the original object.
+
+- **Reference Types (classes, arrays, etc.)**: The method copies the **reference (the memory address)**, not the actual target object. Both the original and cloned objects will point to the exact same object in memory. If you modify a reference property on the clone, the original object changes too.
+
+**Example:**
 
 ```cs
 public class Address
@@ -3145,11 +2548,21 @@ Console.WriteLine(original.Location.City); // Delhi (shared reference!)
 
 ## Q. Explain the difference between destructor, dispose and finalize method?
 
-| Concept        | Declaration              | Called by          | Use case                            |
+In C#, `Destructor`, `Finalize`, and `Dispose` are all used to clean up resources, but they handle memory management and unmanaged resources (like file handles, database connections, or COM objects) in fundamentally different ways.
+
+The biggest distinction is that `Destructor` and `Finalize` are the exact same thing under the hood, whereas Dispose is an entirely separate mechanism.
+
+| Feature        | Destructor(~ClassName)   | Finalize()         | Dispose()                           |
 |----------------|--------------------------|--------------------|-------------------------------------|
-| `Destructor`   | `~ClassName() { }`       | GC (non-deterministic) | Alias for `Finalize()` in C#     |
-| `Finalize()`   | `protected override void Finalize()` | GC | Last resort cleanup of unmanaged resources |
-| `Dispose()`    | `IDisposable.Dispose()`  | Developer / `using` | Deterministic cleanup of managed + unmanaged resources |
+| Purpose        | Cleanup unmanaged resources | Actual running cleanup method called by GC | Deterministic release of resources  |
+| Called By      | Garbage Collector        | Garbage Collector | Developer/Used code                  |
+| Can be called explicitly? |No             | No                |Yes                                   |
+| Execution Time | Non-deterministic        | Non-deterministic | Deterministic                        |
+| Used for       | Unmanaged resources      | Unmanaged resources |  Managed and unmanaged resources   |
+| Performance    | Slower                   | Slower            | Faster                               |
+| Interface Required | No                   | No                | IDisposable                          |
+
+
 
 **Destructor / Finalize** (non-deterministic — GC decides when):
 
@@ -3194,13 +2607,17 @@ using var fh = new FileHandler("data.txt");
 // Dispose() called automatically at end of scope
 ```
 
-**Best practice (.NET 10):** Implement `IDisposable` for deterministic cleanup. Use `IAsyncDisposable` + `await using` for async resources. Always call `GC.SuppressFinalize(this)` in `Dispose()` if you have a finalizer.
+**Best practice:** 
+
+Implement `IDisposable` for deterministic cleanup. Use `IAsyncDisposable` + `await using` for async resources. Always call `GC.SuppressFinalize(this)` in `Dispose()` if you have a finalizer.
 
 <div align="right">
     <b><a href="#table-of-contents">↥ back to top</a></b>
 </div>
 
-## Q. Could you explain the difference between Func vs. Action vs. Predicate?
+## Q. Explain the difference between Func vs. Action vs. Predicate?
+
+**Func** is used when a method returns a value, **Action** is used when a method performs an operation and returns nothing (void), and **Predicate** is a specialized delegate that takes one parameter and returns a `bool` for condition checking or filtering.
 
 All three are built-in generic delegate types in `System`:
 
@@ -3210,29 +2627,45 @@ All three are built-in generic delegate types in `System`:
 | `Func<T, R>`  | `R (T arg)`                        | `R`        | Transform/compute, returns a value  |
 | `Predicate<T>`| `bool (T arg)`                     | `bool`     | Test a condition (subset of Func)   |
 
+**1. Func**
+
+Use Func when your method calculates or retrieves something and needs to return that value. The last generic type parameter always specifies the return type.
+
+* **Syntax**: `Func<input_types, return_type>`
+* **Example**: A method that takes two integers and returns their sum.
+
 ```cs
-// Action<T> — does something, returns nothing
-Action<string> print = msg => Console.WriteLine(msg);
-print("Hello Action"); // Output: Hello Action
-
-// Func<T, TResult> — transforms and returns
+// Definition: Takes two ints, returns an int
 Func<int, int, int> add = (a, b) => a + b;
-Console.WriteLine(add(3, 4)); // Output: 7
-
-Func<string, string> toUpper = s => s.ToUpperInvariant();
-Console.WriteLine(toUpper("hello")); // Output: HELLO
-
-// Predicate<T> — returns bool (used in List<T>.FindAll, RemoveAll, etc.)
-Predicate<int> isEven = n => n % 2 == 0;
-var numbers = new List<int> { 1, 2, 3, 4, 5, 6 };
-var evens = numbers.FindAll(isEven);
-Console.WriteLine(string.Join(", ", evens)); // Output: 2, 4, 6
-
-// Predicate<T> is equivalent to Func<T, bool>
-Func<int, bool> isEvenFunc = n => n % 2 == 0;
+int result = add(5, 3); // result is 8
 ```
 
-**Key takeaway:** `Predicate<T>` is essentially `Func<T, bool>` — use `Func` in LINQ, and `Predicate` with older `List<T>` APIs.
+**2. Action**
+
+Use Action when your method performs an operation but does not return any data (it returns void).
+
+* **Syntax**: `Action<input_types>`
+* **Example**: A method that prints a message to the console.
+
+```cs
+// Definition: Takes a string, returns void
+Action<string> printMessage = message => Console.WriteLine(message);
+
+printMessage("Hello World!"); // Prints to console
+```
+
+**3. Predicate**
+
+Use Predicate when you need to test a condition on a single object. It is a specialized version of `Func<T, bool>`, meaning `Predicate<int>` behaves exactly the same as `Func<int, bool>`. It is heavily used in LINQ methods like `.FindAll()` or `.Exists()`.
+
+* **Syntax**: `Predicate<input_type>`
+* **Example**: A method that checks if a number is even.
+
+```cs
+// Definition: Takes an int, returns true or false
+Predicate<int> isEven = number => number % 2 == 0;
+bool check = isEven(4); // check is true
+```
 
 <div align="right">
     <b><a href="#table-of-contents">↥ back to top</a></b>
@@ -3240,7 +2673,9 @@ Func<int, bool> isEvenFunc = n => n % 2 == 0;
 
 ## Q. What is a namespace and is it compulsory?
 
-A **namespace** is a logical container that organises types (classes, interfaces, enums, etc.) and prevents naming conflicts between different libraries or code areas.
+A **namespace** is a logical container that organizes types (classes, interfaces, enums, etc.) and prevents naming conflicts between different libraries or code areas.
+
+**Example:**
 
 ```cs
 namespace MyApp.Services;  // file-scoped namespace (C# 10+)
@@ -3250,6 +2685,7 @@ public class ProductService { }
 ```
 
 **Is it compulsory?** No. Types declared without a namespace go into the **global namespace** and can be accessed without qualification. However, omitting namespaces is strongly discouraged in production code because:
+
 - Name collisions become likely as a project grows.
 - IntelliSense, tooling, and `using` directives rely on namespaces.
 
@@ -3273,12 +2709,15 @@ global::System.Console.WriteLine("Using global namespace");
 
 ## Q. What do you think about empty destructor?
 
-An **empty destructor** is harmful and should be avoided. Even with no code, it has a negative performance impact:
+An **empty destructor** (officially called a **finalizer** in C#) is a major anti-pattern and should be avoided. Even with no code, it has a negative performance impact:
 
 **Why it\'s harmful:**
+
 - The GC moves objects with finalizers to the **finalization queue**, requiring an extra GC cycle to collect them.
 - An empty destructor causes this overhead without any benefit.
 - Objects survive an extra GC generation, increasing memory pressure.
+
+**Example:**
 
 ```cs
 // BAD — empty destructor adds GC overhead with zero benefit
@@ -3294,17 +2733,21 @@ public class MyClass
 }
 ```
 
-**Rule:** Only add a destructor/finalizer if the class **directly owns unmanaged resources** (e.g., native handles, COM objects). And if you have a finalizer, always also implement `IDisposable` and call `GC.SuppressFinalize(this)` in `Dispose()`.
+**Note:** 
+
+Only add a destructor/finalizer if the class **directly owns unmanaged resources** (e.g., native handles, COM objects). And if you have a finalizer, always also implement `IDisposable` and call `GC.SuppressFinalize(this)` in `Dispose()`.
 
 <div align="right">
     <b><a href="#table-of-contents">↥ back to top</a></b>
 </div>
 
-## Q. What are the different types of "USING/HAS A" relationship?
+## Q. What are the different types of "USING/HAS-A" relationship?
 
-"HAS-A" is a **composition** relationship — one class contains or uses an instance of another class. C# supports three levels of HAS-A:
+The different types of "USING" or "HAS-A" relationships in Object-Oriented Programming (OOP) are **Association**, **Aggregation**, and **Composition**. These relationships define how objects interact, contain, or manage the lifecycle of other objects instead of inheriting behavior through an "IS-A" (inheritance) relationship.
 
-**1. Association** — objects are related but have independent lifecycles.
+**1. Association (Uses-A, Loose Ownership)**
+
+Association is a generic term for any relationship between objects, but in this specific context, it represents a structural relationship where objects work together without establishing a parent-child ownership. They simply pass messages or call methods on each other.
 
 ```cs
 // Teacher knows about a Student but doesn\'t own it
@@ -3312,7 +2755,9 @@ public class Teacher { public void Teach(Student s) => Console.WriteLine($"Teach
 public class Student { public string Name { get; set; } = ""; }
 ```
 
-**2. Aggregation** — a "whole-part" relationship where the part can exist independently.
+**2. Aggregation (Has-A, Weak Ownership)**
+
+In an aggregation relationship, the child object can exist independently of the parent container. If the parent object is destroyed, the child object continues to exist elsewhere in the application lifecycle.
 
 ```cs
 // Department contains Employees, but Employees can exist without a Department
@@ -3324,7 +2769,9 @@ public class Department
 }
 ```
 
-**3. Composition** — a strong "whole-part" relationship; the part cannot exist without the whole.
+**3. Composition (Has-A, Strong Ownership)** 
+
+In a composition relationship, the contained object cannot exist independently of its parent container. The parent object is responsible for creating and destroying the child object.
 
 ```cs
 // Engine only exists as part of a Car — created and destroyed with it
@@ -3352,31 +2799,73 @@ public class Engine { public void Start() => Console.WriteLine("Engine started")
 
 ## Q. Differentiate between Composition vs Aggregation vs Association?
 
-See the [USING/HAS A relationship](#q-what-are-the-different-types-of-usinghas-a-relationship) question above for the full breakdown.
+These are three types of **"has-a" relationships** between classes, differing in ownership and lifetime coupling.
 
-**Quick differentiation:**
+**1. Association**
 
-- **Association**: Knows-about. Objects interact but neither owns the other.
-- **Aggregation**: Has-a. Whole holds parts, but parts can exist independently (weak ownership).
-- **Composition**: Contains-a. Whole creates and owns parts; parts cannot exist alone (strong ownership).
+A general relationship where objects know about each other, but neither owns the other. Both live independently.
 
 ```cs
-// Association
-public class Order { public void Process(Customer c) { } }
-
-// Aggregation — customer exists outside the order
-public class ShoppingCart
-{
-    public List<Customer> SharedCustomers { get; } = [];
+class Doctor {
+    public Patient Patient { get; set; }  // Doctor knows about Patient
 }
 
-// Composition — address is created and owned by customer
-public class Customer
-{
-    private readonly Address _address; // owned, created here
-    public Customer(string city) => _address = new Address(city);
+class Patient {
+    public Doctor Doctor { get; set; }  // Patient knows about Doctor
 }
+// Doctor and Patient exist independently — one can exist without the other
 ```
+
+**Key**: No ownership. Loosest coupling.
+
+**2. Aggregation**
+
+A "whole-part" relationship where the part can exist without the whole. The child\'s lifetime is independent.
+
+```cs
+class Department {
+    public List<Employee> Employees { get; set; }  // Department has Employees
+}
+
+class Employee { }
+
+// If Department is deleted, Employees still exist
+var emp = new Employee();
+var dept = new Department { Employees = new List<Employee> { emp } };
+// dept goes away — emp survives
+```
+
+**Key**: Part can live without the whole. Shared ownership possible.
+
+**3. Composition**
+
+The part cannot exist without the whole. The whole creates and destroys its parts.
+
+```cs
+class House {
+    private readonly Room _room;
+
+    public House() {
+        _room = new Room();  // House creates Room — owns it completely
+    }
+}
+
+class Room { }
+
+// If House is destroyed, Room is destroyed with it
+// Room has no meaning outside of a House
+```
+
+**Key**: Part\'s lifetime is tied to the whole. Exclusive ownership.
+
+**Quick Comparison**
+
+|            |Association|	Aggregation	|Composition|
+|------------|------------|-------------|-----------|
+|Ownership	 |None	      |Weak (shared)|	Strong (exclusive)|
+|Lifetime dependency | Independent	|Independent	|Part dies with whole|
+|Relationship |"uses-a"	|"has-a"|	"owns-a"|
+|Example	|Doctor ↔ Patient | Department → Employee|	House → Room|
 
 <div align="right">
     <b><a href="#table-of-contents">↥ back to top</a></b>
@@ -3384,71 +2873,100 @@ public class Customer
 
 ## Q. What are circular references?
 
-A **circular reference** occurs when two or more objects reference each other, forming a cycle (A ’ B ’ A, or A ’ B ’ C ’ A). In .NET, the GC handles circular references via tracing (mark-and-sweep), so they don\'t cause memory leaks in managed code by themselves.
+A circular reference in C# occurs when two or more resources depend on each other directly or indirectly, creating an endless loop of dependencies. In C#, circular references generally manifest in three different layers: **Object Level (Memory)**, **Architecture Level (Projects)**, and **Dependency Injection (DI)**.
 
-However, circular references cause problems in:
-- **Serialization** (JSON/XML infinite loop)
-- **Dependency injection** (circular dependency between services)
-- **COM / unmanaged interop** (reference counting can\'t break cycles)
+The .NET Garbage Collector handle object-level circular references, project-level circular dependencies cause compilation issues and typically indicate tight coupling. They are usually resolved interfaces, dependency inversion, or better architectural design.
 
-```cs
-public class Parent
-{
-    public Child? Child { get; set; }
-    public string Name = "Parent";
-}
+**1. Object-Level Circular References**
 
-public class Child
-{
-    public Parent? Parent { get; set; } // circular reference
-    public string Name = "Child";
-}
-
-var parent = new Parent();
-var child  = new Child();
-parent.Child  = child;
-child.Parent  = parent; // circle: parent ’ child ’ parent
-
-// Serialization issue:
-// JsonSerializer.Serialize(parent); // throws JsonException: cycle detected
-
-// Fix with ReferenceHandler.Preserve or break the cycle:
-var options = new System.Text.Json.JsonSerializerOptions
-{
-    ReferenceHandler = System.Text.Json.Serialization.ReferenceHandler.Preserve
-};
-string json = System.Text.Json.JsonSerializer.Serialize(parent, options);
-Console.WriteLine(json);
-```
-
-<div align="right">
-    <b><a href="#table-of-contents">↥ back to top</a></b>
-</div>
-
-## Q. What is weak reference in C#?
-
-A **weak reference** (`WeakReference<T>`) allows you to hold a reference to an object without preventing the garbage collector from collecting it. If there are no other (strong) references to the object, the GC can reclaim its memory even though your weak reference still exists.
+This occurs in code when class instances hold references to each other. A classic example is a Parent-Child relationship or a doubly-linked list node
 
 ```cs
-var data = new byte[1024 * 1024]; // 1 MB object
-var weakRef = new WeakReference<byte[]>(data);
+public class Parent 
+{
+    public Child MyChild { get; set; }
+}
 
-// data still has a strong reference, so it\'s alive
-Console.WriteLine(weakRef.TryGetTarget(out _)); // True
+public class Child 
+{
+    public Parent MyParent { get; set; }
+}
 
-// Remove the strong reference
-data = null!;
-GC.Collect(); // force GC for demo purposes
+// Usage
+Parent parent = new Parent();
+Child child = new Child();
 
-if (weakRef.TryGetTarget(out byte[]? recovered))
-    Console.WriteLine("Still alive");
-else
-    Console.WriteLine("Collected by GC"); // likely after GC
+parent.child = child;
+child.Parent = parent;
 ```
 
-**Use cases:**
-- **Caches** — hold entries without preventing GC from reclaiming them under memory pressure.
-- **Event handlers** — avoid memory leaks when the publisher outlives the subscriber.
+```
+Parent ----> Child
+  ^             |
+  |             |
+  |             v
+  +-------------+
+```
+
+**2. Project-Level Circular References (Build Errors)**
+
+This happens when Project A references Project B, and Project B tries to reference Project A.
+
+```
+ProjectA ---> ProjectB
+ProjectB ---> ProjectA
+```
+
+This creates a build-time circular dependency and the compiler cannot resolve it.
+
+**3. Dependency Injection Circular References**
+
+This happens when you configure your application\'s DI container (like the native .NET IServiceCollection) to resolve services that mutually require each other in their constructors.
+
+```cs
+public class ServiceA(IServiceB serviceB) { }
+public class ServiceB(IServiceA serviceA) { }
+```
+
+**How to Avoid Circular Dependencies**
+
+**1. User Interfaces**
+
+```cs
+public interface IParent
+{
+    string Name { get; }
+}
+
+public class Parent : IParent 
+{
+
+}
+
+Public class Child 
+{
+    public IParent Parent { get; set; }
+}
+```
+
+This reduces coupling and follows the Dependency Inversion Principle (DIP).
+
+**2. Refactor the Design**
+
+If two classes constantly need each other, it may indicate a design issue. Consider introducing a mediator, service, or shared abstraction.
+
+**3. Use a Shared Contract Library**
+
+For project-level circular dependencies:
+
+```
+     Contracts
+     ^        ^
+     |        |
+  ProjectA ProjectB
+```
+
+Move common interfaces/models into a separate project referenced by both.
 
 <div align="right">
     <b><a href="#table-of-contents">↥ back to top</a></b>
@@ -3456,25 +2974,46 @@ else
 
 ## Q. Explain weak and strong references?
 
-- **Strong reference**: Any normal variable holding an object. Keeps the object alive — the GC will not collect it.
-- **Weak reference**: A `WeakReference<T>` that does not prevent GC from collecting the object.
+**1. Strong References**
+
+A strong reference tells the Garbage Collector that the object is currently in use. As long as a strong reference to an object exists, the GC is strictly forbidden from collecting it.
 
 ```cs
-// Strong reference — object stays alive
-var obj = new List<int> { 1, 2, 3 }; // strong
-
-// Weak reference — object can be collected if no strong ref exists
-var weak = new WeakReference<List<int>>(obj);
-
-Console.WriteLine(weak.TryGetTarget(out _)); // True — obj is alive (strong ref exists)
-
-obj = null!; // remove strong reference
-GC.Collect();
-
-Console.WriteLine(weak.TryGetTarget(out _)); // False — likely collected
+// This is a strong reference
+MyClass obj = new MyClass(); 
 ```
 
-**Key point:** As long as at least one **strong reference** exists, the GC will not collect the object. When all strong references are removed, the GC may collect it — and any `WeakReference<T>` pointing to it will return `false` from `TryGetTarget`.
+**2. Weak References**
+
+A weak reference allows you to access an object, but it does not protect the object from the Garbage Collector. If the GC runs and finds that an object only has weak references pointing to it, it will destroy the object and reclaim the memory anyway.
+
+```cs
+// Creating a weak reference
+var obj = new MyClass();
+var weak = new WeakReference<MyClass>(obj);
+
+obj = null; // remove strong reference — GC may now collect it
+
+// Always use TryGetTarget — the object may be gone
+if (weak.TryGetTarget(out var target))
+{
+    target.DoSomething(); // still alive
+}
+else
+{
+    // collected — recreate or handle accordingly
+}
+```
+
+**When to use weak references**
+
+- **Caches** - Avoid holding memory when system is under pressure
+- **Event handlers** - Prevent memory leaks when subscriber outlives publisher
+- **Large objects you can recreate** - Pay memory cost only when needed
+
+**Note:** 
+
+As long as at least one **strong reference** exists, the GC will not collect the object. When all strong references are removed, the GC may collect it — and any `WeakReference<T>` pointing to it will return `false` from `TryGetTarget`.
 
 <div align="right">
     <b><a href="#table-of-contents">↥ back to top</a></b>
@@ -3482,95 +3021,118 @@ Console.WriteLine(weak.TryGetTarget(out _)); // False — likely collected
 
 ## Q. How can you use Interfaces in C# to reduce coupling and improve maintainability?
 
-Interfaces define contracts that decouple **what** a component does from **how** it does it. By depending on interfaces instead of concrete classes, your code becomes easier to test, extend, and maintain.
+Interfaces reduce coupling by allowing classes to depend on abstractions rather than concrete implementations. This makes the code more flexible, testable and maintainable because implementation can be changed, extended, or mocked without modifying the consuming classes. Interface also support Dependency Injection and help achieve the Open/Close principle.
+
+Interfaces reduce coupling and improve maintainability by acting as a strict behavioral contract between components, ensuring that a class depends on *what* an object can do rather than *how* it does it
+
+**Coupling**
+
+Coupling refers to how dependent one class in on another
+
+**Example:**
 
 ```cs
-// Interface (contract)
-public interface IEmailService
-{
-    Task SendAsync(string to, string subject, string body);
-}
+// Tightly Coupled Code
 
-// Two concrete implementations — easily swappable
-public class SmtpEmailService : IEmailService
+public class EmailService
 {
-    public async Task SendAsync(string to, string subject, string body)
+    public void Send(string message)
     {
-        Console.WriteLine($"SMTP ’ {to}: {subject}");
-        await Task.CompletedTask;
+        Console.WriteLine($"Email Sent: {message}");
     }
 }
 
-public class SendGridEmailService : IEmailService
+public class NotificationManager
 {
-    public async Task SendAsync(string to, string subject, string body)
+    private EmailService _emailService = new EmailService();
+
+    public void Notification(string message)
     {
-        Console.WriteLine($"SendGrid ’ {to}: {subject}");
-        await Task.CompletedTask;
+        _emailService.Send(message);
     }
 }
-
-// Consumer depends on IEmailService, NOT on Smtp or SendGrid
-public class UserRegistrationService(IEmailService emailService)
-{
-    public async Task RegisterAsync(string email)
-    {
-        Console.WriteLine($"User {email} registered.");
-        await emailService.SendAsync(email, "Welcome!", "Thanks for joining.");
-    }
-}
-
-// Easy to swap: change the DI registration, not the service code
-var service = new UserRegistrationService(new SmtpEmailService());
-await service.RegisterAsync("user@example.com");
 ```
 
-**Benefits:**
-- **Testability:** Inject a mock `IEmailService` in unit tests — no real email sent.
-- **Extensibility:** Add `TwilioEmailService` without touching `UserRegistrationService`.
-- **Reduced coupling:** `UserRegistrationService` doesn\'t know or care which email provider is used.
+**Problems:**
 
-<div align="right">
-    <b><a href="#table-of-contents">↥ back to top</a></b>
-</div>
+* NotificationManager depends directly on EmailService.
+* Difficult to replace with SMS or WhatsApp notifications.
+* Hard to unit test because the dependency is fixed.
 
-## Q. What happens if the inherited interfaces have conflicting method names?
+**Using Interface to Reduce Coupling**
 
-When a class implements multiple interfaces with the same method signature, you can use **explicit interface implementation** to provide a separate implementation for each.
+**Step 1:** Create an Interface
 
 ```cs
-public interface ILogger  { void Log(string msg); }
-public interface IAuditor { void Log(string msg); } // same method name
-
-public class ActivityTracker : ILogger, IAuditor
+public interface INotificationService
 {
-    // Explicit: only callable via ILogger reference
-    void ILogger.Log(string msg)  => Console.WriteLine($"[LOG]   {msg}");
+    void Send(string message);
+}
+```
 
-    // Explicit: only callable via IAuditor reference
-    void IAuditor.Log(string msg) => Console.WriteLine($"[AUDIT] {msg}");
+**Step 2:** Implement the Interface
 
-    // Optional: a public method on the class itself
-    public void TrackActivity(string activity)
+```cs
+public class EmailService : INotificationService
+{
+    public void Send(string message)
     {
-        ((ILogger)this).Log(activity);
-        ((IAuditor)this).Log(activity);
+        Console.WriteLine($"Email Sent: {message}");
     }
 }
 
-var tracker = new ActivityTracker();
-tracker.TrackActivity("User login");
-// Output:
-// [LOG]   User login
-// [AUDIT] User login
-
-// Disambiguate via interface reference
-ILogger  logger  = tracker;
-IAuditor auditor = tracker;
-
-logger.Log("Via ILogger");   // Output: [LOG]   Via ILogger
-auditor.Log("Via IAuditor"); // Output: [AUDIT] Via IAuditor
+public class SmsService : INotificationService 
+{
+    public void Send(string message) 
+    {
+        Console.WriteLine($"SMS Sent: {message}");
+    }
+}
 ```
+
+**Step 3:** Depend on the Interface
+
+```cs
+public class NotificationManager 
+{
+    private readonly INotificationService _notificationService;
+
+    public NotificationManager(INotificationService notificationService)
+    {
+        _notificationService = notificationService;
+    }
+
+    public void Notification(string message) 
+    {
+        _notificationService.Send(message);
+    }
+}
+```
+
+**Usage**
+
+```cs
+// Email Service
+INotificationService service = new EmailService();
+NotificationManager manager = new NotificationManager(service);
+
+manager.Notification("Email Notification Message!");
+
+// SMS Service
+INotificationService smsService = new SmsService();
+manager = new NotificationManager(smsService);
+
+manager.Notification("SMS Notification Message!");
+```
+
+**Benefits**
+
+* **Reduced Coupling**: Classes depend on abstractions, not concrete classes
+* **Better Maintainability**: Implementations can change independently
+* **Extensibility**: New implementations can be added easily
+* **Testability**: Mock implementations can be injected
+* **Dependency Injection**: Works seamlessly with ASP.NET Core DI
+* **Open/Close Principle**: Extend behavior without modifying existing code 
 
 <div align="right">
     <b><a href="#table-of-contents">↥ back to top</a></b>
@@ -3578,7 +3140,20 @@ auditor.Log("Via IAuditor"); // Output: [AUDIT] Via IAuditor
 
 ## Q. What is the purpose of the `volatile` keyword in C#?
 
-The `volatile` keyword indicates that a field may be modified by multiple threads concurrently. It instructs the compiler and runtime to always read from and write to the field\'s actual memory location, preventing CPU caching or instruction reordering optimisations that could cause stale reads.
+The `volatile` keyword in C# is used in **multithreading programming** to indicate that a field\'s value may be modified by multiple threads concurrently. It tells the compiler and runtime not to optimize access to that field in a way that could cause one thread to see a stale value.
+
+It prevents certain compiler and CPU optimizations but does not provide atomicity or full thread safety. For complex synchronization, `lock` or `Interlocked` should be used instead.
+
+**Why do we need volatile**
+
+Normally, for performance reasons, a CPU or compiler may:
+
+* Cache a variable\'s value in a register
+* Reorder memory read/write operations.
+
+In a multithreaded application, this can cause one thread to see an outdated value. Marking a filed as **volatile** helps ensure that reads and writes occur directly against memory with appropriate visibility guarantees.
+
+**Example:**
 
 ```cs
 public class SharedState
@@ -3613,7 +3188,9 @@ await worker;
 
 ## Q. What is the purpose of the `checked` keyword in C#?
 
-The `checked` keyword enables **overflow checking** for arithmetic operations on integer types. Without `checked`, integer overflow wraps around silently; with `checked`, it throws an `OverflowException`.
+The `checked` keyword in C# is used to **enable overflow checking** for integral numeric operations and conversions. When an arithmetic exceeds the range of the target data type, a `System.OverflowException` is thrown instead of silently wrapping around.
+
+**Example:**
 
 ```cs
 int max = int.MaxValue; // 2,147,483,647
@@ -3621,18 +3198,21 @@ int max = int.MaxValue; // 2,147,483,647
 // Unchecked (default) — wraps around silently
 int overflowed = max + 1;
 Console.WriteLine(overflowed); // Output: -2147483648 (wrong!)
-
-// Checked — throws OverflowException
+```
+```cs
+// 1. Expression Form 
 try
 {
-    int result = checked(max + 1); //  throws OverflowException
+    int max = int.MaxValue;
+    int result = checked(max + 1); 
 }
 catch (OverflowException ex)
 {
-    Console.WriteLine($"Overflow caught: {ex.Message}");
+    Console.WriteLine(ex.Message); // Arithmetic operation resulted in an overflow
 }
-
-// Checked block — applies to all arithmetic in the block
+```
+```cs
+// 2. Statement Block Form
 checked
 {
     int a = int.MaxValue;
@@ -3640,54 +3220,22 @@ checked
 }
 ```
 
-**`unchecked` keyword** explicitly suppresses overflow checking (useful when you want wraparound by design, e.g., hash code calculations):
+**2. `unchecked` keyword** 
+
+The unchecked keyword in C# is used to suppress overflow checking for integral-type arithmetic operations and conversions. When an overflow occurs, C# does not throw an exception. Instead, the value wraps around and any excess bits are discarded.
 
 ```cs
 int hash = unchecked(int.MaxValue + 1); // -2147483648 — intentional wrap
 ```
 
-<div align="right">
-    <b><a href="#table-of-contents">↥ back to top</a></b>
-</div>
+**checked vs unchecked**
 
-## Q. What is the purpose of the `this` keyword in C#?
-
-The `this` keyword refers to the **current instance** of a class. It is used to:
-
-1. **Disambiguate** between fields and parameters with the same name.
-2. **Chain constructors** within the same class.
-3. **Pass the current instance** as an argument to a method.
-4. **Invoke extension methods** explicitly.
-5. **Return the current instance** (fluent builder pattern).
-
-```cs
-public class Builder
-{
-    private string _name = "";
-    private int _age;
-
-    // 1. Disambiguate field vs. parameter
-    public Builder SetName(string name) { this._name = name; return this; }
-
-    // 5. Return current instance (fluent API)
-    public Builder SetAge(int age)  { _age = age; return this; }
-
-    public override string ToString() => $"{_name}, {_age}";
-
-    // 2. Constructor chaining
-    public Builder() : this("Unknown", 0) { }
-    public Builder(string name, int age) { _name = name; _age = age; }
-}
-
-var result = new Builder()
-    .SetName("Pradeep")
-    .SetAge(30)
-    .ToString();
-
-Console.WriteLine(result); // Output: Pradeep, 30
-```
-
-**In primary constructors (C# 12+):** `this` still refers to the current instance and can be used in method bodies.
+|Feature  | checked | unchecked |
+|---------|--------|-----------|
+|Overflow detection | Yes | No |
+|Overflow behavior | Throw OverflowException | Wraps/truncates value|
+|Data safety | High | Lower |
+|Performance | Slight overhead | Faster |
 
 <div align="right">
     <b><a href="#table-of-contents">↥ back to top</a></b>
@@ -3695,52 +3243,74 @@ Console.WriteLine(result); // Output: Pradeep, 30
 
 ## Q. What is the purpose of the `base` keyword in C#?
 
-The `base` keyword refers to the **base class** of the current class. It is used to:
+The **base** keyword in C# is used in a derived class to access members of its parent class. It is primarily used to call base class constructors, involve overridden base class methods, and access hidden base class members. 
 
-1. **Call a base class constructor** from a derived class constructor.
-2. **Call a base class method** that has been overridden.
+**1. Call a base class method that has been overridden**
+
+When a derived class overrides a method, you can still invoke the original implementation using **base**.
+
+**Example:**
 
 ```cs
-public class Vehicle
+class Animal
 {
-    protected string Model { get; }
-
-    public Vehicle(string model)
+    public virtual void Speak()
     {
-        Model = model;
-        Console.WriteLine($"Vehicle created: {model}");
-    }
-
-    public virtual void Describe()
-        => Console.WriteLine($"Vehicle: {Model}");
-}
-
-public class Car : Vehicle
-{
-    public int Doors { get; }
-
-    // 1. Call base constructor
-    public Car(string model, int doors) : base(model)
-    {
-        Doors = doors;
-        Console.WriteLine($"Car created: {model}, {doors} doors");
-    }
-
-    // 2. Call overridden base method
-    public override void Describe()
-    {
-        base.Describe(); // calls Vehicle.Describe()
-        Console.WriteLine($"Doors: {Doors}");
+        Console.WriteLine("Animal Speaks");
     }
 }
 
-var car = new Car("Tesla Model 3", 4);
-car.Describe();
-// Output:
-// Vehicle created: Tesla Model 3
-// Car created: Tesla Model 3, 4 doors
-// Vehicle: Tesla Model 3
-// Doors: 4
+class Dog : Animal 
+{
+    public override void Speak()
+    {
+        base.Speak(); // Calls Animal.Speak();
+        Console.WriteLine("Dog barks");
+    }
+}
+```
+
+**2. Call a base class constructor**
+
+Use **base(...)** to explicitly invoke a constructor of the parent class. This is commonly used when the base class requires parameters.
+
+```cs
+class Person
+{
+    public Person(string name) 
+    {
+        Console.WriteLine($"Name: {name}");
+    }
+}
+
+class Employee : Person 
+{
+    public Employee(string name) : base(name)
+    {
+        Console.WriteLine("Employee Created");
+    }
+}
+```
+
+**3. Access Hidden Base Class Members**
+
+If a derived class defines a member with the same name as the base class member, base lets you access the parent\'s version.
+
+```cs
+class Parent
+{
+    public string Name = "Parent";
+}
+
+class Child : Parent
+{
+    public string Name = "Child";
+    public void Display() 
+    {
+        Console.WriteLine(base.Name); //Parent
+        Console.WriteLine(Name); // Child
+    }
+}
 ```
 
 <div align="right">
@@ -3749,61 +3319,31 @@ car.Describe();
 
 ## Q. What is the purpose of the `params` keyword in C#?
 
-The `params` keyword allows a method to accept a **variable number of arguments** of the same type. The caller can pass a comma-separated list, an array, or nothing at all.
+The **params** keyword in C# enables a method to accept a variable number of arguments of the same type. It simplifies method calls by allowing multiple values to be passed without explicitly creating an array. The **param** parameter must be be the last parameter in the method and only one **params** parameter is allowed per method.
 
-**C# 13 enhancement:** `params` now works with any collection type (`IEnumerable<T>`, `Span<T>`, `ReadOnlySpan<T>`, `List<T>`, etc.) — not just arrays.
-
-**Traditional `params` (all versions):**
+**Example:**
 
 ```cs
-public int Sum(params int[] numbers)
-    => numbers.Sum();
-
-Console.WriteLine(Sum(1, 2, 3));           // Output: 6
-Console.WriteLine(Sum(10, 20, 30, 40));    // Output: 100
-Console.WriteLine(Sum());                  // Output: 0
-Console.WriteLine(Sum(new[] { 5, 5, 5 })); // Output: 15
-```
-
-**`params ReadOnlySpan<T>` (C# 13 / .NET 9+) — zero allocation:**
-
-```cs
-public static double Average(params ReadOnlySpan<double> values)
+public static void DisplayNumbers(params int[] numbers)
 {
-    if (values.IsEmpty) return 0;
-    double sum = 0;
-    foreach (var v in values) sum += v;
-    return sum / values.Length;
+    foreach(int number in numbers)
+    {
+        Console.WriteLine(number);
+    }
 }
 
-Console.WriteLine(Average(10.0, 20.0, 30.0)); // Output: 20
+// Usage
+DisplayNumbers(10, 20, 30);
+DisplayNumbers(1, 2, 3, 4, 5);
+DisplayNumbers(); // Valid
 ```
 
-**Rules:**
+**Note:**
+
 - Only one `params` parameter per method.
 - Must be the last parameter.
 - Cannot be combined with `ref`/`out`.
-
-<div align="right">
-    <b><a href="#table-of-contents">↥ back to top</a></b>
-</div>
-
-## Q. What is the purpose of the `yield` keyword in C#?
-
-The `yield` keyword enables **lazy iterator methods** that return elements one at a time on demand. See the detailed answer in the [yield with iterator example](#q-what-is-the-purpose-of-the-yield-keyword-in-c-provide-an-example-of-using-it-with-an-iterator) section below.
-
-**Quick example:**
-
-```cs
-public IEnumerable<int> Squares(int n)
-{
-    for (int i = 1; i <= n; i++)
-        yield return i * i;
-}
-
-foreach (var s in Squares(5))
-    Console.Write(s + " "); // Output: 1 4 9 16 25
-```
+- **C# 13 enhancement:** `params` now works with any collection type (`IEnumerable<T>`, `Span<T>`, `ReadOnlySpan<T>`, `List<T>`, etc.) — not just arrays.
 
 <div align="right">
     <b><a href="#table-of-contents">↥ back to top</a></b>
@@ -3811,79 +3351,49 @@ foreach (var s in Squares(5))
 
 ## Q. What is the `async` and `await` keyword in C#?
 
-`async` and `await` are keywords that enable **asynchronous programming** in C# without blocking the calling thread. They are built on top of `Task` and `Task<T>` (and `ValueTask`/`ValueTask<T>` for low-allocation scenarios).
+In C#, `async` and `await` are keywords used to write asynchronous code, allowing you to perform long-running tasks like database queries, network requests, or file I/O without freezing the main thread. This ensures your user interfaces remain responsive and server applications utilize resources efficiently.  
 
-- `async` marks a method as asynchronous; it must return `void`, `Task`, `Task<T>`, `ValueTask`, or `ValueTask<T>`.
-- `await` suspends the current method until the awaited operation completes, freeing the thread for other work.
+* **async keyword**: Placed in a method signature to signal that the method is asynchronous and enables the use of the await keyword inside it. An async method runs synchronously until it hits its first await expression.  
 
-**Basic example:**
+* **await keyword**: Suspends the execution of the method and yields control back to the caller while the underlying task executes in the background. Once the task finishes, execution resumes right where it left off. 
 
-```cs
-public async Task<string> FetchDataAsync(string url)
-{
-    using var client = new HttpClient();
-    string content = await client.GetStringAsync(url);
-    return content;
-}
-
-// Caller
-string data = await FetchDataAsync("https://api.example.com/data");
-Console.WriteLine(data);
-```
-
-**`IAsyncEnumerable<T>` — async streaming (C# 8+):**
-
-Stream data asynchronously without loading everything into memory.
+**Example:**
 
 ```cs
-public async IAsyncEnumerable<int> GenerateAsync()
+using System;
+using System.Threading.Tasks;
+
+class Program
 {
-    for (int i = 1; i <= 5; i++)
+    static async Task Main() 
     {
-        await Task.Delay(100); // simulate async work
-        yield return i;
+        Console.WriteLine("Start");
+
+        await WaitAsync();
+
+        Console.WriteLine("End");
+    }
+
+    static async Task WaitAsync()
+    {
+        await Task.Delay(3000); //Wait for 3 seconds asynchronously
     }
 }
 
-await foreach (var value in GenerateAsync())
-    Console.Write(value + " "); // Output: 1 2 3 4 5
+// Output
+
+// Start
+// (waits 3 seconds)
+// End 
 ```
 
-**`Task.WhenAll` and `Task.WhenAny`:**
+**Common Usage:**
 
-```cs
-// Run multiple async tasks in parallel
-var t1 = FetchDataAsync("https://api1.example.com");
-var t2 = FetchDataAsync("https://api2.example.com");
-
-string[] results = await Task.WhenAll(t1, t2);
-```
-
-**`ValueTask<T>` for performance (.NET 5+):**
-
-Use when a method often completes synchronously (avoids Task heap allocation).
-
-```cs
-public async ValueTask<int> GetCachedValueAsync(string key)
-{
-    if (_cache.TryGetValue(key, out int val))
-        return val; // synchronous fast-path, no heap alloc
-    return await LoadFromDbAsync(key);
-}
-```
-
-**Cancellation support:**
-
-```cs
-public async Task ProcessAsync(CancellationToken ct = default)
-{
-    for (int i = 0; i < 100; i++)
-    {
-        ct.ThrowIfCancellationRequested();
-        await DoWorkAsync(i, ct);
-    }
-}
-```
+* Database Queries (**ToListAsync**, **ExecuteReaderAsync**)
+* HTTP/API Calls (**GetAsync**, **PostAsync**)
+* File Operations (**ReadAllTextAsync**, **WriteAllTextAsync**)
+* Azure Storage/Service Bus Operations
+* Long-running I/O Operations
 
 <div align="right">
     <b><a href="#table-of-contents">↥ back to top</a></b>
@@ -3891,46 +3401,77 @@ public async Task ProcessAsync(CancellationToken ct = default)
 
 ## Q. What is the difference between `override` and `new` keywords?
 
-Both `override` and `new` affect how a derived class method relates to a base class method, but they behave very differently at runtime.
+In C#, the `override` keyword replaces a **virtual** base class method to achieve runtime polymorphism, whereas the `new` keyword **hides** a base class method without participating in polymorphism and uses compile-time resolution.
 
-| Aspect              | `override`                                   | `new`                                           |
-|---------------------|----------------------------------------------|-------------------------------------------------|
-| Requires `virtual`  | Yes — base method must be `virtual`/`abstract`| No — works on any base method                  |
-| Runtime dispatch    | Polymorphic (dynamic) — actual type decides  | Static — reference type decides                |
-| Intent              | Replace the base implementation              | Hide the base method (method hiding)            |
-| Best practice       | Use for intentional polymorphism             | Rarely needed; often a design smell             |
+**1. `override` Keyword**
 
-**`override` — polymorphic dispatch (runtime type wins):**
+Use override when you want the derived class to provide a new implementation of a virtual, abstract, or already overridden method.
+
+**Example:**
 
 ```cs
 public class Animal
 {
-    public virtual string Speak() => "...";
+    public virtual void Speak()
+    {
+        Console.WriteLine("Animal speaks");
+    }
 }
 
 public class Dog : Animal
 {
-    public override string Speak() => "Woof"; // replaces Animal.Speak
+    public override void Speak() 
+    {
+        Console.WriteLine("Dog barks");
+    }
 }
 
-Animal a = new Dog();
-Console.WriteLine(a.Speak()); // Output: Woof (Dog\'s version — runtime type wins)
+Animal obj = new Dog();
+Console.WriteLine(obj.Speak()); // Output: Dog barks
 ```
 
-**`new` — method hiding (reference type wins):**
+Key Points
+
+* Base method must be marked **virtual**, **abstract**, or **override**.
+* Supports **runtime polymorphism**.
+* Method called depends on the **actual object type**, not the reference type.
+* Recommended when extending inheritance hierarchies.
+
+**2. `new` Keyword:**
+
+Use **new** when you intentionally want to **hide** a member inherited from the base class.
+
+**Example:**
 
 ```cs
-public class Cat : Animal
+public class Animal
 {
-    public new string Speak() => "Meow"; // hides Animal.Speak — NOT polymorphic
+    public void Speak()
+    {
+        Console.WriteLine("Animal speaks");
+    }
 }
 
-Animal a = new Cat();
-Console.WriteLine(a.Speak()); // Output: ... (Animal\'s version — reference type wins!)
+public class Dog : Animal
+{
+    public new void Speak() 
+    {
+        Console.WriteLine("Dog barks");
+    }
+}
 
-Cat c = new Cat();
-Console.WriteLine(c.Speak()); // Output: Meow (Cat reference — Cat\'s version)
+Animal obj = new Dog();
+Console.WriteLine(obj.Speak()); // Output: Animal speaks
 ```
+
+**Comparison Table**
+
+| Feature             | `override`                     | `new`                     |
+|---------------------|--------------------------------|---------------------------|
+| Purpose             | Replaces base implementation   | Hide base implementation  |
+| Polymorphism        | Runtime                        | Compile-time              |
+| Method chosen by    | Object type                    | Reference type            |
+| Typical Use         | Extending inherited behavior   | Intentional method hiding |
 
 **Key takeaway:** Use `override` for true polymorphism. Use `new` only when you intentionally want to hide a base member without polymorphic dispatch — and document why.
 
@@ -3940,90 +3481,60 @@ Console.WriteLine(c.Speak()); // Output: Meow (Cat reference — Cat\'s version)
 
 ## Q. Why do we need the `out` keyword?
 
-The `out` keyword allows a method to **return multiple values** by passing parameters by reference. Unlike `ref`, the variable passed as `out` does **not** need to be initialised before the call — the method *must* assign a value to it before returning.
+In C#, the `out` keyword is primarily used to pass arguments to methods by reference, allowing a method to return multiple values from a single method call. While a standard method can only return one value via the `return` statement, `out` parameters let you pass additional variables into the method that the method must populate before it exits.
 
-**Primary use cases:**
-1. Return multiple values from a single method (before tuples were preferred).
-2. The `TryXxx` pattern — return a `bool` and an output value simultaneously.
+**1. Returning Multiple Values**
+
+**Example:** 
 
 ```cs
-// Basic out parameter
-public bool TryDivide(int a, int b, out int result)
+void GetCoordinates(out int x, out int y)
 {
-    if (b == 0) { result = 0; return false; }
-    result = a / b;
-    return true;
+    x = 10; // Must be assigned
+    y = 20; // Must be assigned
 }
 
-// Caller — variable declared inline (C# 7+)
-if (TryDivide(10, 2, out int quotient))
-    Console.WriteLine(quotient); // Output: 5
+// Usage
+GetCoordinates(out int currentX, out int currentY);
+Console.WriteLine($"X: {currentX}, Y: {currentY}");
 
-if (!TryDivide(10, 0, out _)) // discard with _
-    Console.WriteLine("Cannot divide by zero");
 ```
 
-**Built-in TryParse pattern (.NET):**
+**2. Try-Parse Pattern:**
+
+The `int.TryParse` return a `bool` (whether the operation succeeded or failed) and use an `out` parameter to give you the actual parsed value if it succeeded.
+
+**Example:** 
 
 ```cs
-string input = "42";
-if (int.TryParse(input, out int value))
-    Console.WriteLine($"Parsed: {value}"); // Output: Parsed: 42
+string input = "12345";
 
-// Discard when you only need the bool
-bool isValid = int.TryParse("abc", out _); // false
-```
-
-**Multiple out parameters:**
-
-```cs
-public void GetMinMax(int[] arr, out int min, out int max)
+// If parsing succeeds, 'result' holds 12345 and the method returns true
+if (int.TryParse(input, out int result))
 {
-    min = arr.Min();
-    max = arr.Max();
+    Console.WriteLine($"Success! Number is {result}");
+}
+else
+{
+    Console.WriteLine("Invalid number.");
+}
+```
+
+**Tuples (Modern Alternatives):**
+
+In modern C#, you can often use **Tuples** instead of `out` parameters to return multiple values, which results in cleaner, more readable code:
+
+**Example:** 
+
+```cs
+// Using a Tuple instead of out parameters
+(int x, int y) GetCoordinates() 
+{
+    return (10, 20);
 }
 
-GetMinMax(new[] { 3, 1, 4, 1, 5, 9 }, out int mn, out int mx);
-Console.WriteLine($"Min={mn}, Max={mx}"); // Min=1, Max=9
+var (x, y) = GetCoordinates();
 ```
-
-**Note:** For new code, prefer **tuples** (`(int min, int max) GetMinMax(...)`) over multiple `out` parameters — they are more readable and don\'t require pre-declaration.
-
-<div align="right">
-    <b><a href="#table-of-contents">↥ back to top</a></b>
-</div>
-
-## Q. What is the `params` keyword in C#?
-
-The `params` keyword lets a method accept a **variable number of arguments** without the caller needing to create an array explicitly. It must be the last parameter in the signature.
-
-**C# 13 / .NET 9+ enhancement:** `params` now supports any collection type — `ReadOnlySpan<T>`, `IEnumerable<T>`, `List<T>`, etc. — not just arrays.
-
-```cs
-// Traditional params array (all .NET versions)
-public static int Sum(params int[] numbers) => numbers.Sum();
-
-Console.WriteLine(Sum(1, 2, 3));        // Output: 6
-Console.WriteLine(Sum(10, 20));         // Output: 30
-Console.WriteLine(Sum());               // Output: 0
-Console.WriteLine(Sum([5, 5, 5]));      // Output: 15 (pass array directly)
-
-// params ReadOnlySpan<T> (C# 13 / .NET 9+) — zero heap allocation
-public static double Average(params ReadOnlySpan<double> values)
-{
-    if (values.IsEmpty) return 0;
-    double total = 0;
-    foreach (var v in values) total += v;
-    return total / values.Length;
-}
-
-Console.WriteLine(Average(10.0, 20.0, 30.0)); // Output: 20
-```
-
-**Rules:**
-- Only **one** `params` parameter per method.
-- Must be the **last** parameter.
-- Cannot be combined with `ref`, `out`, or `in`.
 
 <div align="right">
     <b><a href="#table-of-contents">↥ back to top</a></b>
@@ -4031,30 +3542,48 @@ Console.WriteLine(Average(10.0, 20.0, 30.0)); // Output: 20
 
 ## Q. What is the purpose of the `yield` keyword in C#? Provide an example of using it with an iterator?
 
-The `yield` keyword is used inside an **iterator method** to return elements one at a time, enabling lazy evaluation. The method\'s state is preserved between calls, so execution resumes where it left off.
+The `yield` keyword in C# is used to create an iterator. It allows you to return elements one at a time from a collection without creating and storing the entire collection in memory. Instead, values are generated lazily (on demand) when the caller enumerates them.
 
-- `yield return` — returns the next value to the caller.
-- `yield break` — stops the iteration.
+The C# compiler converts the iterator method into a state machine that implements `IEnumerable<T>` and `IEnumerator<T>`. The compiler automatically handles:
+
+* Current position
+* Resume point
+* MoveNext()
+* State tracking
 
 **Key benefits:**
-- Lazy evaluation: elements are generated on demand, not all at once.
-- Memory efficient: no need to build a full collection in memory.
+
+- **Lazy evaluation**: elements are generated on demand, not all at once.
+- **Memory efficient**: no need to build a full collection in memory.
 - Works with `foreach`, LINQ, and `await foreach` (when returning `IAsyncEnumerable<T>`).
 
 **Example — synchronous iterator:**
 
 ```cs
-public IEnumerable<int> EvenNumbers(int max)
+using System;
+using System.Collection.Generic;
+
+class Program
 {
-    for (int i = 0; i <= max; i += 2)
+    static IEnumerable<int> GetNumbers()
     {
-        Console.WriteLine($"Yielding {i}");
-        yield return i;
+        yield return 1;
+        yield return 2;
+        yield return 3;
+    }
+    static void Main()
+    {
+        foreach(int number in GetNumbers())
+        {
+            Console.WriteLine(number);
+        }
     }
 }
 
-foreach (var n in EvenNumbers(10))
-    Console.Write(n + " "); // Output: 0 2 4 6 8 10
+// Output
+// 1
+// 2
+// 3
 ```
 
 **Example — infinite sequence with `yield`:**
@@ -4075,120 +3604,31 @@ Console.WriteLine(string.Join(", ", first10));
 // Output: 0, 1, 1, 2, 3, 5, 8, 13, 21, 34
 ```
 
-**Example — async iterator (C# 8+, .NET Core 3+):**
+**Example — async iterator:**
 
 ```cs
 public async IAsyncEnumerable<string> ReadLinesAsync(string path)
 {
     await foreach (var line in File.ReadLinesAsync(path))
+    {
         yield return line.ToUpperInvariant();
+    }       
 }
 
 await foreach (var line in ReadLinesAsync("data.txt"))
+{
     Console.WriteLine(line);
+}
 ```
 
-<div align="right">
-    <b><a href="#table-of-contents">↥ back to top</a></b>
-</div>
+**When should use yield**
 
-## Q. What is the "yield" keyword used for in C#?
-
-The `yield` keyword is used in an **iterator method** to lazily produce a sequence of values one at a time. See the full answer with examples in the [`yield` with iterator](#q-what-is-the-purpose-of-the-yield-keyword-in-c-provide-an-example-of-using-it-with-an-iterator) section above.
-
-**Key points:**
-- `yield return <value>` — returns the next element and suspends execution until the next iteration.
-- `yield break` — ends the sequence early.
-- The method return type must be `IEnumerable<T>`, `IEnumerator<T>`, or `IAsyncEnumerable<T>`.
-- State is preserved between `yield return` calls — no manual state machine needed.
-
-```cs
-// Lazy sequence — elements generated only when consumed
-public IEnumerable<int> Countdown(int from)
-{
-    for (int i = from; i >= 0; i--)
-        yield return i;
-    yield return -1; // sentinel — indicates sequence ended
-}
-
-foreach (var n in Countdown(3))
-    Console.Write(n + " "); // Output: 3 2 1 0 -1
-
-// Short-circuit: yield break stops iteration
-public IEnumerable<int> TakeWhilePositive(IEnumerable<int> source)
-{
-    foreach (var item in source)
-    {
-        if (item <= 0) yield break;
-        yield return item;
-    }
-}
-
-var result = TakeWhilePositive([5, 3, 1, -2, 4]).ToList();
-Console.WriteLine(string.Join(", ", result)); // Output: 5, 3, 1
-```
-
-<div align="right">
-    <b><a href="#table-of-contents">↥ back to top</a></b>
-</div>
-
-## Q. What is the importance of "this" keyword?
-
-The `this` keyword refers to the **current instance** of a class or struct. 
-
-**Summary of uses:**
-
-| Use | Description |
-|-----|-------------|
-| Disambiguate | Distinguish between a field and a parameter with the same name |
-| Constructor chaining | `this(...)` calls another constructor in the same class |
-| Pass current instance | Pass `this` as an argument to other methods |
-| Fluent API | Return `this` from methods to enable method chaining |
-| Extension methods | The extended type\'s instance is accessible as `this` in the extension |
-
-```cs
-public class Counter
-{
-    private int _count;
-
-    // 1. Disambiguate field vs. parameter
-    public Counter(int count) => this._count = count;
-
-    // 4. Fluent API — return this
-    public Counter Increment() { _count++; return this; }
-    public Counter Add(int n)  { _count += n; return this; }
-
-    public int Value => _count;
-
-    // 2. Constructor chaining
-    public Counter() : this(0) { } // delegates to Counter(int)
-}
-
-var result = new Counter()
-    .Increment()
-    .Increment()
-    .Add(5)
-    .Value;
-
-Console.WriteLine(result); // Output: 7
-```
-
-**`this` in primary constructors (C# 12+):**
-
-```cs
-public class Order(int id, string customer)
-{
-    public int Id { get; } = id;
-    public string Customer { get; } = customer;
-
-    // this refers to the current instance in methods
-    public Order WithCustomer(string newCustomer) => new Order(this.Id, newCustomer);
-}
-
-var o1 = new Order(1, "Alice");
-var o2 = o1.WithCustomer("Bob");
-Console.WriteLine(o2.Customer); // Output: Bob
-```
+* Reading large files line by line
+* Streaming database/query results
+* Tree/graph traversal
+* Generating sequences
+* Custom collections
+* LINQ-style data processing
 
 <div align="right">
     <b><a href="#table-of-contents">↥ back to top</a></b>
@@ -4196,77 +3636,60 @@ Console.WriteLine(o2.Customer); // Output: Bob
 
 ## Q. What is the difference between `ref` and `out` keywords?
 
-Both `ref` and `out` pass arguments **by reference** (the method receives a pointer to the original variable, not a copy), but they have different rules around initialization.
+The `ref` requires the variable to be initialized before being passed and allows the method to both read and modify the value. `out` does not require initialization before the call, but the method must assign a value before returning. `ref` is used for input/output parameters, whereas `out` is typically used to return additional values from a method.
+
+**Difference**
 
 | Aspect | `ref` | `out` |
 |--------|-------|-------|
 | Must be initialized before call | **Yes** — caller must assign first | **No** — can be uninitialized |
 | Method must assign before return | No — method may or may not modify it | **Yes** — method must assign before returning |
 | Primary use | Two-way data exchange | Return multiple values from a method |
-| Inline declaration (C# 7+) | No | Yes — `out int result` |
+| Inline declaration | No | Yes — `out int result` |
 | Discard allowed | No | Yes — `out _` |
 
-**`ref` — read AND write by caller and method:**
+**Example:** `ref`**
 
 ```cs
-public void Double(ref int value)
+/**
+ * The variable must already have a value
+ */
+class Program
 {
-    value *= 2; // modifies the caller\'s variable
+    static void Double(ref int number)
+    {
+        number *= 2;
+    }
+    static void Main()
+    {
+        int x = 10
+        Double(ref x);
+        
+        Console.WriteLine(x); // 20
+    }
 }
-
-int x = 5;
-Double(ref x);
-Console.WriteLine(x); // Output: 10
 ```
 
-**`out` — write-only output; method must assign:**
+**Example:** `out`
 
 ```cs
-public bool TryParse(string s, out int result)
+/*
+ * The variable does not need to be initialized
+ */
+class Program
 {
-    if (int.TryParse(s, out result))
-        return true;
-    result = 0; // must assign before return
-    return false;
+    static void GetValues(out in result) 
+    {
+        result = 10; // Mandatory
+    }
+    static void Main()
+    {
+        int x; // Not initialized
+
+        GetValues(out x);
+        Console.WriteLine(x); // 10
+    }
 }
-
-// Inline declaration (C# 7+)
-if (TryParse("42", out int value))
-    Console.WriteLine(value); // Output: 42
-
-// Discard when result not needed
-if (TryParse("abc", out _))
-    Console.WriteLine("valid");
-else
-    Console.WriteLine("invalid"); // Output: invalid
-```
-
-**Side-by-side comparison:**
-
-```cs
-// ref — x must be assigned before passing
-int x = 10;
-Multiply(ref x, 3);
-Console.WriteLine(x); // Output: 30
-
-static void Multiply(ref int n, int factor) => n *= factor;
-
-// out — y does NOT need to be assigned before passing
-GetSquare(5, out int y);
-Console.WriteLine(y); // Output: 25
-
-static void GetSquare(int n, out int result) => result = n * n;
-```
-
-**Modern alternative — prefer tuples for multiple return values:**
-
-```cs
-// Instead of multiple out parameters:
-public (int Min, int Max) GetMinMax(int[] arr) =>
-    (arr.Min(), arr.Max());
-
-var (min, max) = GetMinMax([3, 1, 4, 1, 5, 9]);
-Console.WriteLine($"Min={min}, Max={max}"); // Min=1, Max=9
 ```
 
 <div align="right">
@@ -4275,55 +3698,89 @@ Console.WriteLine($"Min={min}, Max={max}"); // Min=1, Max=9
 
 ## Q. What is a `partial` class in C#?
 
-A **partial class** splits the definition of a class, struct, interface, or record across multiple files. All parts are combined into a single type at compile time.
+A **partial class** allows a class definition to be split across multiple files using the **partial** keyword. The compiler combines all parts into a single class at compile time. It is commonly used to separate auto-generated code from custom code and to improve maintainability of large classes.
 
 **Use cases:**
+
 - Machine-generated code (e.g., source generators, designers, scaffolding) in one file + human-written logic in another.
 - Large classes split for organizational clarity.
 
 **Example:**
 
 ```cs
-// File: Order.cs
-public partial class Order
+// File: EmployeeName.cs
+public partial class Employee
 {
-    public int Id { get; init; }
-    public string CustomerName { get; init; } = string.Empty;
-}
+    public string Name { get; set; }
 
-// File: Order.Validation.cs
-public partial class Order
+    public void PrintName()
+    {
+        Console.WriteLine($"Employee Name: {Name}");
+    }
+}
+```
+```cs
+// File: EmployeeAddress.cs
+public partial class Employee
 {
-    public bool IsValid() =>
-        Id > 0 && !string.IsNullOrWhiteSpace(CustomerName);
-}
+    public string Address { get; set; }
 
-// File: Order.Display.cs
-public partial class Order
+    public void PrintAddress()
+    {
+        Console.WriteLine($"Employee Address: {Address}");
+    }
+}
+```
+```cs
+// Main Program: Program.cs
+Employee emp = new Employee
 {
-    public override string ToString() => $"Order #{Id} for {CustomerName}";
-}
+    Name = "Pradeep",
+    Address = "Bengaluru"
+};
 
-// Usage
-var order = new Order { Id = 1, CustomerName = "Pradeep" };
-Console.WriteLine(order);           // Output: Order #1 for Pradeep
-Console.WriteLine(order.IsValid()); // Output: True
+emp.PrintName();
+emp.PrintAddress();
 ```
 
-**Partial methods (C# 9+):**
+**Partial Methods:**
 
-Allows one part to declare a method signature and another to optionally implement it. If not implemented, calls are removed by the compiler.
+**Partial Methods** in C# are special methods that can be declared in one part of a partial `class`/`struct` and optionally implemented in another part. They are mainly used to provide extension points in generated code without impacting performance.
+
+**Example:**
 
 ```cs
+using System;
+
+// 1. File A: The setup (Declaration)
 public partial class DataProcessor
 {
-    public partial void OnDataLoaded(string data); // declaration
+    partial void OnDataLoaded(string data);
+
+    public void Load(string data)
+    {
+        // Calling the hook
+        OnDataLoaded(data); 
+    }
 }
 
+// 2. File B: The action (Implementation)
 public partial class DataProcessor
 {
-    public partial void OnDataLoaded(string data) // implementation
-        => Console.WriteLine($"Loaded: {data}");
+    partial void OnDataLoaded(string data)
+    {
+        Console.WriteLine($"Loaded: {data}");
+    }
+}
+
+// 3. Execution
+class Program
+{
+    static void Main()
+    {
+        DataProcessor processor = new DataProcessor();
+        processor.Load("Sample Data"); // Outputs: Loaded: Sample Data
+    }
 }
 ```
 
@@ -4333,9 +3790,20 @@ public partial class DataProcessor
 
 ## Q. What is a `static` class in C#?
 
-A **static class** is a class that cannot be instantiated or inherited. All its members must also be `static`. It is sealed by default.
+A **static class** in C# is a class declared with the **static** keyword. It cannot be instantiated, can contain only static members, and is accessed using the class name rather than an object. Static classes are typically used for utility or helper methods, such as the .NET **Math** class.
+
+**Key Characteristics**
+
+- **No Instantiation**: You cannot create an object of a static class.
+
+- **No Inheritance**: A static class is implicitly `sealed`. It cannot be used as a base class for other classes, and it can only inherit from `System.Object`.
+
+- **Static Members Only**: It cannot contain instance fields, methods, or constructors. Adding a non-static member triggers a compile-time error.
+
+- **Static Constructor**: It can feature a single static constructor to initialize static state. The .NET runtime automatically executes this constructor before the class is first accessed.
 
 **Use cases:**
+
 - Utility/helper methods (e.g., `Math`, `File`, `Path`).
 - Extension method containers.
 - Factory methods or constants shared globally.
@@ -4343,40 +3811,26 @@ A **static class** is a class that cannot be instantiated or inherited. All its 
 **Example:**
 
 ```cs
+/**
+ * Static Class 
+ */
 public static class MathHelper
 {
     public const double GoldenRatio = 1.6180339887;
 
-    public static double CircleArea(double radius) => Math.PI * radius * radius;
+    public static double CircleArea(double radius) {
+        return Math.PI * radius * radius;
+    } 
 
-    public static int Clamp(int value, int min, int max)
-        => Math.Max(min, Math.Min(max, value));
+    public static int Clamp(int value, int min, int max) 
+    {
+        return Math.Max(min, Math.Min(max, value));
+    }     
 }
 
 Console.WriteLine(MathHelper.CircleArea(5));   // Output: 78.53...
 Console.WriteLine(MathHelper.Clamp(15, 0, 10)); // Output: 10
 ```
-
-**Extension method host (must be static class):**
-
-```cs
-public static class StringExtensions
-{
-    public static bool IsEmail(this string s) =>
-        s.Contains('@') && s.Contains('.');
-}
-
-Console.WriteLine("user@example.com".IsEmail()); // True
-```
-
-**Key rules:**
-
-| Rule | Detail |
-|------|--------|
-| Cannot be instantiated | `new MathHelper()` is a compile error |
-| Cannot be inherited | Implicitly `sealed` |
-| All members must be `static` | Including nested types |
-| Can have `static` constructor | Runs once before first access |
 
 <div align="right">
     <b><a href="#table-of-contents">↥ back to top</a></b>
@@ -4384,60 +3838,142 @@ Console.WriteLine("user@example.com".IsEmail()); // True
 
 ## Q. What are the different types of classes in C#?
 
-C# supports several class types, each serving a distinct purpose:
+In C#, a **class** is a blueprint for creating objects. C# supports several types of classes, each designed for a specific purpose.
 
-| Class type | Description |
-|---|---|
-| **Concrete class** | The default — can be instantiated directly |
-| **Abstract class** | Cannot be instantiated; may contain abstract members that derived classes must implement |
-| **Sealed class** | Cannot be inherited (e.g., `string`, `StringBuilder`) |
-| **Static class** | Cannot be instantiated or inherited; all members are `static` |
-| **Partial class** | Definition split across multiple files; combined at compile time |
-| **Generic class** | Parameterised by one or more type arguments (e.g., `List<T>`) |
-| **Record class** | Immutable reference type with value-based equality (C# 9+) |
-| **Nested class** | Declared inside another class |
+**1. Concrete Class**
 
-**Examples:**
+This is the standard, most common type of class. It can be instantiated using the `new` keyword and supports full object-oriented features like encapsulation, inheritance, and polymorphism.
 
 ```cs
-// Concrete
-public class Car { public string Model { get; set; } = ""; }
-
-// Abstract
-public abstract class Shape { public abstract double Area(); }
-
-// Sealed
-public sealed class Singleton
+public class Employee
 {
-    public static Singleton Instance { get; } = new();
-    private Singleton() { }
+    public string Name { get; set; }
 }
 
-// Static
-public static class MathUtils
-{
-    public static double Square(double x) => x * x;
-}
-
-// Generic
-public class Repository<T> where T : class
-{
-    private readonly List<T> _store = [];
-    public void Add(T item) => _store.Add(item);
-    public IEnumerable<T> GetAll() => _store;
-}
-
-// Record (C# 9+) — immutable, value equality
-public record class Product(string Name, decimal Price);
-
-var p1 = new Product("Laptop", 999m);
-var p2 = new Product("Laptop", 999m);
-Console.WriteLine(p1 == p2); // True (value equality)
-
-// Partial (split across files)
-public partial class Order { public int Id { get; init; } }
-public partial class Order { public bool IsValid() => Id > 0; }
+Employee emp = new Employee();
 ```
+
+**2. Abstract Class**
+
+An abstract class acts as a partial blueprint meant only to be inherited by other subclasses. It cannot be instantiated directly. It can contain both fully implemented methods and unimplemented "abstract" methods that derived classes are strictly required to override.
+
+```cs
+public abstract class Animal
+{
+    public abstract void MakeSound();
+}
+
+public class Dog : Animal
+{
+    public override void MakeSound()
+    {
+        Console.WriteLine("Bark");
+    }
+}
+```
+
+**3. Sealed Class**
+
+A sealed class is the exact opposite of an abstract class; it cannot be inherited by any other class. Developers use the sealed modifier to prevent other programmers from overriding or altering the intended behavior of a critical system component.
+
+```cs
+public sealed class Logger 
+{
+    public void Log(string message)
+    {
+        Console.WriteLine(message);
+    }
+}
+```
+
+**4. Static Class**
+
+A static class cannot be instantiated or inherited. It serves purely as a container for utility or helper methods. Every member inside it (methods, properties, fields) must also be declared as `static`, and they are accessed directly using the class name.
+
+```cs
+public static class MathHelper
+{
+    public static int Add(int a, int b)
+    {
+        return a + b;
+    }
+}
+
+// Usage
+int sum = MathHelper.Add(10, 20);
+```
+
+**5. Partial Class**
+
+A partial class allows you to split a single class definition across multiple `.cs` files. When the application compiles, the .NET compiler merges these files into one seamless class. This is highly useful for organizing massive codebases or separating human-written logic from auto-generated UI code.
+
+```cs
+// Person1.cs
+public partial class Person
+{
+    public string FirstName { get; set; }
+}
+```
+
+```cs
+// Person2.cs
+public partial class Person
+{
+    public string LastName { get; set; }
+}
+```
+
+**6. Nested Class**
+
+A nested class is a class declared entirely inside another class. It is typically used to hide helper components that are only relevant to the operation of the outer class, thus enhancing encapsulation.
+
+```cs
+public class Outer
+{
+    public class Inner 
+    {
+        public void Display()
+        {
+            Console.WriteLine("Nested Class");
+        }
+    }
+}
+```
+
+**7. Generic Class**
+
+Generic classes allow you to define a class with type placeholders (`<T>`). Instead of hardcoding a specific data type (like int or string), the specific type is defined dynamically when the object is created. This maximizes code reusability and type safety.
+
+```cs
+public class Repository<T>
+{
+    public T Data { get; set; }
+}
+
+// Usage
+Repository<string> repo = new Repository<string>();
+```
+
+**8. Record Class**
+
+A record class is a modern C# feature designed specifically for immutable data modeling rather than operational logic. Records provide built-in functionality for value-based equality checking and concise syntax.
+
+```cs
+public record Employee(int Id, string Name);
+```
+
+**Summary Comparison**
+
+| Class type         | Can Create Object? | Can Inherit? | Common Use         |
+|--------------------|--------------------|--------------|--------------------|
+| **Concrete class** | Yes                | Yes          | Regular classes    |
+| **Abstract class** | No                 | Yes          | Base classes       |     
+| **Sealed class**   | Yes                | No           | Prevent inheritance|
+| **Static class**   | No                 | No           | Utility methods    |
+| **Partial class**  | Yes                | Yes          | Split class across files|
+| **Generic class**  | Yes                | Yes          | Reusable type-safe code|
+| **Record class**   | Yes                | Yes          | Immutable data models|
+| **Nested class**   | Yes                | Yes          | Helper classes      |
 
 <div align="right">
     <b><a href="#table-of-contents">↥ back to top</a></b>
@@ -4445,128 +3981,44 @@ public partial class Order { public bool IsValid() => Id > 0; }
 
 ## Q. Are private class members inherited to the derived class?
 
-**Yes — private members are inherited (they exist in memory), but they are not accessible in derived classes.**
+Yes — private members are inherited (they exist in memory), but they are not directly accessible in derived classes.
 
 The derived class contains the private members of the base class as part of its object layout, but the compiler prevents direct access to them from derived class code.
 
+**Example:**
+
 ```cs
-public class Base
+public class BaseClass
 {
-    private int _secret = 42;      // private field
-    private void PrivateHelper()   // private method
-        => Console.WriteLine("Base private method");
+    // Inherited, but NOT accessible by DerivedClass
+    private int _secretCode = 12345; 
 
-    public int GetSecret() => _secret;    // public accessor
-    protected void CallHelper() => PrivateHelper(); // can call internally
-}
-
-public class Derived : Base
-{
-    public void Show()
+    // Inherited AND accessible. Provides an indirect way to access the private field.
+    public int GetSecretCode() 
     {
-        // Console.WriteLine(_secret);  //  compile error — not accessible
-        // PrivateHelper();             //  compile error — not accessible
-
-        Console.WriteLine(GetSecret()); // … access via public method
-        CallHelper();                   // … access via protected method
+        return _secretCode; 
     }
 }
 
-var d = new Derived();
-d.Show();
-// Output:
-// 42
-// Base private method
-```
-
-**Proof that private members exist in derived objects:**
-
-```cs
-// Reflection can reveal them
-var fields = typeof(Derived)
-    .GetFields(System.Reflection.BindingFlags.NonPublic |
-               System.Reflection.BindingFlags.Instance);
-
-foreach (var f in fields)
-    Console.WriteLine(f.Name); // Output: _secret (inherited but private)
+public class DerivedClass : BaseClass
+{
+    public void Display()
+    {
+        // Console.WriteLine(_secretCode); // Compile Error: '_secretCode' is inaccessible due to its protection level.
+        
+        Console.WriteLine(GetSecretCode()); //  Works! Accesses the inherited private field via an inherited public method.
+    }
+}
 ```
 
 **Summary:**
 
-| Member access | Inherited (exists in memory)? | Accessible in derived class? |
-|---|---|---|
-| `public` | … | … |
-| `protected` | … | … |
-| `internal` | … | … (same assembly) |
-| `private` | … |  |
-
-<div align="right">
-    <b><a href="#table-of-contents">↥ back to top</a></b>
-</div>
-
-## Q. What are partial classes?
-
-A **partial class** splits a single class definition across multiple source files. The `partial` keyword is required on all parts. The compiler merges them into one class at compile time.
-
-**Use cases:**
-- **Code generators** — one file is machine-generated (e.g., EF Core scaffold, WinForms Designer), the other is hand-written.
-- **Large classes** — split for organizational clarity without breaking encapsulation.
-- **Source generators** (C# 9+) — generators add members to a partial class you define.
-
-```cs
-// File: Customer.cs  — hand-written
-public partial class Customer
-{
-    public int Id { get; init; }
-    public string Name { get; init; } = string.Empty;
-    public string Email { get; init; } = string.Empty;
-}
-
-// File: Customer.Validation.cs — hand-written
-public partial class Customer
-{
-    public bool IsValid() =>
-        Id > 0 &&
-        !string.IsNullOrWhiteSpace(Name) &&
-        Email.Contains('@');
-}
-
-// File: Customer.g.cs — could be machine-generated
-public partial class Customer
-{
-    public override string ToString() => $"[{Id}] {Name} <{Email}>";
-}
-
-// Usage — all parts are merged into one Customer type
-var c = new Customer { Id = 1, Name = "Pradeep", Email = "p@example.com" };
-Console.WriteLine(c);           // Output: [1] Pradeep <p@example.com>
-Console.WriteLine(c.IsValid()); // Output: True
-```
-
-**Partial methods (C# 9+ — must have access modifiers):**
-
-```cs
-public partial class DataPipeline
-{
-    // Declared in one part — implementation is optional in older C#
-    // In C# 9+, partial methods with access modifiers MUST be implemented
-    public partial void OnProcessed(string data);
-}
-
-public partial class DataPipeline
-{
-    public partial void OnProcessed(string data)
-        => Console.WriteLine($"Processed: {data}");
-}
-
-var pipeline = new DataPipeline();
-pipeline.OnProcessed("record-1"); // Output: Processed: record-1
-```
-
-**Rules:**
-- All parts must have the same access modifier.
-- All parts must be in the same assembly and namespace.
-- Works on classes, structs, interfaces, and records.
+| Access Modifier | Inherited | Accessible in Derived Class |
+|-------------|-----|-----|
+| `public`    | Yes | Yes |
+| `protected` | Yes | Yes |
+| `internal`  | Yes (same assembly) | Yes (same assembly) |
+| `private`   | Yes | No  |
 
 <div align="right">
     <b><a href="#table-of-contents">↥ back to top</a></b>
@@ -4574,50 +4026,48 @@ pipeline.OnProcessed("record-1"); // Output: Processed: record-1
 
 ## Q. What is the difference between a struct and a class in C#?
 
-Both `struct` and `class` define types with members, but they have fundamental behavioral differences.
+A `class` is a reference type stored on the heap and supports inheritance, polymorphism, and shared references. A `struct` is value type that stores data by value, creates copies during assignment, cannot participate in class inheritance, and is best suited for small, immutable data structures like Point, DateTime etc.
 
 | Feature                 | `class`                              | `struct`                              |
 |-------------------------|--------------------------------------|---------------------------------------|
-| Type kind               | Reference type (heap)                | Value type (stack / inline in object) |
-| Null                    | Can be `null`                        | Cannot be `null` (unless `Nullable<T>`)|
+| Type                    | Reference Type                       | Value Type                            |
+| Memory Allocation       | Heap                                 | Stack (typically) or inline            |
+| Nullability             | Can be `null`                        | Cannot be `null` (unless `Nullable<T>`)|
 | Assignment              | Copies the reference                 | Copies the entire value               |
 | Inheritance             | Supports full inheritance            | Cannot inherit (only interfaces)      |
-| Default constructor     | Compiler generates one               | Auto-provided; custom allowed (C# 10+)|
+| Default Constructor     | Compiler generates one               | Auto-provided; custom allowed (C# 10+)|
 | `record` syntax         | `record class` (C# 9+)              | `record struct` (C# 10+)             |
-| Performance             | Heap allocation + GC pressure        | Stack-allocated, GC-friendly          |
+| Performance             | Better for large objects            | Better for small lightweight objects    |
+| Destructor              | Supported                           | Not Supported                           |
 
-**Class example (reference semantics):**
-
-```cs
-public class PointClass { public int X; public int Y; }
-
-var a = new PointClass { X = 1, Y = 2 };
-var b = a;       // b references the same object
-b.X = 99;
-Console.WriteLine(a.X); // Output: 99 (same object)
-```
-
-**Struct example (value semantics):**
+**Example:** Class (Reference Type)
 
 ```cs
-public struct PointStruct { public int X; public int Y; }
-
-var a = new PointStruct { X = 1, Y = 2 };
-var b = a;       // b is a copy
-b.X = 99;
-Console.WriteLine(a.X); // Output: 1 (original unchanged)
-```
-
-**`record struct` (C# 10+) — immutable value type with equality:**
-
-```cs
-public readonly record struct Vector2D(double X, double Y)
-{
-    public double Length => Math.Sqrt(X * X + Y * Y);
+public class PointClass 
+{ 
+    public int X; 
 }
 
-var v = new Vector2D(3, 4);
-Console.WriteLine(v.Length); // Output: 5
+var a = new PointClass { X = 10 };
+var b = a;       // b references the same object
+b.X = 20;
+
+Console.WriteLine(a.X); // Output: 20 (same object)
+```
+
+**Example:** Struct (Value Type):
+
+```cs
+public struct PointStruct 
+{ 
+    public int X; 
+}
+
+var a = new PointStruct { X = 10 };
+var b = a;       // b is a copy
+b.X = 20;
+
+Console.WriteLine(a.X); // Output: 10 (original unchanged)
 ```
 
 **Guidelines:**
@@ -4633,7 +4083,7 @@ Console.WriteLine(v.Length); // Output: 5
 
 Access modifiers control the visibility and accessibility of types and members in C#.
 
-| Modifier              | Accessible from                                      |
+| Access Modifier       | Accessible from                                      |
 |-----------------------|------------------------------------------------------|
 | `public`              | Anywhere (same assembly + other assemblies)          |
 | `private`             | Only within the same class or struct                 |
@@ -4698,24 +4148,23 @@ file class InternalHelper
 
 When you add any constructor with parameters, the compiler stops generating the default (no-parameter) constructor automatically. To keep both, you must declare both explicitly:
 
+**Example:**
+
 ```cs
 public class Person
 {
     public string Name { get; }
-    public int Age { get; }
 
     // 1. Explicit no-parameter constructor (compiler no longer auto-generates this)
     public Person()
     {
         Name = "Unknown";
-        Age  = 0;
     }
 
     // 2. Parameterized constructor
     public Person(string name)
     {
         Name = name;
-        Age  = 0;
     }
 }
 
@@ -4729,14 +4178,27 @@ Console.WriteLine(p2.Name); // Output: Pradeep
 **Tip:** Use constructor chaining (`this()`) to avoid duplication:
 
 ```cs
+/**
+ * Constructor Chaining
+ */
 public class Person
 {
     public string Name { get; }
-    public int Age { get; }
+    public int Age { get; } 
 
-    public Person() : this("Unknown") { }            // chains to string ctor
-    public Person(string name) : this(name, 0) { }   // chains to full ctor
-    public Person(string name, int age) { Name = name; Age = age; }
+    public Person() : this("Unknown") 
+    { 
+        // chains to string ctor
+    }            
+    public Person(string name) : this(name, 0) 
+    { 
+        // chains to full ctor
+    }   
+    public Person(string name, int age) 
+    { 
+        Name = name; 
+        Age = age; 
+    }
 }
 ```
 
@@ -4746,16 +4208,18 @@ public class Person
 
 ## Q. Why do we need constructors?
 
-A **constructor** is a special method that initialises an object\'s state when it is created. Without constructors, fields would be left at default values and the object might be in an invalid or inconsistent state.
+Constructors are special methods in C# that are automatically executed when an object is created. Their primary purpose is to initialize an object\'s state and ensure it starts in a valid condition.
 
 **Reasons we need constructors:**
 
 | Purpose | Description |
 |---------|-------------|
-| **Initialisation** | Set fields/properties to meaningful initial values |
+| **Initialization** | Set fields/properties to meaningful initial values |
 | **Validation** | Enforce invariants — reject invalid state at creation time |
 | **Dependency injection** | Receive required dependencies when the object is created |
 | **Encapsulation** | Control how an object is constructed |
+
+**Example:**
 
 ```cs
 public class BankAccount
@@ -4805,29 +4269,35 @@ Console.WriteLine($"{p.Name}: {p.Price:C}"); // Laptop: 999.00
 
 ## Q. In parent child which constructor fires first?
 
-The **base (parent) class constructor always fires first**, before the derived (child) class constructor. This guarantees that the base part of the object is fully initialised before derived initialisation runs.
+The **base (parent) class constructor always fires first**, before the derived (child) class constructor. This guarantees that the base part of the object is fully initialized before derived initialization runs.
+
+**Example:**
 
 ```cs
-public class GrandParent
-{
-    public GrandParent() => Console.WriteLine("1. GrandParent constructor");
-}
+using System;
 
-public class Parent : GrandParent
+public class Parent
 {
-    public Parent() => Console.WriteLine("2. Parent constructor");
+    public Parent()
+    {
+        Console.WriteLine("1. Parent constructor executed.");
+    }
 }
 
 public class Child : Parent
 {
-    public Child() => Console.WriteLine("3. Child constructor");
+    public Child()
+    {
+        Console.WriteLine("2. Child constructor executed.");
+    }
 }
 
-var c = new Child();
+// Execution:
+var baby = new Child();
+
 // Output:
-// 1. GrandParent constructor
-// 2. Parent constructor
-// 3. Child constructor
+// 1. Parent constructor executed.
+// 2. Child constructor executed.
 ```
 
 **With parameterized constructors and `base()`:**
@@ -4859,7 +4329,7 @@ var d = new Dog("Rex", "Labrador");
 // Dog created: Labrador     derived runs second
 ```
 
-**Rule:** The `base()` call (explicit or implicit) always executes before the body of the derived constructor.
+**Note:** The `base()` call (explicit or implicit) always executes before the body of the derived constructor.
 
 <div align="right">
     <b><a href="#table-of-contents">↥ back to top</a></b>
@@ -4867,65 +4337,75 @@ var d = new Dog("Rex", "Labrador");
 
 ## Q. What is the Constructor Chaining in C#?
 
-**Constructor chaining** is calling one constructor from another in the same class using `this(...)` or from a derived class using `base(...)`. It avoids code duplication and centralises initialisation logic.
+Constructor chaining is a technique in C# where one constructor calls another constructor within the same class (using `this`) or in a base parent class (using `base`) to reduce code duplication and centralize initialization logic.
 
-**`this(...)` — chain within the same class:**
+**1. Constructor Chaining using `this`**
 
-```cs
-public class Order
-{
-    public int Id { get; }
-    public string Customer { get; }
-    public decimal Discount { get; }
-
-    // Most specific constructor — all initialisation here
-    public Order(int id, string customer, decimal discount)
-    {
-        Id       = id;
-        Customer = customer;
-        Discount = discount;
-        Console.WriteLine($"Order {id} for {customer}, discount {discount:P}");
-    }
-
-    // Chains to the full constructor with defaults
-    public Order(int id, string customer) : this(id, customer, 0m) { }
-
-    // Chains further
-    public Order(int id) : this(id, "Guest") { }
-}
-
-new Order(1);                  // Order 1 for Guest, discount 0%
-new Order(2, "Pradeep");       // Order 2 for Pradeep, discount 0%
-new Order(3, "Alice", 0.15m);  // Order 3 for Alice, discount 15%
-```
-
-**`base(...)` — chain to parent constructor:**
+**Example:**
 
 ```cs
-public class Vehicle
+public class Employee
 {
-    public string Brand { get; }
-    public Vehicle(string brand)
+    public string Name { get; set; }
+    public int Age { get; set; }
+
+    public Employee() : this("Unknown", 0)
     {
-        Brand = brand;
-        Console.WriteLine($"Vehicle: {brand}");
+    }
+
+    public Employee(string name) : this(name, 0)
+    {
+    }
+
+    public Employee(string name, int age)
+    {
+        Name = name;
+        Age = age;
     }
 }
-
-public class Car : Vehicle
-{
-    public int Doors { get; }
-    public Car(string brand, int doors) : base(brand) // calls Vehicle(string)
-    {
-        Doors = doors;
-        Console.WriteLine($"Car: {doors} doors");
-    }
-    public Car(string brand) : this(brand, 4) { } // chains to Car(string, int)
-}
-
-new Car("Tesla");         // Vehicle: Tesla ’ Car: 4 doors
-new Car("BMW", 2);        // Vehicle: BMW   ’ Car: 2 doors
+// Usage
+Employee e1 = new Employee();
+Employee e2 = new Employee("Pradeep");
+Employee e3 = new Employee("Pradeep", 28);
 ```
+
+**2. Constructor Chaining using `base`**
+
+**Example:**
+
+```cs
+public class Person
+{
+    public string name { get; set; }
+
+    public Person(string name)
+    {
+        Name = name;
+    }
+}
+
+public class Employee : Person
+{
+    public int EmployeeId { get; set; }
+
+    public Employee(string name, int employeeId) : base(name)
+    {
+        EmployeeId = employeeId;
+    }
+}
+
+// Usage
+Employee emp = new Employee("Pradeep", 1001);
+```
+
+**Advantages of Constructor Chaining**
+
+- Eliminates duplicate initialization code
+- Improves maintainability
+- Ensures consistent object creation
+- Makes constructors easier to understand
+- Supports Dependency Injection patterns
+
 
 <div align="right">
     <b><a href="#table-of-contents">↥ back to top</a></b>
@@ -4933,98 +4413,70 @@ new Car("BMW", 2);        // Vehicle: BMW   ’ Car: 2 doors
 
 ## Q. What are the different ways a method can be overloaded?
 
-**Method overloading** means defining multiple methods in the same class with the same name but different **parameter lists**. The compiler picks the correct overload at compile time based on argument types.
+**Method overloading** means defining multiple methods in the same class with the same name but different **method signatures**. The compiler picks the correct overload at compile time based on argument types. It is a form of **compile-time polymorphism** (static polymorphism).
 
-**Ways to overload:**
+In C#, method overloading is a feature of compile-time polymorphism that allows a class to have multiple methods with the same name but different behaviors.
+To overload a method, you must change its method signature. The compiler distinguishes between methods based on three primary factors:
 
-| Variation | Example |
-|-----------|---------|
-| Different number of parameters | `Add(int a)` vs `Add(int a, int b)` |
-| Different parameter types | `Print(int n)` vs `Print(string s)` |
-| Different parameter order | `Log(string msg, int level)` vs `Log(int level, string msg)` |
-| `params` vs explicit | `Sum(int a, int b)` vs `Sum(params int[] nums)` |
+**1. By the Number of Parameters**
 
-** NOT valid for overloading:**
-- Different return type only
-- Different parameter names only
-- `ref`/`out` alone (compiler cannot always distinguish)
+You can overload a method by changing how many arguments it accepts.
 
 ```cs
-public class Converter
+public class Calculator
 {
-    // Different number of parameters
-    public string Format(int n) => $"{n}";
-    public string Format(int n, string prefix) => $"{prefix}{n}";
+    // Takes 2 parameters
+    public int Add(int a, int b) => a + b;
 
-    // Different parameter types
-    public double Round(double value) => Math.Round(value);
-    public decimal Round(decimal value) => Math.Round(value);
-
-    // Different parameter order
-    public string Build(string name, int age) => $"{name}, {age}";
-    public string Build(int age, string name) => $"{age}: {name}";
-
-    // params overload
-    public int Sum(int a, int b) => a + b;
-    public int Sum(params int[] nums) => nums.Sum();
+    // Overloaded: Takes 3 parameters
+    public int Add(int a, int b, int c) => a + b + c;
 }
-
-var c = new Converter();
-Console.WriteLine(c.Format(42));          // 42
-Console.WriteLine(c.Format(42, "ID-")); // ID-42
-Console.WriteLine(c.Round(3.567));        // 4
-Console.WriteLine(c.Sum(1, 2));           // 3
-Console.WriteLine(c.Sum(1, 2, 3, 4, 5)); // 15
 ```
 
-<div align="right">
-    <b><a href="#table-of-contents">↥ back to top</a></b>
-</div>
+**2. By the Type of Parameters**
 
-## Q. When and why to use method overloading?
-
-Use method overloading when you want to provide **multiple convenient ways to call the same logical operation** with different inputs — without forcing callers to remember different method names.
-
-**When to use:**
-- Same operation, different input types (e.g., `Draw(Circle)`, `Draw(Rectangle)`)
-- Optional parameters with meaningful defaults (prefer overloads over default params when callers must be clear)
-- API evolution — add a new overload without breaking existing callers
-
-**Why it improves code:**
-- **Readability** — callers use one intuitive method name
-- **Discoverability** — IntelliSense shows all variants together
-- **Type safety** — each overload can handle its input correctly without casting
+You can keep the number of parameters the same but change their data types.
 
 ```cs
-// Logging API — callers don\'t need to know about formatting details
+public class Printer
+{
+    // Takes an int
+    public void Display(int number) => Console.WriteLine(number);
+
+    // Overloaded: Takes a string
+    public void Display(string text) => Console.WriteLine(text);
+}
+```
+
+**3. By the Order of Parameter Types**
+
+If a method takes multiple parameters of different types, changing the sequence of those types creates a valid overload.
+
+```cs
 public class Logger
 {
-    public void Log(string message)
-        => Console.WriteLine($"[INFO]  {message}");
+    // Order: string, then int
+    public void LogInfo(string message, int code) { }
 
-    public void Log(string message, LogLevel level)
-        => Console.WriteLine($"[{level}] {message}");
-
-    public void Log(Exception ex)
-        => Console.WriteLine($"[ERROR] {ex.GetType().Name}: {ex.Message}");
-
-    public void Log(string message, Exception ex)
-        => Console.WriteLine($"[ERROR] {message}: {ex.Message}");
+    // Overloaded: int, then string
+    public void LogInfo(int code, string message) { }
 }
-
-public enum LogLevel { Info, Warning, Error }
-
-var log = new Logger();
-log.Log("Application started");
-log.Log("High memory usage", LogLevel.Warning);
-log.Log(new InvalidOperationException("State error"));
-log.Log("Unhandled exception", new Exception("Boom"));
 ```
 
-**Prefer overloading over optional parameters when:**
-- Different overloads need different validation logic
-- You want to avoid a single method with many nullable parameters
-- The combinations are meaningful and not just "add more defaults"
+**4. By Parameter Modifiers (`ref`, `out`, `in`)**
+
+You can overload a method by applying parameter modifiers like ref, out, or in. However, you cannot overload a method if the only difference is between ref and out.
+
+```cs
+public class DataProcessor
+{
+    // Standard pass-by-value
+    public void Process(int value) { }
+
+    // Overloaded: Pass-by-reference using ref
+    public void Process(ref int value) { }
+}
+```
 
 <div align="right">
     <b><a href="#table-of-contents">↥ back to top</a></b>
@@ -5032,61 +4484,70 @@ log.Log("Unhandled exception", new Exception("Boom"));
 
 ## Q. Is operator overloading supported in C#?
 
-**Yes.** C# allows you to overload most built-in operators for custom types using the `operator` keyword on a `public static` method. This lets instances of your types work naturally with `+`, `-`, `==`, `<`, etc.
+**Yes.** C# allows you to overload most built-in operators for custom types using the `operator` keyword on a `public static` method. It is commonly used to make custom types behave naturally, such as **Complex**, **Matrix**, **Money**, **Vector**, or **Fraction** classes.
 
-**Overloadable operators:** `+`, `-`, `*`, `/`, `%`, `==`, `!=`, `<`, `>`, `<=`, `>=`, `!`, `~`, `++`, `--`, `&`, `|`, `^`, `<<`, `>>`, `true`, `false`
+**Commonly Overloadable Operators:** 
 
-**Example — `Vector2D` with operator overloading:**
+- `+`, `-`, `*`, `/`, `%`, `++`, `--`
+- `==`, `!=`, `<`, `>`, `<=`, `>=`
+- `!`, `~`, `true`, `false`
+- `&`, `|`, `^`, `<<`, `>>` 
 
-```cs
-public readonly record struct Vector2D(double X, double Y)
-{
-    // Arithmetic
-    public static Vector2D operator +(Vector2D a, Vector2D b) => new(a.X + b.X, a.Y + b.Y);
-    public static Vector2D operator -(Vector2D a, Vector2D b) => new(a.X - b.X, a.Y - b.Y);
-    public static Vector2D operator *(Vector2D v, double scalar) => new(v.X * scalar, v.Y * scalar);
-
-    // Equality (record already provides == and != via value equality)
-    public double Length => Math.Sqrt(X * X + Y * Y);
-
-    public override string ToString() => $"({X}, {Y})";
-}
-
-var v1 = new Vector2D(1, 2);
-var v2 = new Vector2D(3, 4);
-
-Console.WriteLine(v1 + v2);   // Output: (4, 6)
-Console.WriteLine(v2 - v1);   // Output: (2, 2)
-Console.WriteLine(v1 * 3);    // Output: (3, 6)
-Console.WriteLine(v1 == new Vector2D(1, 2)); // True (record equality)
-Console.WriteLine(v1.Length); // Output: 2.236...
-```
-
-**Comparison operators — must be overloaded in pairs:**
+**Example:**
 
 ```cs
-public class Temperature : IComparable<Temperature>
+/**
+ * Operator Overloading "+"
+ */
+public class Complex
 {
-    public double Celsius { get; }
-    public Temperature(double c) => Celsius = c;
+    public int Real { get; set; }
+    public int Imaginary { get; set; }
 
-    public static bool operator <(Temperature a, Temperature b) => a.Celsius < b.Celsius;
-    public static bool operator >(Temperature a, Temperature b) => a.Celsius > b.Celsius;
-    public static bool operator ==(Temperature a, Temperature b) => a.Celsius == b.Celsius;
-    public static bool operator !=(Temperature a, Temperature b) => a.Celsius != b.Celsius;
+    public Complex(int real, int imaginary)
+    {
+        Real = real;
+        Imaginary = imaginary;
+    }
 
-    public int CompareTo(Temperature? other) => Celsius.CompareTo(other?.Celsius);
-    public override bool Equals(object? obj) => obj is Temperature t && t.Celsius == Celsius;
-    public override int GetHashCode() => Celsius.GetHashCode();
+    public static Complex operator +(Complex a, Complex b)
+    {
+        return new Complex(
+            a.Real + b.Real,
+            a.Imaginary + b.Imaginary);
+    }
+
+    public override string ToString() 
+    {
+        return $"{Real} + {Imaginary}i";
+    }
 }
 
-var t1 = new Temperature(100);
-var t2 = new Temperature(37);
-Console.WriteLine(t1 > t2);  // True
-Console.WriteLine(t1 == t2); // False
+// Usage
+Complex c1 = new Complex(2, 3);
+Complex c2 = new Complex(4, 5);
+
+Complex result = c1 + c2;
+
+Console.WriteLine(result); // 6 + 8i
 ```
 
-**Note:** `&&` and `||` cannot be overloaded directly — overload `true`/`false`/`&`/`|` instead.
+**Rules for Operator Overloading:** 
+
+- Must be declared using the **operator** keyword.
+- Most overloaded operators are declared as **public static**.
+- At least one operand must be the containing type.
+- Only predefined C# operators can be overloaded.
+
+**Operators cannot be Overloaded:** 
+
+- `=`  (assignment)
+- `.`  (member access)
+- `?.` (conditional)
+- `new`
+- `typeof`
+- `is`
+- `as`
 
 <div align="right">
     <b><a href="#table-of-contents">↥ back to top</a></b>
@@ -5094,28 +4555,36 @@ Console.WriteLine(t1 == t2); // False
 
 ## Q. Can `this` be used within a static method?
 
-**No.** `this` refers to the **current instance** of a class, but static methods do not belong to any instance — they belong to the type itself. Therefore, `this` has no meaning inside a static method and the compiler will produce an error.
+**No**, you cannot use `this` inside a static method in C# because a static method belongs to the class itself, not to a specific object instance. The `this` keyword refers to the current instance of a class, and no instance exists in a static context. 
+
+**Example:**
 
 ```cs
 public class Counter
 {
-    private int _count = 0;
+    public int Count = 0;
 
-    public void Increment() => _count++;  // instance method — 'this' available
-
-    public static Counter Create()
+    // Instance method — 'this' works fine
+    public void Increment()
     {
-        // Console.WriteLine(this._count); //  Compile error: CS0026
-        // 'this' is not valid in a static member
-        return new Counter();              // … create a new instance instead
+        this.Count++;  // OK: 'this' refers to the current Counter object
     }
 
-    public static int Compare(Counter a, Counter b) =>
-        a._count.CompareTo(b._count); // … work with explicit instances
+    // Static method — 'this' is not allowed
+    public static void Reset()
+    {
+        this.Count = 0;  // Compile error: 'this' not valid in static context
+    }
 }
+```
 
-var c = Counter.Create();
-c.Increment();
+The fix for the static method is to either pass an instance as a parameter, or make **Count** static too:
+
+```cs
+public static void Reset(Counter counter)
+{
+    counter.Count = 0;  // OK: explicit instance reference
+}
 ```
 
 **Why:** Static methods are resolved at compile time on the type, not a runtime instance. There is no object to which `this` could refer.
@@ -5126,62 +4595,26 @@ c.Increment();
 
 ## Q. Can you declare an override method to be static if the original method is not static?
 
-**No.** You cannot change the `static`/instance nature of a method when overriding. An `override` method must match the base method\'s signature exactly — same name, same parameter types, same staticness.
+**No.** An overridden method must have the same static/instance behavior as the base method. If the original method is non-static (instance method), you can not override it with a **static** method.
+
+**Example:**
 
 ```cs
-public class Base
+public class Animal
 {
-    public virtual void Show() => Console.WriteLine("Base");
+    public virtual void Speak()
+    {
+        Console.WriteLine("Animal Sound");
+    }
 }
 
-public class Derived : Base
+public class Dog : Animal
 {
-    //  Compile error CS0106: cannot change 'virtual' to 'static' in override
-    // public static override void Show() => Console.WriteLine("Derived");
-
-    // … Correct override — non-static like the base
-    public override void Show() => Console.WriteLine("Derived");
-}
-```
-
-**Summary of override rules:**
-
-| Attempt | Allowed? |
-|---------|----------|
-| `virtual` ’ `override` (non-static) | … |
-| `virtual` non-static ’ `static override` |  |
-| `static` method ’ `static override` |  (static methods cannot be virtual) |
-| `abstract` ’ `override` | … |
-
-<div align="right">
-    <b><a href="#table-of-contents">↥ back to top</a></b>
-</div>
-
-## Q. Can you declare the override method static while the original method is non-static?
-
-**No** — same answer as above. `override` requires the method to be non-static if the base method is non-static. Attempting to combine `static` and `override` on a method that overrides a virtual instance method is a compile error.
-
-The only way to introduce a static method with the same name is to use `new` (method hiding), which is a completely separate method that is not polymorphic:
-
-```cs
-public class Base
-{
-    public virtual void Process() => Console.WriteLine("Base instance Process");
-}
-
-public class Derived : Base
-{
-    // … Hides (does NOT override) the base virtual method
-    public new static void Process() => Console.WriteLine("Derived static Process");
-
-    // … Still override the virtual instance method separately if needed
-    public override void Process() => Console.WriteLine("Derived instance Process");
-}
-
-// Warning: hiding causes confusion — use with care and explicit casts:
-Derived.Process();                   // Output: Derived static Process
-Base b = new Derived();
-b.Process();                         // Output: Derived instance Process (override wins)
+    public override void Speak()
+    {
+        Console.WriteLine("Bark");
+    }
+} 
 ```
 
 <div align="right">
@@ -5190,9 +4623,14 @@ b.Process();                         // Output: Derived instance Process (overri
 
 ## Q. Why can you have only one static constructor?
 
-A **static constructor** initialises the type itself (not instances). Because there is exactly one copy of the type, it needs to be initialised exactly once — so only one static constructor is allowed and it takes **no parameters**.
+A class can have only one static constructor because static constructors are parameterless, cannot be overloaded, and are executed automatically by the CLR only once per type. Allowing multiple static constructors would create ambiguity about execution order and type initialization, so C# restricts each type to a single static constructor.  
+
+**Example:**
 
 ```cs
+/**
+ * Static Constructor
+ */
 public class AppConfig
 {
     public static string ConnectionString { get; }
@@ -5204,19 +4642,20 @@ public class AppConfig
         ConnectionString = Environment.GetEnvironmentVariable("DB_CONN")
                            ?? "Server=localhost;Database=App";
         MaxRetries = 3;
-        Console.WriteLine("AppConfig initialised once");
+        Console.WriteLine("AppConfig initialized once");
     }
 }
 
 // Accessed multiple times — static constructor runs only once
-Console.WriteLine(AppConfig.ConnectionString); // "initialised once" printed here
-Console.WriteLine(AppConfig.MaxRetries);       // no re-initialisation
+Console.WriteLine(AppConfig.ConnectionString); // "initialized once" printed here
+Console.WriteLine(AppConfig.MaxRetries);       // no re-initialization
 ```
 
 **Reasons only one is allowed:**
-1. **No parameters** — you can\'t distinguish overloads without parameters.
-2. **Single initialisation** — the CLR guarantees it runs exactly once before any static member is first accessed.
-3. **Thread safety** — the CLR makes static constructor execution thread-safe automatically; multiple constructors would complicate this guarantee.
+
+- **No parameters** — you can\'t distinguish overloads without parameters.
+- **Single initialization** — the CLR guarantees it runs exactly once before any static member is first accessed.
+- **Thread safety** — the CLR makes static constructor execution thread-safe automatically; multiple constructors would complicate this guarantee.
 
 <div align="right">
     <b><a href="#table-of-contents">↥ back to top</a></b>
@@ -5224,36 +4663,81 @@ Console.WriteLine(AppConfig.MaxRetries);       // no re-initialisation
 
 ## Q. When does the static constructor fire?
 
-The static constructor fires **automatically, once, before the type is first used** — either when a static member is first accessed or when the first instance of the class is created. You cannot call it directly.
+A static constructor is invoked automatically by the CLR before the first object of the class is created or before any static member is referenced. It executes only once during the application\'s lifetime for that type and cannot be called explicitly.
+
+**Example 1:** First object creation
 
 ```cs
-public class Sensor
+class Employee
 {
-    public static string Model { get; }
-
-    static Sensor()
+    static Employee()
     {
-        Model = "SensorX-2000";
-        Console.WriteLine("Static constructor ran");
+        Console.WriteLine("Static Constructor");
     }
-
-    public Sensor() => Console.WriteLine("Instance constructor ran");
+    public Employee()
+    {
+        Console.WriteLine("Instance Constructor");
+    }
 }
 
-// --- First static member access ---
-Console.WriteLine(Sensor.Model);  // triggers static constructor
-// Output:
-// Static constructor ran
-// SensorX-2000
+Employee emp = new Employee();
+```
+Output:
+```
+Static Constructor
+Instance Constructor
+```
 
-// --- First instance creation (if static ctor not yet run) ---
-var s = new Sensor();
-// Output:
-// Static constructor ran    runs first
-// Instance constructor ran  then instance ctor
+**Example 2:** First access to a static member
+
+```cs
+class Employee
+{
+    static Employee()
+    {
+        Console.WriteLine("Static Constructor");
+    }
+    public static void Show()
+    {
+        Console.WriteLine("Static Method");
+    }
+}
+
+Employee.Show();
+```
+Output:
+```
+Static Constructor
+Static Method
+```
+
+**Example 3:** Called only once
+
+```cs
+class Employee
+{
+    static Employee()
+    {
+        Console.WriteLine("Static Constructor");
+    }
+    public Employee()
+    {
+        Console.WriteLine("Instance Constructor");
+    }
+}
+
+new Employee();
+new Employee();
+```
+Output:
+```
+Static Constructor
+Instance Constructor
+Instance Constructor
 ```
 
 **Timing guarantees:**
+
 - Runs at most **once** per application domain.
 - Runs before any instance constructors or static method calls.
 - The CLR ensures thread safety — even if multiple threads access the type simultaneously, the static constructor runs only once.
@@ -5262,61 +4746,34 @@ var s = new Sensor();
     <b><a href="#table-of-contents">↥ back to top</a></b>
 </div>
 
-## Q. When will the static constructor be called?
-
-The static constructor is called by the **CLR** (not by developer code) and is guaranteed to run **before the first use of the type** — whichever of these occurs first:
-
-1. **First access to a static member** (field, property, or method)
-2. **First instantiation** of the class
-
-```cs
-public class Registry
-{
-    public static Dictionary<string, string> Entries { get; } = new();
-
-    static Registry()
-    {
-        // Called before Entries is first accessed or Registry is first instantiated
-        Entries["version"] = "1.0";
-        Entries["env"]     = "production";
-        Console.WriteLine("Registry loaded");
-    }
-}
-
-// Triggered by first static member access:
-Console.WriteLine(Registry.Entries["version"]);
-// Output:
-// Registry loaded
-// 1.0
-
-// Second access — static constructor does NOT run again:
-Console.WriteLine(Registry.Entries["env"]); // Output: production
-```
-
-**Key rules:**
-- Cannot be called explicitly.
-- No parameters, no access modifier.
-- Runs exactly **once** per application domain.
-- Exceptions in static constructors cause a `TypeInitializationException` on every subsequent access.
-
-<div align="right">
-    <b><a href="#table-of-contents">↥ back to top</a></b>
-</div>
-
 ## Q. Can we declare a Public access modifier for a static constructor?
 
-**No.** Static constructors **cannot have any access modifier** (`public`, `private`, `protected`, `internal`). The CLR controls when it is called; restricting or exposing access would be meaningless. Adding an access modifier is a compile error.
+No, A static constructor cannot have any access modifier in C#. It is automatically invoked by the CLR for type initialization, so its accessibility is fixed and managed by the runtime. Therefore, keywords such as `public`, `private`, `protected`, or `internal` are not allowed.
+
+**Why are access modifiers not allowed?**
+
+A static constructor:
+
+- Is called automatically by the CLR.
+- Cannot be called explicitly from your code.
+- Executes only once per type.
+- Cannot be inherited or overloaded.
+- Has no parameters.
+- Cannot have access modifiers (public, private, protected, internal).
 
 ```cs
-public class MyClass
+public class Employee
 {
     //  Compile error CS0515: access modifiers are not allowed on static constructors
-    // public static MyClass() { }
+     public static Employee() 
+     {
+
+     }
 
     // … Correct — no access modifier
-    static MyClass()
+    static Employee()
     {
-        Console.WriteLine("Type initialised");
+        Console.WriteLine("Static Constructor");
     }
 }
 ```
@@ -5338,161 +4795,102 @@ public class MyClass
 
 ## Q. If we declare Main() and a static constructor in the same class, which one will be called first?
 
-The **static constructor fires first**, before `Main()` executes.
+The **static constructor** will always be called first. In C#, a static constructor is automatically executed before the first instance of the class is created or any static members are accessed. Since the `Main()` method is a static member of the class, the runtime must execute the static constructor before it can execute the code inside `Main()`.
 
-When the CLR starts the application, it needs to load and initialise the entry-point class before calling `Main()`. Type initialisation (the static constructor) happens as part of that loading process.
+**Example:**
 
 ```cs
-public class Program
+using System;
+
+class Program
 {
+    // Static Constructor
     static Program()
     {
-        Console.WriteLine("1. Static constructor");
+        Console.WriteLine("Static Constructor Executed First!");
     }
 
-    public static void Main(string[] args)
+    // Main Method
+    static void Main(string[] args)
     {
-        Console.WriteLine("2. Main method");
+        Console.WriteLine("Main Method Executed Second!");
     }
 }
-// Output:
-// 1. Static constructor
-// 2. Main method
+```
+**Output**:
+```
+Static Constructor Executed First!
+Main Method Executed Second!
 ```
 
-**Why:** The CLR guarantees that all static members are initialised before any method of the type runs. Since `Main()` is a static method of `Program`, the CLR initialises `Program` (runs its static constructor) before entering `Main()`.
+**Why:** The CLR guarantees that all static members are initialized before any method of the type runs. Since `Main()` is a static method of `Program`, the CLR initializes `Program` (runs its static constructor) before entering `Main()`.
 
 <div align="right">
     <b><a href="#table-of-contents">↥ back to top</a></b>
 </div>
 
-## Q. How does dependency inversion benefit? Show with an example.
+## Q. How does dependency inversion benefit?
 
-The **Dependency Inversion Principle (DIP)** — the D in SOLID — states:
-1. High-level modules should not depend on low-level modules. Both should depend on **abstractions**.
-2. Abstractions should not depend on details. Details should depend on abstractions.
+The **Dependency Inversion Principle** reduces coupling by making high-level modules depend on interfaces rather than concrete implementations. This improves maintainability, testability, flexibility and extensibility, and it forms the foundation of Dependency Injection used in modern ASO.NET Core applications.
 
 **Benefits:**
+
 - Reduces coupling between layers.
 - Makes code easier to test (inject mocks).
 - Allows swapping implementations without changing consumers.
 - Enables parallel development of components.
 
-**Without DIP (tightly coupled — bad):**
+**Example:** Without DIP (tightly coupled — bad)
 
 ```cs
-// High-level module depends directly on low-level SqlServer class
 public class OrderService
 {
-    private readonly SqlOrderRepository _repo = new SqlOrderRepository(); // hard dependency
+    private EmailSender _emailSender = new EmailSender();
 
-    public void PlaceOrder(string item)
+    public void PlaceOrder()
     {
-        _repo.Save(item); // cannot swap to a different repo without changing OrderService
+        _emailSender.Send();
     }
 }
 ```
 
-**With DIP (loosely coupled — good):**
+**OrderService** is tightly coupled to **EmailSender**.
+
+**Example:** With DIP (loosely coupled — good)
 
 ```cs
-// 1. Abstraction (interface) — both layers depend on this
-public interface IOrderRepository
+public interface IMessageSender
 {
-    void Save(string item);
+    void Send();
 }
 
-// 2. Low-level detail implements the abstraction
-public class SqlOrderRepository : IOrderRepository
+public class EmailSender : IMessageSender
 {
-    public void Save(string item) => Console.WriteLine($"SQL: Saved '{item}'");
-}
-
-public class InMemoryOrderRepository : IOrderRepository
-{
-    private readonly List<string> _orders = [];
-    public void Save(string item) { _orders.Add(item); Console.WriteLine($"Memory: Saved '{item}'"); }
-}
-
-// 3. High-level module depends on abstraction, not concrete class
-public class OrderService(IOrderRepository repo) // injected via constructor
-{
-    public void PlaceOrder(string item) => repo.Save(item);
-}
-
-// Production — use SQL
-var prodService = new OrderService(new SqlOrderRepository());
-prodService.PlaceOrder("Laptop"); // SQL: Saved 'Laptop'
-
-// Test — swap to in-memory without touching OrderService
-var testService = new OrderService(new InMemoryOrderRepository());
-testService.PlaceOrder("Monitor"); // Memory: Saved 'Monitor'
-```
-
-**With ASP.NET Core DI (.NET 10):**
-
-```cs
-builder.Services.AddScoped<IOrderRepository, SqlOrderRepository>();
-// Swap to InMemoryOrderRepository by changing ONE line — no code changes elsewhere
-```
-
-<div align="right">
-    <b><a href="#table-of-contents">↥ back to top</a></b>
-</div>
-
-## Q. Will only Dependency Inversion solve the decoupling problem?
-
-**No.** DIP is essential but not sufficient on its own. Full decoupling requires applying several complementary principles and patterns together.
-
-**What DIP solves:**
-- Removes direct class-to-class dependencies (high-level ’ abstraction  low-level).
-- Enables dependency injection.
-
-**What DIP alone does NOT solve:**
-
-| Gap | Solution |
-|-----|---------|
-| Too many responsibilities in one class | **SRP** — Single Responsibility Principle |
-| Open to breaking changes when extending | **OCP** — Open/Closed Principle |
-| Interfaces that are too broad (fat interfaces) | **ISP** — Interface Segregation Principle |
-| Subclasses violating base-class contracts | **LSP** — Liskov Substitution Principle |
-| Runtime coupling via events | **Observer / Event Aggregator** pattern |
-| Service location anti-pattern | **Constructor injection** (not `ServiceLocator.Get<T>()`) |
-| Circular dependencies | **Mediator** pattern or redesign |
-
-**Example — DIP alone is not enough:**
-
-```cs
-// DIP applied: depends on interface …
-// BUT violates SRP: does ordering, emailing, AND logging in one class 
-public class OrderService(IOrderRepository repo, IEmailService email, ILogger logger)
-{
-    public void PlaceOrder(string item)
+    public void Send()
     {
-        repo.Save(item);            // ordering
-        email.Send("Confirmation"); // emailing — should be separate concern
-        logger.Log("Order placed"); // logging — cross-cutting concern
-    }
-}
-```
-
-**Better — combine DIP + SRP + OCP:**
-
-```cs
-// Separate concerns, each depending on abstractions
-public class OrderService(IOrderRepository repo, IOrderEventPublisher events)
-{
-    public void PlaceOrder(string item)
-    {
-        repo.Save(item);
-        events.Publish(new OrderPlacedEvent(item)); // decoupled via event
+        Console.WriteLine("Email Sent");
     }
 }
 
-// Email and logging react to the event — OrderService doesn\'t know about them
+public class OrderService
+{
+    private readonly IMessageSender _sender;
+
+    public OrderService(IMessageSender sender) 
+    {
+        _sender = sender;
+    }
+
+    public void PlaceOrder()
+    {
+        _sender.Send();
+    } 
+}
 ```
 
-**Takeaway:** Apply all five SOLID principles together, use dependency injection frameworks (like .NET\'s built-in DI), and consider patterns like Mediator, Observer, and Event Aggregator for full decoupling.
+Now **OrderService** depends only on **IMessageSender**.
+
+**Benefits**: You can change the implementation without modifying business logic.
 
 <div align="right">
     <b><a href="#table-of-contents">↥ back to top</a></b>
@@ -5500,72 +4898,52 @@ public class OrderService(IOrderRepository repo, IOrderEventPublisher events)
 
 ## Q. What is the difference between a value type and a reference type in C#?
 
-This is one of the most fundamental distinctions in C#. It affects memory layout, assignment behavior, equality semantics, and performance.
+In C#, **value types** and **reference types** differ in how data is stored, copied, and passed around in memory.
 
-| Feature | Value type | Reference type |
-|---------|------------|----------------|
-| Stored in | Stack (or inline in containing object) | Heap |
-| Assignment | Copies the value | Copies the reference (both point to same object) |
-| Default value | Zero/`false`/`\0` etc. | `null` |
-| Equality (default) | Value-based | Reference-based (same object?) |
-| Can be `null` | Only via `Nullable<T>` / `T?` | Yes |
-| Inheritance | Inherits from `ValueType` ’ `object` | Inherits from `object` |
-| Examples | `int`, `double`, `bool`, `struct`, `enum`, `record struct` | `class`, `string`, `array`, `interface`, `delegate`, `record class` |
+| Feature           | Value Types | Reference Types |
+|-------------------|-------------|-----------------|
+| Memory Allocation | Stored on the Stack (usually, unless part of a reference type). | Stored on the Heap, while the pointer/reference is on the Stack. |
+| Data Storage      | Contains the actual data directly. | Contains a pointer (reference) to the memory address of the data. |
+| Assignment (=)    | Copies the actual value. Changing one copy does not affect the original. | Copies the reference. Both variables point to the same object in memory. |
+| Memory Management | Automatically destroyed when they go out of scope. | Managed by the Garbage Collector (GC). |
+| Nullability       | Cannot be null by default (requires Nullable<T> or ?). | Can be null by default. |
+| Common Examples   | int, float, bool, char, struct, enum. | class, string, interface, delegate, arrays. |
 
-**Assignment behavior:**
+**Example:** Value Type
 
 ```cs
-// Value type — assignment copies the value
+/**
+ * Value type — assignment copies the value
+ */
 int a = 10;
-int b = a;
-b = 99;
+int b = a; // Copy the value
+
+b = 20;
+
 Console.WriteLine(a); // Output: 10  (a is unchanged — b got a copy)
-
-// Reference type — assignment copies the reference
-var list1 = new List<int> { 1, 2, 3 };
-var list2 = list1;   // both point to the same List
-list2.Add(4);
-Console.WriteLine(list1.Count); // Output: 4  (list1 was modified via list2)
+Console.WriteLine(b); // Output: 20 
 ```
 
-**Custom struct (value) vs class (reference):**
+**Example:** Reference Type
 
 ```cs
-public struct PointV { public int X, Y; }    // value type
-public class  PointR { public int X, Y; }    // reference type
-
-var sv = new PointV { X = 1, Y = 2 };
-var sv2 = sv;  // full copy
-sv2.X = 99;
-Console.WriteLine(sv.X);  // Output: 1 — copy is independent
-
-var rv = new PointR { X = 1, Y = 2 };
-var rv2 = rv;  // reference copy
-rv2.X = 99;
-Console.WriteLine(rv.X);  // Output: 99 — same object!
-```
-
-**Boxing — value type wrapped in reference:**
-
-```cs
-int n = 42;
-object boxed = n;     // boxing: value type ’ heap allocation
-int unboxed = (int)boxed; // unboxing
-Console.WriteLine(unboxed); // Output: 42
-```
-
-**Modern `readonly record struct` (C# 10+) — value type with immutability and value equality:**
-
-```cs
-public readonly record struct Money(decimal Amount, string Currency)
+/**
+ * Reference type — assignment copies the reference
+ */
+class Employee
 {
-    public override string ToString() => $"{Amount:F2} {Currency}";
+    public string Name;
 }
 
-var m1 = new Money(100m, "USD");
-var m2 = new Money(100m, "USD");
-Console.WriteLine(m1 == m2);  // Output: True  (value equality)
-Console.WriteLine(m1);        // Output: 100.00 USD
+Employee e1 = new Employee();
+e1.Name = "Pradeep";
+
+Employee e2 = e1; // Copy the reference
+
+e2.Name = "Kumar";
+
+Console.WriteLine(e1.Name); // Kumar
+Console.WriteLine(e2.Name); // Kumar
 ```
 
 <div align="right">
@@ -5574,294 +4952,60 @@ Console.WriteLine(m1);        // Output: 100.00 USD
 
 ## Q. What is encapsulation in C# and why is it important?
 
-**Encapsulation** is the OOP principle of bundling data (fields) and the methods that operate on that data into a single unit (class), and restricting direct access to internal state through access modifiers and properties.
+**Encapsulation** is one of the four fundamental principles of Object-Oriented Programming (OOP) that involves bundling data (fields) and methods (behavior) into a single unit (a class) while restricting direct access to some of the object\'s components. It is often referred to as "data hiding" because it prevents external code from arbitrarily inspecting or changing an object\'s internal state.
 
-**Why it is important:**
-- Protects internal state from invalid changes.
-- Hides implementation details (abstraction).
-- Enables validation logic in setters.
-- Makes code easier to maintain and refactor.
+**Why Encapsulation is Important**
 
-**Example — without encapsulation (bad):**
+- **Control and Validation**: It prevents invalid data from entering your object. You can write validation logic inside a property to reject bad values before they are saved.
 
-```cs
-public class Temperature
-{
-    public double Celsius; // anyone can set any value
-}
+- **Flexibility and Maintainability**: You can change the internal implementation of a class without breaking the external code that uses it.
 
-var t = new Temperature();
-t.Celsius = -9999; // invalid, no protection
-```
+- **Security and Protection**: It hides sensitive data and prevents external code from accidentally corrupting the state of an object.
 
-**Example — with encapsulation (good):**
+- **Read-Only / Write-Only Access**: You can easily make fields read-only or write-only by exposing only a get accessor or only a set accessor.
 
-```cs
-public class Temperature
-{
-    private double _celsius;
+**How Encapsulation is Achieved in C#**
 
-    public double Celsius
-    {
-        get => _celsius;
-        set
-        {
-            if (value < -273.15)
-                throw new ArgumentOutOfRangeException(nameof(value), "Below absolute zero!");
-            _celsius = value;
-        }
-    }
+- Private fields
+- public properties
+- public methods
+- Access modifiers (private, protected, internal, public)
 
-    public double Fahrenheit => _celsius * 9 / 5 + 32;
-
-    public override string ToString() => $"{_celsius}°C / {Fahrenheit}°F";
-}
-
-var temp = new Temperature { Celsius = 100 };
-Console.WriteLine(temp); // Output: 100°C / 212°F
-```
-
-**Modern .NET — encapsulation with records and `init`:**
+**Example:**
 
 ```cs
-// Immutable by design — state set once at construction
-public record class Product
-{
-    public required string Name { get; init; }
-    public required decimal Price { get; init; }
-
-    // Validation via constructor
-    public Product
-    {
-        if (Price < 0) throw new ArgumentException("Price cannot be negative");
-    }
-}
-
-var p = new Product { Name = "Laptop", Price = 999m };
-// p.Price = -1; // Compile error — init-only
-```
-
-<div align="right">
-    <b><a href="#table-of-contents">↥ back to top</a></b>
-</div>
-
-## Q. How do you implement encapsulation in C#?
-
-Encapsulation is implemented in C# through three main mechanisms:
-
-1. **Access modifiers** — restrict who can see or modify members.
-2. **Properties** — expose controlled read/write access to private fields, with optional validation.
-3. **Methods** — expose behaviour while hiding the internal steps.
-
-```cs
+/**
+ * Encapsulation
+ */
 public class BankAccount
 {
-    // 1. Private backing field — hidden from outside
-    private decimal _balance;
-    private readonly List<string> _transactions = [];
+    // 1. Hide the data from direct external access
+    private decimal _balance; 
 
-    public string Owner { get; }  // read-only property (init via constructor)
-
-    public BankAccount(string owner, decimal initialDeposit)
+    // 2. Expose controlled access via a Property
+    public decimal Balance
     {
-        if (string.IsNullOrWhiteSpace(owner))
-            throw new ArgumentException("Owner required");
-        Owner = owner;
-        Deposit(initialDeposit); // use method, not direct field access
+        get { return _balance; }
     }
 
-    // 2. Property with validation — encapsulates the balance field
-    public decimal Balance => _balance; // read-only externally
-
-    // 3. Methods expose controlled behavior
+    // 3. Control how the data is modified through methods
     public void Deposit(decimal amount)
     {
-        if (amount <= 0) throw new ArgumentException("Amount must be positive");
-        _balance += amount;
-        _transactions.Add($"+{amount:C}");
-    }
-
-    public void Withdraw(decimal amount)
-    {
-        if (amount <= 0) throw new ArgumentException("Amount must be positive");
-        if (amount > _balance) throw new InvalidOperationException("Insufficient funds");
-        _balance -= amount;
-        _transactions.Add($"-{amount:C}");
-    }
-
-    public IReadOnlyList<string> GetHistory() => _transactions.AsReadOnly();
-}
-
-var acc = new BankAccount("Pradeep", 1000m);
-acc.Deposit(500m);
-acc.Withdraw(200m);
-
-Console.WriteLine(acc.Balance); // Output: 1300
-foreach (var t in acc.GetHistory())
-    Console.WriteLine(t); // +£1,000.00, +£500.00, -£200.00
-```
-
-**Modern approach — `required` + `init` properties (C# 11 / .NET 7+):**
-
-```cs
-public class Product
-{
-    public required string Name  { get; init; }     // set once at construction
-    public required decimal Price { get; init; }
-
-    public string Description => $"{Name}: {Price:C}";
-}
-
-var p = new Product { Name = "Laptop", Price = 999m };
-Console.WriteLine(p.Description); // Laptop: £999.00
-// p.Price = 500m; //  compile error — init-only
-```
-
-<div align="right">
-    <b><a href="#table-of-contents">↥ back to top</a></b>
-</div>
-
-## Q. Can you provide an example of encapsulation in C#?
-
-**Example — `Temperature` class with validated property:**
-
-```cs
-public class Temperature
-{
-    private double _celsius;
-
-    public double Celsius
-    {
-        get => _celsius;
-        set
+        if (amount <= 0)
         {
-            if (value < -273.15)
-                throw new ArgumentOutOfRangeException(nameof(value),
-                    "Temperature cannot be below absolute zero (-273.15°C)");
-            _celsius = value;
+            throw new ArgumentException("Deposit amount must be positive.");
         }
-    }
-
-    // Derived property — read-only, computed from internal state
-    public double Fahrenheit => _celsius * 9.0 / 5.0 + 32;
-    public double Kelvin     => _celsius + 273.15;
-
-    public override string ToString() =>
-        $"{_celsius:F1}°C / {Fahrenheit:F1}°F / {Kelvin:F2}K";
-}
-
-var t = new Temperature { Celsius = 100 };
-Console.WriteLine(t); // Output: 100.0°C / 212.0°F / 373.15K
-
-t.Celsius = -10;
-Console.WriteLine(t.Fahrenheit); // Output: 14.0
-
-try
-{
-    t.Celsius = -300; //  below absolute zero
-}
-catch (ArgumentOutOfRangeException ex)
-{
-    Console.WriteLine(ex.Message); // Temperature cannot be below absolute zero
-}
-```
-
-**Key encapsulation points in this example:**
-- `_celsius` is `private` — nobody sets it directly.
-- The `set` accessor validates the value before storing.
-- `Fahrenheit` and `Kelvin` are computed read-only properties — callers cannot set them.
-- The class *owns* the conversion logic; the caller only provides Celsius.
-
-<div align="right">
-    <b><a href="#table-of-contents">↥ back to top</a></b>
-</div>
-
-## Q. What are the benefits of using encapsulation in object-oriented programming?
-
-| Benefit | Explanation |
-|---------|-------------|
-| **Data protection** | Private fields cannot be set to invalid values from outside the class |
-| **Validation** | Property setters and constructors enforce invariants at the boundary |
-| **Maintainability** | Internal implementation can change without affecting external callers |
-| **Reduced coupling** | Consumers depend on the public API (interface), not internals |
-| **Testability** | Encapsulated classes are self-contained and easier to unit-test |
-| **Readability** | Clear public surface separates "what to use" from "how it works" |
-
-**Example — changing internals without breaking callers:**
-
-```cs
-// Version 1 — stores Celsius internally
-public class Temperature
-{
-    private double _celsius;
-    public double Celsius { get => _celsius; set => _celsius = value; }
-}
-
-// Version 2 — internally switched to Kelvin storage (implementation detail)
-// Callers still use .Celsius — nothing breaks!
-public class Temperature
-{
-    private double _kelvin; // changed internal representation
-
-    public double Celsius
-    {
-        get => _kelvin - 273.15;
-        set => _kelvin = value + 273.15; // validation can be added here
+        _balance += amount;
     }
 }
 
-// Caller — unchanged in both versions
-var t = new Temperature { Celsius = 100 };
-Console.WriteLine(t.Celsius); // Output: 100
+// Usage
+BankAccount acc = new BankAccount();
+acc.Deposit(1000);
+Console.WriteLine(acc.Balance);
 ```
 
-The caller never knew about `_celsius` or `_kelvin` — encapsulation made the change invisible.
-
-<div align="right">
-    <b><a href="#table-of-contents">↥ back to top</a></b>
-</div>
-
-## Q. How does encapsulation help in maintaining code?
-
-Encapsulation supports maintainability in four key ways:
-
-**1. Change-safe internals** — You can refactor, optimise, or fix the internal implementation of a class without touching any of its consumers, as long as the public API stays the same.
-
-**2. Single point of change** — Validation logic lives in one place (the property or constructor). Fix a bug once; every caller benefits.
-
-**3. Prevents invalid state propagation** — Bugs caused by one part of the code corrupting another\'s data are stopped at the class boundary.
-
-**4. Self-documenting intent** — A `private` field signals "implementation detail"; a `public` property signals "intended API". Reading the public members is enough to understand how to use the class.
-
-```cs
-// Before: no encapsulation — Order total calculated in 12 different places
-public class Order { public decimal Total; } // anyone writes to Total
-
-// After: encapsulation — total is always correct, calculated in one place
-public class Order
-{
-    private readonly List<decimal> _lineItems = [];
-
-    public void AddItem(decimal price)
-    {
-        if (price < 0) throw new ArgumentException("Price cannot be negative");
-        _lineItems.Add(price);
-    }
-
-    // Total is always consistent — derived from the single source of truth
-    public decimal Total => _lineItems.Sum();
-    public int ItemCount => _lineItems.Count;
-}
-
-var order = new Order();
-order.AddItem(49.99m);
-order.AddItem(19.99m);
-
-Console.WriteLine(order.Total);     // Output: 69.98
-Console.WriteLine(order.ItemCount); // Output: 2
-
-// order.Total = 0; //  compile error — read-only, prevents accidental zeroing
-```
+Notice that the user cannot directly modify **balance**; they must use approved methods.
 
 <div align="right">
     <b><a href="#table-of-contents">↥ back to top</a></b>
@@ -5869,60 +5013,63 @@ Console.WriteLine(order.ItemCount); // Output: 2
 
 ## Q. What is the difference between encapsulation and abstraction in C#?
 
-Both are OOP pillars and are often confused, but they address different concerns:
+**Encapsulation** is the process of hiding and object\'s data and providing controlled access to it using access modifiers and properties. **Abstraction** is the process of hiding implementation details and exposing only the essential functionality using interface and abstract classes. In simple terms, **Encapsulation hides data**, while **Abstraction hides complexity**.
 
-| Aspect | Encapsulation | Abstraction |
-|--------|---------------|-------------|
-| **What it hides** | Internal *data and state* (how the object stores things) | Internal *complexity and implementation* (how the object does things) |
-| **Achieved via** | Access modifiers, properties, private fields | Abstract classes, interfaces, method signatures |
-| **Who benefits** | Protects the object from misuse | Simplifies what the caller needs to know |
-| **Level** | Within a single class | Across the design (class hierarchy, module boundary) |
-| **Question answered** | "Who can see/change this?" | "What can I do with this?" |
+| Feature | Encapsulation | Abstraction|
+|---------|---------------|------------|
+| Core Goal | Protects an object\'s internal state from unauthorized or accidental modification. | Hides background implementation details so the user only interacts with a simple interface. |
+| Focus | How an object does something securely. | What an object does conceptually. |
+| C# Tools Used | Access Modifiers (`private`, `protected`), Properties (`get`/`set`). | `interface`, `abstract` classes, `virtual` methods. |
+| Real-World Analogy | A steering wheel column that is bolted shut so you can\'t mess with the internal steering wires. | The steering wheel itself, which lets you turn the car without knowing how the steering column works. |
 
-**Encapsulation example — hiding state:**
+**Example:** Encapsulation
 
 ```cs
-public class Stack<T>
+public class BankAccount
 {
-    private readonly List<T> _items = []; // hidden — caller doesn\'t know it\'s a List
+    // Hide the data from direct external access
+    private decimal _balance; 
 
-    public void Push(T item) => _items.Add(item);
-    public T Pop()
+    public decimal Balance
     {
-        if (_items.Count == 0) throw new InvalidOperationException("Stack is empty");
-        var top = _items[^1];
-        _items.RemoveAt(_items.Count - 1);
-        return top;
+        get { return _balance; }
     }
-    public int Count => _items.Count;
+
+    public void Deposit(decimal amount)
+    {
+        if (amount <= 0)
+        {
+            throw new ArgumentException("Deposit amount must be positive.");
+        }
+        _balance += amount;
+    }
 }
+
+// Usage
+BankAccount acc = new BankAccount();
+acc.Deposit(1000);
+Console.WriteLine(acc.Balance);
 ```
 
-**Abstraction example — hiding how things work:**
+**Example:** Abstraction
 
 ```cs
-// Caller only knows "I can send notifications" — doesn\'t know SMTP vs push vs SMS
-public interface INotificationService
+public abstract class Vehicle
 {
-    Task NotifyAsync(string userId, string message);
+    public abstract void Start();
 }
 
-public class PushNotificationService : INotificationService
+public class Car : Vehicle()
 {
-    public async Task NotifyAsync(string userId, string message)
+    public override void Start()
     {
-        // Complex push notification logic hidden here
-        Console.WriteLine($"Push ’ {userId}: {message}");
-        await Task.CompletedTask;
+        Console.WriteLine("Car Started");
     }
 }
 
-// Consumer works with the abstraction, not the detail
-public class AlertService(INotificationService notifier)
-{
-    public Task SendAlertAsync(string userId, string msg) =>
-        notifier.NotifyAsync(userId, msg);
-}
+// Usage:
+Vehicle vehicle = new Car();
+vehicle.Start();
 ```
 
 **Together:** Encapsulation protects the *state* inside `PushNotificationService`; abstraction hides *what service is used* from `AlertService`.
@@ -5933,7 +5080,9 @@ public class AlertService(INotificationService notifier)
 
 ## Q. How can encapsulation be violated in C#?
 
-Encapsulation is violated when internal state is exposed or bypassed in ways that allow invalid or unexpected modifications. Common violations:
+Encapsulation in C# is violated when the internal state of an object is exposed or modified directly without controlled access. Common causes include public fields, exposing mutable collections, returning references to internal objects, excessive use of protected/internal members, reflection, unsafe code, and properties that lack validation.
+
+**Common Violations:**
 
 **1. Public fields — no validation possible:**
 
@@ -6020,272 +5169,55 @@ public class Person
     <b><a href="#table-of-contents">↥ back to top</a></b>
 </div>
 
-## Q. How do access modifiers (public, private, protected, internal) relate to encapsulation in C#?
-
-Access modifiers are the **primary tool for implementing encapsulation** in C#. They define the *visibility boundary* of each member, controlling which code can read or modify internal state.
-
-| Modifier | Visibility | Encapsulation role |
-|---|---|---|
-| `private` | Same class only | Strongest encapsulation — fields should almost always be `private` |
-| `protected` | Same class + derived classes | Shares internals with subclasses while hiding from the outside world |
-| `internal` | Same assembly | Shares internals within a module/library, hidden from other assemblies |
-| `private protected` | Same class + derived (same assembly) | Most restrictive combination |
-| `protected internal` | Derived classes (any) + same assembly | Widest combined modifier |
-| `public` | Everywhere | No encapsulation — intentionally exposed API surface |
-
-**How they work together in a well-encapsulated class:**
-
-```cs
-public class Employee
-{
-    // private — never exposed: internal state
-    private decimal _salary;
-    private readonly List<string> _auditLog = [];
-
-    // public — the intentional API surface
-    public string Name { get; }
-    public string Department { get; private set; } // readable everywhere, settable here
-
-    // protected — available to payroll sub-hierarchy
-    protected decimal BaseSalary => _salary;
-
-    // internal — visible within the HR assembly for reporting
-    internal DateTime HireDate { get; }
-
-    public Employee(string name, string department, decimal salary, DateTime hireDate)
-    {
-        Name       = name;
-        Department = department;
-        HireDate   = hireDate;
-        SetSalary(salary); // use private method to enforce rules
-    }
-
-    // private method — implementation detail, not part of public API
-    private void SetSalary(decimal value)
-    {
-        if (value < 0) throw new ArgumentException("Salary must be non-negative");
-        _salary = value;
-        _auditLog.Add($"{DateTime.UtcNow:u}: Salary set to {value:C}");
-    }
-
-    public void AdjustSalary(decimal percentage)
-    {
-        SetSalary(_salary * (1 + percentage / 100));
-    }
-
-    public IReadOnlyList<string> GetAuditLog() => _auditLog.AsReadOnly();
-}
-
-var emp = new Employee("Pradeep", "Engineering", 80_000m, DateTime.Today);
-emp.AdjustSalary(10); // 10% raise
-
-foreach (var entry in emp.GetAuditLog())
-    Console.WriteLine(entry);
-```
-
-**Rule of thumb:** Start with `private`. Only widen the access modifier when there is a clear need.
-
-<div align="right">
-    <b><a href="#table-of-contents">↥ back to top</a></b>
-</div>
-
 ## Q. Explain method hiding?
 
-**Method hiding** occurs when a derived class defines a method with the same name and signature as a base class method using the `new` keyword. The derived method *hides* the base method rather than *overriding* it — it breaks the polymorphic chain.
+The **Method hiding** (also known as **shadowing**) occurs when a derived class defines a method with the same name and signature as a method in its base class, without overriding it. Instead of replacing the base class method behavior, it completely hides it from the scope of the derived class.
 
 **Key difference from `override`:**
 - `override` — the derived method replaces the base: called even through a base reference.
 - `new` (hiding) — the derived method only applies when accessed via the derived type reference.
 
+**Example:**
+
 ```cs
-public class Animal
+public class BaseClass
 {
-    public virtual string Sound() => "...";  // virtual — intended for override
-    public string Name()  => "Animal";        // non-virtual — hiding candidate
+    public void Display()
+    {
+        Console.WriteLine("Display from BaseClass");
+    }
 }
 
-public class Dog : Animal
+public class DerivedClass : BaseClass
 {
-    public override string Sound() => "Woof"; // override — polymorphic
-    public new string Name()  => "Dog";        // new — hides Animal.Name()
+    // The 'new' keyword explicitly hides the base class method
+    public new void Display()
+    {
+        Console.WriteLine("Display from DerivedClass");
+    }
 }
 
-// ---- Polymorphism with override ----
-Animal a1 = new Dog();
-Console.WriteLine(a1.Sound()); // Output: Woof   Dog\'s version (override wins)
+// Usage
 
-// ---- Method hiding with new ----
-Animal a2 = new Dog();
-Console.WriteLine(a2.Name()); // Output: Animal  reference type decides (base wins!)
+// Case 1: Reference is DerivedClass
+DerivedClass derived = new DerivedClass();
+derived.Display(); 
+// Output: Display from DerivedClass
 
-Dog d = new Dog();
-Console.WriteLine(d.Name());  // Output: Dog     derived reference ’ Dog\'s version
+// Case 2: Reference is BaseClass (Pointing to a DerivedClass object)
+BaseClass polymorph = new DerivedClass();
+polymorph.Display(); 
+// Output: Display from BaseClass  <-- This is the "Hiding" effect!
+
 ```
 
 **Why method hiding exists:**
 - Versioning — a base class added a new method AFTER the derived class defined one with the same name; `new` prevents a compile warning while acknowledging the conflict.
 - Intentional API divergence — rare, but sometimes a derived class needs a completely separate method with the same name.
 
-**Warning:** Method hiding breaks the **Liskov Substitution Principle** — code that holds a `Dog` via an `Animal` reference will call the base `Name()` unexpectedly. Prefer `override` for polymorphic behavior.
+**Why Method Hiding is Generally Discouraged:** 
 
-```cs
-// Practical demonstration of the problem
-void PrintName(Animal a) => Console.WriteLine(a.Name());
-
-PrintName(new Animal()); // Output: Animal
-PrintName(new Dog());    // Output: Animal   NOT Dog! Hiding breaks polymorphism
-```
-
-<div align="right">
-    <b><a href="#table-of-contents">↥ back to top</a></b>
-</div>
-
-## Q. What is polymorphism?
-
-**Polymorphism** ("many forms") is the OOP ability for objects of different types to be treated as instances of a common base type, with behavior resolved at runtime based on the actual type.
-
-C# supports two main forms:
-
-**1. Compile-time (static) polymorphism — method overloading:**
-
-Multiple methods with the same name but different parameter signatures.
-
-```cs
-public class Calculator
-{
-    public int Add(int a, int b) => a + b;
-    public double Add(double a, double b) => a + b;
-    public string Add(string a, string b) => a + b;
-}
-
-var calc = new Calculator();
-Console.WriteLine(calc.Add(1, 2));          // 3
-Console.WriteLine(calc.Add(1.5, 2.5));      // 4
-Console.WriteLine(calc.Add("Hello ", "World")); // Hello World
-```
-
-**2. Runtime (dynamic) polymorphism — method overriding:**
-
-Derived classes override `virtual` or `abstract` methods; the correct implementation is chosen at runtime.
-
-```cs
-public abstract class Shape
-{
-    public abstract double Area();
-    public void Print() => Console.WriteLine($"{GetType().Name} area: {Area():F2}");
-}
-
-public class Circle(double radius) : Shape
-{
-    public override double Area() => Math.PI * radius * radius;
-}
-
-public class Rectangle(double w, double h) : Shape
-{
-    public override double Area() => w * h;
-}
-
-Shape[] shapes = [new Circle(5), new Rectangle(4, 6)];
-foreach (var shape in shapes)
-    shape.Print();
-// Output:
-// Circle area: 78.54
-// Rectangle area: 24.00
-```
-
-**3. Pattern matching polymorphism (C# 8+):**
-
-Another modern way to handle type-based dispatch without inheritance:
-
-```cs
-double GetArea(object shape) => shape switch
-{
-    Circle c       => Math.PI * c.radius * c.radius,
-    Rectangle r    => r.w * r.h,
-    _              => throw new ArgumentException("Unknown shape")
-};
-```
-
-<div align="right">
-    <b><a href="#table-of-contents">↥ back to top</a></b>
-</div>
-
-## Q. Explain the four pillars of OOP in C#?
-
-**1. Encapsulation**
-
-Bundling data and behavior together while hiding internal details via access modifiers and properties.
-
-```cs
-public class BankAccount
-{
-    private decimal _balance;
-    public void Deposit(decimal amount) { if (amount > 0) _balance += amount; }
-    public decimal Balance => _balance; // read-only access
-}
-```
-
-**2. Abstraction**
-
-Exposing only relevant details and hiding complexity. Achieved via abstract classes, interfaces, and encapsulation.
-
-```cs
-public interface IPaymentGateway
-{
-    Task<bool> ChargeAsync(decimal amount, string cardToken);
-}
-// Caller only depends on the interface, not Stripe/PayPal internals
-```
-
-**3. Inheritance**
-
-A class inherits members from a base class, promoting code reuse.
-
-```cs
-public class Vehicle
-{
-    public string Brand { get; }
-    public Vehicle(string brand) => Brand = brand;
-    public virtual string Describe() => $"{Brand} vehicle";
-}
-
-public class Car(string brand, int doors) : Vehicle(brand)
-{
-    public override string Describe() => $"{Brand} car with {doors} doors";
-}
-
-Vehicle v = new Car("Toyota", 4);
-Console.WriteLine(v.Describe()); // Toyota car with 4 doors
-```
-
-**4. Polymorphism**
-
-Objects of different types behave differently through a common interface (method overriding and overloading).
-
-```cs
-public abstract class Notification
-{
-    public abstract void Send(string message);
-}
-
-public class EmailNotification : Notification
-{
-    public override void Send(string message) =>
-        Console.WriteLine($"Email: {message}");
-}
-
-public class SmsNotification : Notification
-{
-    public override void Send(string message) =>
-        Console.WriteLine($"SMS: {message}");
-}
-
-Notification[] notifications = [new EmailNotification(), new SmsNotification()];
-foreach (var n in notifications)
-    n.Send("Your order is shipped!");
-// Email: Your order is shipped!
-// SMS: Your order is shipped!
-```
+Method hiding breaks the expected polymorphic behavior of object-oriented programming. If a developer treats your DerivedClass instance as a BaseClass reference, they might accidentally trigger old, unhidden logic, leading to subtle logic bugs.
 
 <div align="right">
     <b><a href="#table-of-contents">↥ back to top</a></b>
@@ -6293,7 +5225,41 @@ foreach (var n in notifications)
 
 ## Q. What are fields in C# and how do they differ from properties?
 
-A **field** is a variable declared directly inside a class or struct that holds data. A **property** is a member that wraps a field (or computes a value) with `get`/`set` accessors, enabling validation and encapsulation.
+A **field** is a variable that directly stores data within a class, whereas a property provides controlled access to that data through get and set accessors. Fields are typically kept private, while properties are exposed publicly to support encapsulation, validation and business logic. In modern C#, public properties are preferred over public fields because they provide better maintainability and flexibility.
+
+**What is a Field?**
+
+A field is a private or protected storage location. It represents the raw data or "internal state" of an object. To maintain encapsulation, fields should almost never be public.
+
+```cs
+public class BankAccount
+{
+    // This is a field. It holds the raw data.
+    private decimal _balance; 
+}
+```
+
+**What is a Property?**
+
+A property is an extension of a field. It does not actually store data itself. Instead, it exposes accessors (get and set blocks) which execute code when a value is read or changed. This allows you to add validation, logging, or access controls.
+
+```cs
+public class BankAccount
+{
+    private decimal _balance; // Field
+
+    // This is a Property wrapping the field
+    public decimal Balance
+    {
+        get { return _balance; }
+        set 
+        {
+            if (value < 0) throw new ArgumentException("Balance cannot be negative!");
+            _balance = value; // Validation passed, update the field
+        }
+    }
+}
+```
 
 **Field types:**
 
@@ -6303,66 +5269,21 @@ A **field** is a variable declared directly inside a class or struct that holds 
 | `static` | Shared across all instances |
 | `readonly` | Can only be assigned in declaration or constructor |
 | `const` | Compile-time constant — implicitly `static` |
+| `volatile`| It ensure the latest value is read from memory. Used in multithreading programming  |
+| `private`| Accessible only within the same class |
+| `public` | Accessible from anywhere |
 
-```cs
-public class BankAccount
-{
-    //  Fields ——————————————————————————————————————————————————
-    private decimal _balance;                      // instance field
-    private static int _totalAccounts;             // static field
-    private readonly string _accountNumber;        // readonly field
-    private const decimal MinimumBalance = 0m;     // const field
 
-    //  Auto-implemented property (compiler generates backing field)
-    public string Owner { get; set; }
+**Field vs Property:**
 
-    //  Property with custom getter/setter using the private field
-    public decimal Balance
-    {
-        get => _balance;
-        private set
-        {
-            if (value < MinimumBalance)
-                throw new ArgumentOutOfRangeException(nameof(value), "Balance cannot be negative.");
-            _balance = value;
-        }
-    }
-
-    //  Init-only property (C# 9) — settable only during object initialisation
-    public DateTime OpenedOn { get; init; } = DateTime.UtcNow;
-
-    public BankAccount(string owner, string accountNumber, decimal initialDeposit)
-    {
-        Owner = owner;
-        _accountNumber = accountNumber;   // OK — inside constructor
-        Balance = initialDeposit;
-        _totalAccounts++;
-    }
-
-    public void Deposit(decimal amount) => Balance += amount;
-
-    public static int TotalAccounts => _totalAccounts;
-}
-
-var account = new BankAccount("Alice", "ACC-001", 500m);
-account.Deposit(200m);
-Console.WriteLine(account.Balance);          // 700
-Console.WriteLine(BankAccount.TotalAccounts); // 1
-
-// account.OpenedOn = DateTime.UtcNow;       //  init-only — compile error outside init
-var account2 = new BankAccount("Bob", "ACC-002", 100m) { OpenedOn = new DateTime(2024, 1, 1) };
-Console.WriteLine(BankAccount.TotalAccounts); // 2
-```
-
-**Key differences — field vs property:**
-
-| Aspect | Field | Property |
+| Feature | Field | Property |
 |--------|-------|----------|
-| Access control | Single modifier | Independent `get`/`set` modifiers |
-| Validation | Manual — direct assignment | Encapsulated in `set` accessor |
-| Interface support | Cannot be declared in interface | Can be declared in interface |
-| Data binding | Typically not bindable | Bindable (WPF, Blazor, etc.) |
-| Reflection | `FieldInfo` | `PropertyInfo` |
+| Purpose| Stores data | Controls access to data|
+| Encapsulation| Usually poor| Supports encapsulation|
+| Validation| Cannot validate access| Can validate in set|
+| Logic | No custom logic | Can contain business logic |
+| Accessors | Not available | get and set |
+| Data Binding| Not supported by many frameworks| Supported |
 
 <div align="right">
     <b><a href="#table-of-contents">↥ back to top</a></b>
@@ -6370,7 +5291,7 @@ Console.WriteLine(BankAccount.TotalAccounts); // 2
 
 ## Q. What are records in C# and how do they differ from classes?
 
-A **record** (C# 9+) is a reference type that is designed for **immutable data models** with value-based equality. Records automatically generate `Equals`, `GetHashCode`, `ToString`, and a **positional deconstruct** from their primary constructor.
+In C# 9+, records are a special reference type designed primarily for storing immutable data. They provide built-in value-based equality, concise syntax, and easier data modeling compared to regular classes.
 
 **Record variants:**
 
@@ -6380,66 +5301,84 @@ A **record** (C# 9+) is a reference type that is designed for **immutable data m
 | `record struct` | `record struct Point(int X, int Y)` | Value type |
 | `readonly record struct` | `readonly record struct Point(int X, int Y)` | Immutable value type |
 
+**Core Characteristics of Records**
+
+**1. Concise Positional Syntax**
+
+Declaring a data object as a class requires significant boilerplate code. A record allows you to declare a constructor, properties, and equality logic in a single line: 
+
 ```cs
-//  1. Positional record with primary constructor ————————————————
-record Person(string FirstName, string LastName, int Age);
-
-var p1 = new Person("Alice", "Smith", 30);
-var p2 = new Person("Alice", "Smith", 30);
-
-Console.WriteLine(p1 == p2);          // true  — value equality
-Console.WriteLine(p1.Equals(p2));     // true
-Console.WriteLine(p1);                // Person { FirstName = Alice, LastName = Smith, Age = 30 }
-
-//  2. Non-destructive mutation with `with` expression ———————————
-var p3 = p1 with { Age = 31 };        // creates a new record; p1 is unchanged
-Console.WriteLine(p3);               // Person { FirstName = Alice, LastName = Smith, Age = 31 }
-
-//  3. Deconstruction ———————————————————————————————————————————
-var (first, last, age) = p1;
-Console.WriteLine($"{first} {last}, {age}");  // Alice Smith, 30
-
-//  4. Inheritance ——————————————————————————————————————————————
-record Employee(string FirstName, string LastName, int Age, string Department)
-    : Person(FirstName, LastName, Age);
-
-var emp = new Employee("Bob", "Jones", 25, "Engineering");
-Console.WriteLine(emp);
-// Employee { FirstName = Bob, LastName = Jones, Age = 25, Department = Engineering }
-
-//  5. Custom members ———————————————————————————————————————————
-record Product(string Name, decimal Price)
-{
-    // Computed property
-    public string Label => $"{Name} (${Price:F2})";
-
-    // Custom validation via init accessor
-    public decimal Price { get; init; } =
-        Price >= 0 ? Price : throw new ArgumentOutOfRangeException(nameof(Price));
-}
-
-var prod = new Product("Widget", 9.99m);
-Console.WriteLine(prod.Label);  // Widget ($9.99)
-
-//  6. record struct (C# 10) ————————————————————————————————————
-record struct Coordinate(double Lat, double Lon);
-
-var c1 = new Coordinate(51.5, -0.1);
-var c2 = c1 with { Lon = -0.2 };
-Console.WriteLine(c1 == c2);  // false
+// Generates an immutable type with Name and Age properties automatically
+public record Person(string Name, int Age); 
 ```
 
-**Records vs classes:**
+**2. Value-Based Equality**
 
-| Feature | `class` | `record` |
+For a standard class, comparing two separate instances with identical values returns `false`. For a record, it returns `true` because the compiler evaluates the actual data values instead of the memory addresses.  
+
+```cs
+public record Employee(string Name, int Age);
+
+var emp1 = new Employee("Pradeep", 28);
+var emp2 = new Employee("Pradeep", 28);
+
+Console.WriteLine(emp1 == emp2); // True
+```
+
+**3. Non-Destructive Mutation (`with` expression)**
+
+Because records are optimized to be immutable, you cannot alter their properties directly after instantiation. Instead, you `use` the with expression to create a new instance with specific properties changed while copying the rest. 
+
+```cs
+public record Employee(string Name, int Age);
+
+var emp1 = new Employee("Pradeep", 28);
+
+var emp2 = emp1 with
+{
+    Age = 30
+};
+
+Console.WriteLine(emp1); // Employee { Name = Pradeep, Age = 28 }
+Console.WriteLine(emp2); // Employee { Name = Pradeep, Age = 30 }
+```
+
+**4. Record with Additional Methods**
+
+Records can contain methods, properties, constructors, and inheritance just like classes.
+
+```cs
+public record Employee(string Name, decimal Salary)
+{
+    public decimal AnnualSalary()
+    {
+        return Salary * 12;
+    }
+}
+
+var emp = new Employee("Pradeep", 100000);
+
+Console.WriteLine(emp.AnnualSalary()); // 1200000
+```
+
+**Record vs Class:**
+
+| Feature | Record  | Class   |
 |---------|---------|---------|
-| Equality | Reference (by default) | Value (auto-generated) |
-| Immutability | Manual | `init`-only by default |
-| `ToString()` | Type name | Property dump |
-| `with` expression | No | Yes |
-| Inheritance | Yes | Yes (record-to-record) |
-| Deconstruction | Manual | Auto (positional) |
-| Use case | Mutable entities, services | DTOs, value objects, event data |
+| Equality| Value-based|Reference based|
+| Primary Constructor| Supported| Not Supported|
+| Immutability| Encouraged | Optional|
+| with Expression| Supported | Not Supported|
+| Best for| Data transfer objects, models| Business logic and behavior|
+| Inheritance | Supported | Supported |
+
+**When should use Records**
+
+- Creating DTOs (Data Transfer Objects)
+- API request/response models
+- Configuration objects
+- Immutable domain data
+- Objects identified by their values
 
 <div align="right">
     <b><a href="#table-of-contents">↥ back to top</a></b>
@@ -6451,70 +5390,61 @@ Console.WriteLine(c1 == c2);  // false
 
 ## Q. What is inheritance in C# and how does it work?
 
-**Inheritance** allows a class (derived/child class) to acquire the members (fields, properties, methods) of another class (base/parent class) using the `:` syntax. It promotes code reuse and enables polymorphism.
+**Inheritance** in C# is a fundamental pillar of Object-Oriented Programming (OOP) that allows a new class to acquire, reuse, and modify the fields, methods, and properties of an existing class.
 
-**Key rules:**
-- C# supports **single class inheritance** (one direct base class) but **multiple interface implementation**.
-- Use `base` to call base class constructors or methods.
-- Use `virtual`/`override` for polymorphic behavior.
-- Use `sealed` on a class or method to prevent further inheritance/overriding.
+It establishes an "is-a" relationship between classes (e.g., a Car is a Vehicle), promoting code reusability and reducing redundancy by preventing you from writing the same code multiple times.
 
-**Example (.NET 10 / C# 14):**
+**Core Rules of C# Inheritance**
+
+| Rule                    | Description                        |
+|-------------------------|------------------------------------|
+| Single Inheritance Only | A class can only inherit from one base class directly. C# does not support multiple class inheritance (e.g., class Car : Vehicle, Machine is invalid). |
+| Interfaces for Multiple Inheritance | While you can only inherit from one class, you can implement multiple interfaces to achieve a similar result. |
+| The System.Object Root | If you do not specify a base class, your class implicitly inherits from Microsoft\'s `System.Object`. |
+| Constructors are Not Inherited | A derived class does not inherit the parent\'s constructors. However, it can call them using the base keyword to initialize parent fields. |
+| Access Modifiers Matter | public and protected members are accessible in the child class, but private members remain hidden and cannot be accessed directly by the derived class. |
+
+**Types of Inheritance Supported in C#**
+
+- **Single Inheritance**: One child class inherits from one parent class.
+- **Multilevel Inheritance**: A chain of inheritance where a derived class becomes the base class for another class (e.g., Grandchild : Child : Parent).
+- **Hierarchical Inheritance**: Multiple child classes inherit from the exact same parent class. 
+
+**Example:**
 
 ```cs
-public class Person(string name, int age)
+/**
+ * Inheritance 
+ */
+class Employee
 {
-    public string Name { get; } = name;
-    public int Age { get; } = age;
-    public virtual string Describe() => $"{Name}, age {Age}";
+    public string Name { get; set; }
+
+    public void Display()
+    {
+        Console.WriteLin($"Employee: {Name}");
+    }
 }
 
-public class Employee(string name, int age, string department)
-    : Person(name, age)
+class Manager : Employee
 {
-    public string Department { get; } = department;
-    public override string Describe() =>
-        $"{base.Describe()}, {Department} dept";
+    public void ApproveLeave()
+    {
+        Console.WriteLine("Leave Approved");
+    }
 }
 
-public class Manager(string name, int age, string department, int reports)
-    : Employee(name, age, department)
-{
-    public int DirectReports { get; } = reports;
-    public override string Describe() =>
-        $"{base.Describe()}, manages {DirectReports} people";
-}
+// Usage:
+Manager mrg = new Manager();
 
-Person[] people =
-[
-    new Person("Alice", 30),
-    new Employee("Bob", 35, "Engineering"),
-    new Manager("Carol", 45, "Engineering", 10),
-];
-
-foreach (var p in people)
-    Console.WriteLine(p.Describe());
-// Alice, age 30
-// Bob, age 35, Engineering dept
-// Carol, age 45, Engineering dept, manages 10 people
+mgr.Name = "Pradeep";
+mgr.Display();
+mgr.ApproveLeave();
 ```
-
-**Constructor chaining with `base`:**
-
-```cs
-public class Animal(string name)
-{
-    public string Name { get; } = name;
-}
-
-public class Dog(string name, string breed) : Animal(name)
-{
-    public string Breed { get; } = breed;
-    public override string ToString() => $"{Name} ({Breed})";
-}
-
-var d = new Dog("Rex", "Labrador");
-Console.WriteLine(d); // Output: Rex (Labrador)
+Output
+```
+Employee: Pradeep 
+Leave: Approve
 ```
 
 <div align="right">
@@ -6523,61 +5453,84 @@ Console.WriteLine(d); // Output: Rex (Labrador)
 
 ## Q. What is the difference between single inheritance and multiple inheritance in C#?
 
-**Single inheritance** means a class can inherit from exactly **one** base class. C# supports only single class inheritance.
+In C#, single inheritance allows a class to inherit from only one base class, whereas multiple inheritance (inheriting from more than one base class) is not directly supported. Instead, C# implements multiple inheritance indirectly through the use of interfaces.
 
-**Multiple inheritance** (inheriting from more than one class simultaneously) is **not supported** for classes in C#. However, a class can implement **multiple interfaces**, which achieves a similar design goal.
+**Comparison Overview**
 
-| Feature | Single inheritance | Multiple inheritance |
-|---|---|---|
-| Class | Supported |  Not supported |
-| Interface | … | … (multiple interfaces allowed) |
-| Diamond problem | Not possible | Avoided by design |
+| Feature    | Single Inheritance | Multiple Inheritance (via Interfaces) |
+|------------|--------------------|---------------------------------------|
+| **Definition** | A class inherits state and behavior from one parent class. | A class implements behavior from multiple interfaces. |
+| **C# Native Support** | Fully supported natively using classes. | Supported only via interfaces; class-to-class multiple inheritance is banned. |
+| **What is Inherited?** | Inherits fields, properties, methods, and data structures. | Inherits method signatures and properties (and default implementations since C# 8.0). |
+| **Complexity & Ambiguity** | Low; clear hierarchy with no naming conflicts. | Can cause naming conflicts, which must be resolved using explicit interface implementation. |
 
-**Single class inheritance:**
+**Example:**
 
 ```cs
+/**
+ * Single Inheritance
+ */
 public class Animal
 {
-    public string Name { get; }
-    public Animal(string name) => Name = name;
-    public virtual string Describe() => $"Animal: {Name}";
+    public void Eat()
+    {
+        Console.WriteLine("Eating...");
+    }
 }
 
-public class Dog(string name) : Animal(name) // single base class
+public class Dog : Animal // Single Base Class
 {
-    public override string Describe() => $"Dog: {Name}";
+    public void Bark()
+    {
+        Console.WritLine("Barking...");
+    }
 }
 
-var d = new Dog("Rex");
-Console.WriteLine(d.Describe()); // Output: Dog: Rex
+Dog dog = new Dog();
+dog.Eat(); // Inherited from Animal
+dog.Bark();
 ```
 
-**Multiple interface implementation (C# alternative to multiple inheritance):**
+**Multiple interface implementation (C# alternative to Multiple Inheritance):**
 
 ```cs
-public interface IFlyable  { void Fly(); }
-public interface ISwimmable { void Swim(); }
-
-// A class can implement multiple interfaces
-public class Duck(string name) : Animal(name), IFlyable, ISwimmable
-{
-    public void Fly()  => Console.WriteLine($"{Name} is flying");
-    public void Swim() => Console.WriteLine($"{Name} is swimming");
-    public override string Describe() => $"Duck: {Name}";
+/**
+ * Multiple Interface Implementation
+ */
+public interface IFly  
+{ 
+    void Fly(); 
 }
 
-var duck = new Duck("Donald");
-duck.Fly();   // Output: Donald is flying
-duck.Swim();  // Output: Donald is swimming
+public interface ISwim 
+{ 
+    void Swim(); 
+}
 
-// Multiple interface references
-IFlyable  flyer   = duck;
-ISwimmable swimmer = duck;
-flyer.Fly();   // Donald is flying
-swimmer.Swim(); // Donald is swimming
+// Implements multiple interfaces and tracks state via a Name property
+public class Duck : IFly, ISwim
+{
+    public string Name { get; set; }
+
+    public Duck(string name)
+    {
+        Name = name;
+    }
+
+    // Using modern C# expression-bodied syntax (=>) for concise code
+    public void Fly() => Console.WriteLine($"{Name} can fly."); 
+    public void Swim() => Console.WriteLine($"{Name} can swim."); 
+}
+
+// Usage
+var duck = new Duck("Donald");
+duck.Fly();   // Output: Donald can fly.
+duck.Swim();  // Output: Donald can swim.
 ```
 
-**Why C# avoids multiple class inheritance:** The **diamond problem** — if two base classes define the same method, the compiler cannot determine which version to call. Interfaces (with default implementations in C# 8+) sidestep this via explicit interface implementation.
+**Why C# avoids multiple class inheritance:** 
+
+The **diamond problem** — if two base classes define the same method, the compiler cannot determine which version to call. Interfaces (with default implementations in C# 8+) sidestep this via explicit interface implementation.
 
 <div align="right">
     <b><a href="#table-of-contents">↥ back to top</a></b>
@@ -6585,102 +5538,55 @@ swimmer.Swim(); // Donald is swimming
 
 ## Q. How can you use the "base" keyword in C# to call the base class constructor?
 
-The `base` keyword in a constructor\'s initialiser list calls a specific base class constructor **before** the derived constructor body executes.
+The `base` keyword used in derived class constructor to explicitly call the **base (parent) class constructor**.
 
 **Syntax:**
+
 ```cs
-public DerivedClass(args) : base(args_for_base) { }
+class DerivedClass : BaseClass 
+{ 
+    public DerivedClass(parameters) : base(arguments)
+    {
+        // Derived class constructor code
+    }
+}
 ```
 
-**Example — calling parameterised base constructors:**
+**Example**
 
 ```cs
-public class Vehicle
+/**
+ * Parameterized Base Constructors
+ */
+class Person
 {
-    public string Brand { get; }
-    public int Year { get; }
+    public string Name;
 
-    public Vehicle(string brand, int year)
+    public Person(string name)
     {
-        Brand = brand;
-        Year  = year;
-        Console.WriteLine($"Vehicle created: {Brand} ({Year})");
+        Name = name;
+        Console.WriteLine("Person constructor called");
     }
 }
 
-public class Car : Vehicle
+class Employee : Person 
 {
-    public int Doors { get; }
+    public int EmployeeId;
 
-    // Calls Vehicle(string, int) before Car\'s body runs
-    public Car(string brand, int year, int doors) : base(brand, year)
+    public Employee(string name, int id) : base(name) // Calls Person(string name)
     {
-        Doors = doors;
-        Console.WriteLine($"Car created: {Doors} doors");
+        EmployeeId = id;
+        Console.WriteLine("Employee constructor called");
     }
 }
 
-public class ElectricCar : Car
-{
-    public int RangeKm { get; }
-
-    // Chains all the way up: Vehicle ’ Car ’ ElectricCar
-    public ElectricCar(string brand, int year, int doors, int rangeKm)
-        : base(brand, year, doors)
-    {
-        RangeKm = rangeKm;
-        Console.WriteLine($"ElectricCar created: {RangeKm}km range");
-    }
-}
-
-var ec = new ElectricCar("Tesla", 2025, 4, 500);
-// Output (top-down, base first):
-// Vehicle created: Tesla (2025)
-// Car created: 4 doors
-// ElectricCar created: 500km range
-
-Console.WriteLine($"{ec.Brand}, {ec.Doors} doors, {ec.RangeKm}km");
-// Output: Tesla, 4 doors, 500km
+// Usage
+Employee emp = new Employee("Pradeep", 1001);
 ```
-
-**With primary constructors (C# 12):**
-
-```cs
-public class Animal(string name)
-{
-    public string Name { get; } = name;
-}
-
-// Primary constructor + base call
-public class Dog(string name, string breed) : Animal(name)
-{
-    public string Breed { get; } = breed;
-    public override string ToString() => $"{Name} ({Breed})";
-}
-
-Console.WriteLine(new Dog("Rex", "Labrador")); // Output: Rex (Labrador)
+Output:
 ```
-
-**`base` in method calls:**
-
-```cs
-public class Logger
-{
-    public virtual void Log(string msg) => Console.WriteLine($"[LOG] {msg}");
-}
-
-public class TimestampLogger : Logger
-{
-    public override void Log(string msg)
-    {
-        base.Log(msg); // call base implementation first
-        Console.WriteLine($"[{DateTime.UtcNow:HH:mm:ss}]");
-    }
-}
-
-new TimestampLogger().Log("started");
-// [LOG] started
-// [14:32:01]
+Person constructor called
+Employee constructor called
 ```
 
 <div align="right">
@@ -6689,82 +5595,163 @@ new TimestampLogger().Log("started");
 
 ## Q. Can you explain polymorphism and how it is achieved in C#?
 
-**Polymorphism** ("many forms") is the ability for a single interface or method name to represent different behaviors depending on the runtime type of the object. C# supports three forms:
+**Polymorphism** is an OOP concept that allows a single method, interface, or base class reference to represent different forms of objects and execute different behaviors. 
 
-**1. Compile-time polymorphism — method overloading:**
+**Types of Polymorphism in C#** 
 
-```cs
-public class Printer
-{
-    public void Print(int value)    => Console.WriteLine($"int: {value}");
-    public void Print(string value) => Console.WriteLine($"string: {value}");
-    public void Print(double value) => Console.WriteLine($"double: {value}");
-}
+- Compile-Time Polymorphism
+- Runtime Polymorphism
 
-var p = new Printer();
-p.Print(42);      // int: 42
-p.Print("Hello"); // string: Hello
-p.Print(3.14);    // double: 3.14
-```
+**1. Compile-Time Polymorphism (Static Polymorphism):**
 
-**2. Runtime polymorphism — method overriding (`virtual`/`override`):**
+Achieved using:
+
+- Method Overloading
+- Operator Overloading
+
+The compiler decide which method to call during compilation.
+
+**Example:**
 
 ```cs
-public abstract class Shape
+/**
+ * Method Overloading
+ */
+class Calculator
 {
-    public abstract double Area();
-    public virtual  string Describe() => $"{GetType().Name}: Area = {Area():F2}";
+    public int Add(int a, int b)
+    {
+        return a + b;
+    }
+
+    public double Add(double a, double b)
+    {
+        return a + b;
+    }
 }
 
-public class Circle(double radius) : Shape
+class Program
 {
-    public override double Area() => Math.PI * radius * radius;
+    static void Main()
+    {
+        Calculator calc = new Calculator();
+
+        Console.WriteLine(calc.Add(10, 20)); // 30
+        Console.WriteLine(calc.Add(5.5, 2.5)); // 8.0
+    }
 }
-
-public class Rectangle(double w, double h) : Shape
-{
-    public override double Area() => w * h;
-}
-
-public class Triangle(double b, double height) : Shape
-{
-    public override double Area() => 0.5 * b * height;
-}
-
-// All three accessed through Shape reference — runtime decides which Area() to call
-Shape[] shapes = [new Circle(5), new Rectangle(4, 6), new Triangle(3, 8)];
-
-foreach (var shape in shapes)
-    Console.WriteLine(shape.Describe());
-// Circle: Area = 78.54
-// Rectangle: Area = 24.00
-// Triangle: Area = 12.00
 ```
+Here, the method name is the same(**Add**), but parameters differ. 
 
-**3. Interface polymorphism:**
+**2. Runtime Polymorphism (Dynamic Polymorphism)**
+
+Achieved using:
+
+- Inheritance
+- Method Overriding
+- `virtual` and `override` keywords
+
+**Example:**
 
 ```cs
-public interface IAnimal { string Sound(); }
+/**
+ * Method Overriding
+ */
+class Animal
+{
+    public virtual void Sound()
+    {
+        Console.WriteLine("Animal makes sound");
+    }
+}
 
-public class Cat : IAnimal { public string Sound() => "Meow"; }
-public class Dog : IAnimal { public string Sound() => "Woof"; }
-public class Cow : IAnimal { public string Sound() => "Moo"; }
+class Dog : Animal
+{
+    public override void Sound()
+    {
+        Console.WriteLine("Dog barks");
+    }
+}
 
-IAnimal[] animals = [new Cat(), new Dog(), new Cow()];
-foreach (var a in animals)
-    Console.WriteLine(a.Sound()); // Meow / Woof / Moo
+class Cat : Animal
+{
+    public override void Sound()
+    {
+        Console.WriteLine("Cat meows");
+    }
+}
+
+class Program
+{
+    static void Main()
+    {
+        Animal animal;
+
+        animal = new Dog();
+        animal.Sound();
+
+        animal = new Cat();
+        animal.Sound();
+    }
+}
 ```
+Output
+```
+Dog barks
+Cat meows
+```
+Even though the reference type is **Animal**, the correct override method is called based on the actual object type.  
 
-**4. Pattern matching polymorphism (C# 8+):**
+**3. Polymorphism using Interfaces**
+
+Interfaces are another common way to achieve polymorphism
+
+**Example:**
 
 ```cs
-static double GetArea(Shape shape) => shape switch
+interface INotification
 {
-    Circle c      => Math.PI * 5 * 5,  // type pattern
-    Rectangle r   => 4 * 6,
-    _             => throw new ArgumentException("Unknown shape")
-};
+    void Send();
+}
+
+class EmailNotification : INotification
+{
+    public void Send()
+    {
+        Console.WriteLine("Email Sent");
+    }
+}
+
+class SmsNotification : INotification
+{
+    public void Send()
+    {
+        Console.WriteLine("SMS Sent");
+    }
+}
+
+// Usage
+INotification notification;
+
+notification = new EmailNotification();
+notification.Send();
+
+notification = new SmsNotification();
+notification.Send();
 ```
+Output
+```
+Email Sent
+SMS Sent
+```
+
+**Benefits of Polymorphism**
+
+- Reduces code duplication
+- Improves flexibility and maintainability
+- Support Open/Close Principle(OCP)
+- Makes applications easier to extend
+- Enable loosely coupled design
 
 <div align="right">
     <b><a href="#table-of-contents">↥ back to top</a></b>
@@ -6772,169 +5759,69 @@ static double GetArea(Shape shape) => shape switch
 
 ## Q. How can you use inheritance and polymorphism together to achieve dynamic dispatch in C#?
 
-**Dynamic dispatch** means the correct method implementation is selected at **runtime** based on the actual type of the object, not the declared reference type. It is achieved by combining inheritance (`virtual`/`override`) with base-type references.
+In C#, you combine **inheritance** and **runtime polymorphism** to achieve **dynamic dispatch** (or late binding) by using the `virtual`, `override`, and base reference mechanics. This allows a base-class reference to automatically invoke the correct child-class method execution at runtime based on the actual object type, rather than the reference type.
+
+**How it works**
+
+- Inheritance creates an "is-a" relationship.
+- Polymorphism allows a base class reference to point to a derived class object.
+- Virtual/Override methods enable dynamics dispatch.
+
+**Example:**
 
 ```cs
-public abstract class Notification
+/**
+ * Dynamic Dispatch
+ */
+class Animal
 {
-    public string Recipient { get; }
-    protected Notification(string recipient) => Recipient = recipient;
-
-    // virtual method — subclasses override; dispatch is dynamic
-    public abstract Task SendAsync(string message);
-
-    // Template method pattern — fixed algorithm, dynamic steps
-    public async Task NotifyAsync(string message)
+    public virtual void Sound()
     {
-        Console.WriteLine($"Preparing notification for {Recipient}...");
-        await SendAsync(message); // dynamic dispatch — runtime type decides
-        Console.WriteLine("Done.");
+        Console.WriteLine("Animal makes sound");
     }
 }
 
-public class EmailNotification(string recipient, string smtpServer)
-    : Notification(recipient)
+class Dog : Animal
 {
-    public override Task SendAsync(string message)
+    public override void Sound()
     {
-        Console.WriteLine($"[SMTP:{smtpServer}] Email ’ {Recipient}: {message}");
-        return Task.CompletedTask;
+        Console.WriteLine("Dog barks");
     }
 }
 
-public class SmsNotification(string recipient, string phoneNumber)
-    : Notification(recipient)
+class Cat : Animal
 {
-    public override Task SendAsync(string message)
+    public override void Sound()
     {
-        Console.WriteLine($"[SMS:{phoneNumber}] ’ {Recipient}: {message}");
-        return Task.CompletedTask;
+        Console.WriteLine("Cat meows");
     }
 }
 
-public class PushNotification(string recipient, string deviceToken)
-    : Notification(recipient)
+class Program
 {
-    public override Task SendAsync(string message)
+    static void Main()
     {
-        Console.WriteLine($"[Push:{deviceToken}] ’ {Recipient}: {message}");
-        return Task.CompletedTask;
+        Animal a1 = new Dog(); // Upcasting
+        Animal a2 = new Cat();
+        
+        a1.Sound();
+        a2.Sound();
     }
 }
-
-// Dynamic dispatch — all through the Notification base reference
-Notification[] notifications =
-[
-    new EmailNotification("alice@example.com", "smtp.gmail.com"),
-    new SmsNotification("Bob", "+1-555-1234"),
-    new PushNotification("Carol", "tok_abc123"),
-];
-
-foreach (var n in notifications)
-    await n.NotifyAsync("Your order has shipped!"); // runtime picks the right SendAsync
+```
+Output
+```
+Dog barks
+Cat meows
 ```
 
-**Output:**
-```
-Preparing notification for alice@example.com...
-[SMTP:smtp.gmail.com] Email ’ alice@example.com: Your order has shipped!
-Done.
-Preparing notification for Bob...
-[SMS:+1-555-1234] ’ Bob: Your order has shipped!
-Done.
-Preparing notification for Carol...
-[Push:tok_abc123] ’ Carol: Your order has shipped!
-Done.
-```
+**Benefits**
 
-**Key point:** `NotifyAsync` is defined once in the base class. It calls `SendAsync`, which is dispatched dynamically to whichever derived class is actually stored in `n` at runtime. Adding a new notification type (e.g., `SlackNotification`) requires zero changes to `NotifyAsync`.
-
-<div align="right">
-    <b><a href="#table-of-contents">↥ back to top</a></b>
-</div>
-
-## Q. What is the purpose of the base keyword in C#, and how is it used in inheritance?
-
-The `base` keyword provides access to members of the **immediate base class** from within a derived class. It has two main uses:
-
-**1. Call a base class constructor (`base(...)` in initialiser list):**
-
-```cs
-public class Person(string name, int age)
-{
-    public string Name { get; } = name;
-    public int Age { get; } = age;
-}
-
-public class Employee : Person
-{
-    public string Department { get; }
-
-    // base(name, age) calls Person\'s primary constructor
-    public Employee(string name, int age, string department)
-        : base(name, age)
-    {
-        Department = department;
-    }
-
-    public override string ToString() => $"{Name} ({Age}) — {Department}";
-}
-
-Console.WriteLine(new Employee("Pradeep", 30, "Engineering"));
-// Output: Pradeep (30) — Engineering
-```
-
-**2. Call a base class method from an overriding method (`base.Method()`):**
-
-```cs
-public class Logger
-{
-    public virtual void Log(string message)
-        => Console.WriteLine($"[LOG] {message}");
-}
-
-public class AuditLogger : Logger
-{
-    private readonly List<string> _audit = [];
-
-    public override void Log(string message)
-    {
-        base.Log(message);            // run the base behavior first
-        _audit.Add(message);          // then add audit-specific logic
-        Console.WriteLine($"[AUDIT] Recorded: {message}");
-    }
-}
-
-new AuditLogger().Log("User logged in");
-// [LOG] User logged in
-// [AUDIT] Recorded: User logged in
-```
-
-**3. Access base class properties:**
-
-```cs
-public class Shape
-{
-    public string Color { get; set; } = "Black";
-}
-
-public class Circle : Shape
-{
-    public double Radius { get; }
-    public Circle(double radius) => Radius = radius;
-
-    public override string ToString() =>
-        $"Circle(r={Radius}, color={base.Color})"; // base.Color
-}
-
-Console.WriteLine(new Circle(5) { Color = "Red" });
-// Output: Circle(r=5, color=Red)
-```
-
-**What `base` cannot do:**
-- Access members more than one level up (only the **immediate** parent).
-- Be used in static methods (no instance context).
-- Call `base.base` — to reach grandparent, restructure the class hierarchy.
+- Extensible code
+- Loose coupling
+- Easier maintenance
+- Follows Open/Closed Principle
+- Commonly used in frameworks, dependency injection, and design patterns
 
 <div align="right">
     <b><a href="#table-of-contents">↥ back to top</a></b>
@@ -6942,243 +5829,182 @@ Console.WriteLine(new Circle(5) { Color = "Red" });
 
 ## Q. What are the differences between virtual methods and abstract methods in C#, and when each should be used?
 
-| Feature | `virtual` | `abstract` |
-|---------|-----------|------------|
-| Has a body | … Yes — provides a default implementation |  No body (in non-default-interface scenarios) |
-| Must be overridden |  Optional | … Mandatory in concrete derived classes |
-| Class requirement | Can be in any non-sealed class | Class **must** be `abstract` |
-| Can be instantiated directly | … (if class is concrete) |  Abstract class cannot be instantiated |
-| Purpose | Provide sensible default, allow customisation | Define a contract with no default |
+A virtual method contains a default implementation and can optionally be overridden by derived classes. An abstract method contains no implementation and must be overridden in every derived class. 
 
-**`virtual` — default behavior, optionally overridden:**
+**Comparison of Method Types**
+
+| Feature | Virtual Methods | Abstract Methods |
+|---|---|---|
+| Implementation | Contains a default code body | Contains no implementation body |
+| Class Location | Can exist in standard or abstract classes | Must reside inside an abstract class |
+| Override Rule | Overriding is optional for derived classes | Overriding is mandatory for child classes |
+| Keyword | Declared with the `virtual` keyword | Declared with the `abstract` keyword |
+
+**1. Virtual Method**
+
+A virtual method provides a **default implementation** that derived classes may override if needed.
+
+**Example:**
 
 ```cs
 public class Animal
 {
     // Provides a default — derived classes may or may not override
-    public virtual string Sound() => "...";
-    public virtual string Describe() => $"I am a {GetType().Name}";
+    public virtual string Sound() 
+    {
+        Console.WriteLine("Animal makes a sound");
+    }
 }
 
 public class Dog : Animal
 {
-    public override string Sound() => "Woof"; // overrides
-    // Describe() not overridden — uses base default
+    public override string Sound() 
+    {
+        Console.WriteLine("Dogs barks");
+    }
 }
 
 public class Cat : Animal
 {
-    public override string Sound() => "Meow";
-    public override string Describe() => "I am a mysterious cat"; // custom
+    // No Override
 }
 
-Animal[] animals = [new Dog(), new Cat(), new Animal()];
-foreach (var a in animals)
-    Console.WriteLine($"{a.Describe()} — {a.Sound()}");
-// I am a Dog — Woof
-// I am a mysterious cat — Meow
-// I am a Animal — ...
+Animal a1 = new Dog();
+Animal a2 = new Cog();
+
+a1.Sound(); // Dog barks
+a2.Sound(); // Animal makes a sound
 ```
 
-**`abstract` — no default, must be implemented:**
+When to use virtual
+
+- A sensible default implementation exists.
+- Some derived classes may need custom behavior.
+- Overriding should be optional.
+
+**2 Abstract Method**
+
+An abstract method declares a contract but provides no implementation.
+
+**Example:**
 
 ```cs
-public abstract class Shape
+abstract class Animal
 {
-    // No default — every concrete shape must provide its own Area
-    public abstract double Area();
-    public abstract double Perimeter();
-
-    // Can mix virtual with abstract in the same class
-    public virtual string Describe() =>
-        $"{GetType().Name}: Area={Area():F2}, P={Perimeter():F2}";
+    public abstract void Speak();
 }
 
-public class Circle(double radius) : Shape
+class Dog : Animal
 {
-    public override double Area()      => Math.PI * radius * radius;
-    public override double Perimeter() => 2 * Math.PI * radius;
+    public override void Speak()
+    {
+        Console.WriteLine("Dog barks");
+    }
 }
 
-public class Square(double side) : Shape
+class Cat : Animal
 {
-    public override double Area()      => side * side;
-    public override double Perimeter() => 4 * side;
+    public override void Speak()
+    {
+        Console.WriteLine("Cat meows");
+    }
 }
-
-Shape[] shapes = [new Circle(5), new Square(4)];
-foreach (var s in shapes)
-    Console.WriteLine(s.Describe());
-// Circle: Area=78.54, P=31.42
-// Square: Area=16.00, P=16.00
 ```
 
-**When to use each:**
-- Use `virtual` when there is a **sensible default** and derived classes may optionally specialise.
-- Use `abstract` when **no meaningful default exists** and every subclass must provide its own implementation.
+**When to use Abstract:**
+
+- Base class cannot provide meaningful implementation.
+- Every derived class must have its own implementation.
+- You want to enforce a contract.
 
 <div align="right">
     <b><a href="#table-of-contents">↥ back to top</a></b>
 </div>
 
-## Q. How do you handle constructor inheritance in C#, and what is the role of the base keyword in constructor inheritance?
+## Q. How do you override a method in C#?
 
-Constructors are **not inherited** in C#. Each class must define its own constructors. However, a derived class constructor can (and often must) call a base class constructor using `base(...)` to initialise inherited members.
+Method overriding in C# allows a derived class to provide a specific implementation of a method defined in a base class. The base method must be marked as **virtual**, **abstract**, or **override**, and the derived class implementations it using the **override** keyword. Method overriding enables runtime polymorphism. 
 
-**If no `base(...)` is specified**, the compiler automatically calls the base class\'s **parameterless constructor**. If no such constructor exists, it is a compile error.
+To override a method:
+
+1. The base class method must be marked `virtual`, `abstract`, or `override`.
+2. The derived class method must use the `override` keyword.
+3. The signature (name, parameter types, return type) must match exactly.
+
+**Example:**
 
 ```cs
-public class Vehicle
+public class Animal
 {
-    public string Brand { get; }
-    public int Year { get; }
-
-    // No parameterless constructor — derived class MUST call base(...)
-    public Vehicle(string brand, int year)
+    public virtual void MakeSound()                // virtual — can be overridden
     {
-        Brand = brand;
-        Year  = year;
+        Console.WriteLine("Animal makes a sound");
     }
 }
 
-public class Car : Vehicle
+public class Dog : Animal
 {
-    public int Doors { get; }
-
-    // Must chain to Vehicle(string, int) via base(...)
-    public Car(string brand, int year, int doors)
-        : base(brand, year)             //  base constructor called first
+    public override void MakeSound()        // overrides Animal.Speak
     {
-        Doors = doors;
-    }
-
-    // Convenience overload — chains through Car\'s own constructors
-    public Car(string brand, int year) : this(brand, year, 4) { }
-}
-
-public class ElectricCar : Car
-{
-    public int RangeKm { get; }
-
-    public ElectricCar(string brand, int year, int doors, int rangeKm)
-        : base(brand, year, doors)      //  calls Car ’ Vehicle
-    {
-        RangeKm = rangeKm;
+        Console.WriteLine("Dog barks");
     }
 }
 
-var ec = new ElectricCar("Tesla", 2025, 4, 500);
-Console.WriteLine($"{ec.Brand} {ec.Year}, {ec.Doors}d, {ec.RangeKm}km");
-// Output: Tesla 2025, 4d, 500km
-```
-
-**Execution order — always base first:**
-
-```cs
-public class A { public A() => Console.WriteLine("A"); }
-public class B : A { public B() => Console.WriteLine("B"); }
-public class C : B { public C() => Console.WriteLine("C"); }
-
-new C();
-// Output:
-// A    grandparent first
-// B
-// C    derived last
-```
-
-**Primary constructors (C# 12) with base:**
-
-```cs
-public class Person(string name) { public string Name { get; } = name; }
-public class Employee(string name, string dept) : Person(name)
+public class Program 
 {
-    public string Department { get; } = dept;
+    static void Main()
+    {
+        Animal animal = new Dog();
+        animal.MakeSound(); // Output: Dog barks
+    }
 }
-
-var e = new Employee("Pradeep", "Engineering");
-Console.WriteLine($"{e.Name} — {e.Department}");
-// Output: Pradeep — Engineering
 ```
+
+**How it works**
+
+- The base class method is marked as **virtual**
+- The derived class provides its own implementation using **override**.
+- At runtime, the method corresponding to the actual object type is called (runtime polymorphism).
 
 <div align="right">
     <b><a href="#table-of-contents">↥ back to top</a></b>
 </div>
 
-## Q. What is the difference between inheritance and composition in C# and when should you use each one?
+## Q. What is a Virtual Method in C#?
 
-**Inheritance** models an **"is-a"** relationship: the derived class *is* a specialised version of the base class.
+A **virtual method** is a method in a base class marked with the **virtual** keyword that allows derived classes to override its implementation using the **override** keyword. Virtual methods enable runtime polymorphism, where the method executed is determined by the actual object type at runtime rather than the reference type. 
 
-**Composition** models a **"has-a"** relationship: a class *contains* one or more objects of other types to delegate work to them.
-
-| Aspect | Inheritance | Composition |
-|--------|-------------|-------------|
-| Relationship | "is-a" | "has-a" |
-| Coupling | Tight — derived depends on base internals | Loose — depends on a public interface/contract |
-| Flexibility | Base changes affect all derived classes | Composed behavior can be swapped at runtime |
-| Reuse | Reuse via subclassing | Reuse via delegation |
-| Polymorphism | Achieved via `virtual`/`override` | Achieved via interface + injection |
-| Preferred when | True specialisation hierarchy | Behaviors that vary independently |
-
-**Inheritance (use when "is-a" is genuine):**
+**Example:**
 
 ```cs
-public class Animal(string name)
+public class Animal
 {
-    public string Name { get; } = name;
-    public virtual string Sound() => "...";
-}
-
-public class Dog(string name) : Animal(name)       // Dog IS-A Animal …
-{
-    public override string Sound() => "Woof";
-}
-```
-
-**Composition (prefer for behavior reuse):**
-
-```cs
-// Behaviors defined as interfaces
-public interface ILogger    { void Log(string msg); }
-public interface IEmailSender { void Send(string to, string body); }
-
-// Implementations (can be swapped)
-public class ConsoleLogger : ILogger
-{
-    public void Log(string msg) => Console.WriteLine($"[LOG] {msg}");
-}
-
-public class SmtpEmailSender : IEmailSender
-{
-    public void Send(string to, string body) =>
-        Console.WriteLine($"[SMTP] ’ {to}: {body}");
-}
-
-// OrderService HAS-A logger and emailer — not inheriting from them
-public class OrderService(ILogger logger, IEmailSender emailSender)
-{
-    public void PlaceOrder(string item, string customerEmail)
+    // Virtual method with a default implementation
+    public virtual void MakeSound() 
     {
-        logger.Log($"Order placed: {item}");
-        emailSender.Send(customerEmail, $"Your order for {item} is confirmed!");
+        Console.WriteLine("Animal Speaks");
     }
 }
 
-var service = new OrderService(new ConsoleLogger(), new SmtpEmailSender());
-service.PlaceOrder("Laptop", "pradeep@example.com");
-// [LOG] Order placed: Laptop
-// [SMTP] ’ pradeep@example.com: Your order for Laptop is confirmed!
+public class Dog : Animal
+{
+    public override string MakeSound() 
+    {
+        Console.WriteLine("Dog barks");
+    }
+}
+
+public class Program
+{
+    Animal animal = new Animal();
+    animal.MakeSound(); // Animal speaks
+
+    Animal dog = new Dog();
+    dog.MakeSound(); // Dog barks
+}
 ```
 
-**Swapping behavior at runtime (composition wins):**
-
-```cs
-// For tests — swap to a no-op logger without changing OrderService
-public class NullLogger : ILogger { public void Log(string msg) { } }
-
-var testService = new OrderService(new NullLogger(), new SmtpEmailSender());
-```
-
-**Rule:** Prefer composition over inheritance (Effective Java principle applies equally in C#). Use inheritance only when the "is-a" relationship is stable and meaningful across the hierarchy.
+Even though the reference type is **Animal**, the method of the actual object(**Dog**) is executed. This is called **runtime polymorphism** or **dynamic dispatch**.
 
 <div align="right">
     <b><a href="#table-of-contents">↥ back to top</a></b>
@@ -7188,6 +6014,8 @@ var testService = new OrderService(new NullLogger(), new SmtpEmailSender());
 
 **No.** A `private` method is not accessible in derived classes, so it cannot be overridden. The compiler will produce error **CS0621** if you try to mark a `private` method as `virtual`.
 
+**Example:**
+
 ```cs
 public class Base
 {
@@ -7196,391 +6024,24 @@ public class Base
     // private virtual void DoWork() { }
 
     // To allow overriding, minimum access must be protected (or higher):
-    protected virtual void DoWork() => Console.WriteLine("Base.DoWork");
+    protected virtual void DoWork() 
+    {
+        Console.WriteLine("Base.DoWork");
+    } 
 }
 
 public class Derived : Base
 {
-    protected override void DoWork() => Console.WriteLine("Derived.DoWork");
-}
-```
-
-**Why:** `private` means "visible only in this class". Since derived classes cannot see it, they have no way to provide an overriding implementation. The C# compiler enforces this at compile time.
-
-**What you can do instead — Template Method Pattern:**
-
-If you want a private step to be "customisable" while keeping it hidden, expose a `protected virtual` hook and call it from a private or public method:
-
-```cs
-public class DataProcessor
-{
-    // Public entry point — not overridable
-    public void Process(string data)
+    protected override void DoWork() 
     {
-        Validate(data);
-        Transform(data); // calls the protected virtual hook
-        Save(data);
-    }
-
-    private static void Validate(string data)
-    {
-        if (string.IsNullOrEmpty(data))
-            throw new ArgumentException("Data cannot be empty");
-    }
-
-    private static void Save(string data) =>
-        Console.WriteLine($"Saved: {data}");
-
-    // Protected virtual — derived classes customise only this step
-    protected virtual void Transform(string data) =>
-        Console.WriteLine($"Default transform: {data}");
-}
-
-public class UpperCaseProcessor : DataProcessor
-{
-    protected override void Transform(string data) =>
-        Console.WriteLine($"Upper transform: {data.ToUpper()}");
-}
-
-new UpperCaseProcessor().Process("hello");
-// Saved: hello
-// Upper transform: HELLO
-```
-
-<div align="right">
-    <b><a href="#table-of-contents">↥ back to top</a></b>
-</div>
-
-## Q. What does the keyword virtual mean in the method definition?
-
-The `virtual` keyword marks a method as **overridable** — derived classes may provide their own implementation using the `override` keyword. Without `virtual`, the method is non-virtual and cannot be overridden (only hidden with `new`).
-
-```cs
-public class Shape
-{
-    // virtual — derived classes can replace this implementation
-    public virtual double Area() => 0;
-
-    // non-virtual — cannot be overridden, only hidden
-    public string TypeName() => "Shape";
-}
-
-public class Circle(double radius) : Shape
-{
-    // override replaces the virtual method for Circle instances
-    public override double Area() => Math.PI * radius * radius;
-}
-
-Shape s = new Circle(5);
-Console.WriteLine(s.Area());     // Output: 78.54... (Circle.Area — override wins)
-Console.WriteLine(s.TypeName()); // Output: Shape (non-virtual — base always called)
-```
-
-**Key properties of `virtual`:**
-- Enables **runtime polymorphism (dynamic dispatch)** — the actual method called is determined at runtime based on the object\'s type, not the reference type.
-- A `virtual` method may have a body (default implementation). Derived classes call `base.Method()` to access it.
-- Can be sealed in a derived class to prevent further overriding: `public sealed override double Area()`.
-- `abstract` methods are implicitly virtual — they also participate in dynamic dispatch but have no body.
-
-**Sealing a virtual override:**
-
-```cs
-public class Square(double side) : Shape
-{
-    // sealed prevents further overriding in classes that inherit from Square
-    public sealed override double Area() => side * side;
-}
-
-// public class SpecialSquare : Square
-// {
-//     public override double Area() => 999; //  compile error — sealed
-// }
-```
-
-<div align="right">
-    <b><a href="#table-of-contents">↥ back to top</a></b>
-</div>
-
-## Q. What is a Virtual Method in C#?
-
-A **virtual method** is a method declared with the `virtual` keyword that allows derived classes to **override** it with their own implementation. The correct version is selected at **runtime** based on the actual object type (dynamic dispatch).
-
-```cs
-public class Animal
-{
-    // Virtual method with a default implementation
-    public virtual string MakeSound() => $"{GetType().Name} makes a generic sound";
-
-    // Virtual property
-    public virtual string Category => "Unknown";
-}
-
-public class Dog : Animal
-{
-    public override string MakeSound() => "Woof!";
-    public override string Category    => "Mammal";
-}
-
-public class Eagle : Animal
-{
-    public override string MakeSound() => "Screech!";
-    public override string Category    => "Bird";
-}
-
-public class Fish : Animal
-{
-    // Does NOT override — uses base default
-}
-
-// Dynamic dispatch — runtime picks the right MakeSound()
-Animal[] animals = [new Dog(), new Eagle(), new Fish()];
-
-foreach (var a in animals)
-    Console.WriteLine($"{a.GetType().Name} [{a.Category}]: {a.MakeSound()}");
-
-// Output:
-// Dog [Mammal]: Woof!
-// Eagle [Bird]: Screech!
-// Fish [Unknown]: Fish makes a generic sound
-```
-
-**Virtual methods in abstract classes (mix of abstract + virtual):**
-
-```cs
-public abstract class Report
-{
-    // abstract — must be implemented (no default)
-    public abstract string GenerateContent();
-
-    // virtual — default header, can be customised
-    public virtual string GenerateHeader() => $"=== Report ({DateTime.Today:d}) ===";
-
-    // non-virtual — fixed footer, never changes
-    public string GenerateFooter() => "=== End of Report ===";
-
-    public void Print()
-    {
-        Console.WriteLine(GenerateHeader());
-        Console.WriteLine(GenerateContent()); // dynamic dispatch
-        Console.WriteLine(GenerateFooter());
-    }
-}
-
-public class SalesReport : Report
-{
-    public override string GenerateContent() => "Sales: £50,000 this month";
-    // Uses default header (virtual, not overridden)
-}
-
-public class AnnualReport : Report
-{
-    public override string GenerateContent() => "Annual Revenue: £600,000";
-    public override string GenerateHeader()  => "=== Annual Report 2025 ===";
-}
-
-new SalesReport().Print();
-// === Report (19/04/2026) ===
-// Sales: £50,000 this month
-// === End of Report ===
-
-new AnnualReport().Print();
-// === Annual Report 2025 ===
-// Annual Revenue: £600,000
-// === End of Report ===
-```
-
-<div align="right">
-    <b><a href="#table-of-contents">↥ back to top</a></b>
-</div>
-
-## Q. Why a private virtual method cannot be overridden in C#?
-
-A `private virtual` method is a **contradiction** — and the C# compiler rejects it with **CS0621**.
-
-**Two reasons:**
-
-**1. Accessibility:** `private` means the method is visible **only within the declaring class**. Derived classes cannot see private members — they cannot reference them, let alone override them.
-
-**2. Virtual dispatch requires visibility:** For `override` to work, the derived class must be able to see the method signature and declare it with `override`. Since `private` blocks that visibility, override is impossible.
-
-```cs
-public class Base
-{
-    //  CS0621 — cannot be both private and virtual
-    // private virtual void Compute() { }
-
-    // … To be overridable, minimum access is protected
-    protected virtual void Compute() => Console.WriteLine("Base.Compute");
-
-    // … Private method can be called via a protected/public virtual hook
-    private void InternalWork() => Console.WriteLine("Internal work");
-
-    protected virtual void DoWork()
-    {
-        InternalWork(); // private helper — called from overridable method
-        Compute();
-    }
-}
-
-public class Derived : Base
-{
-    protected override void Compute() => Console.WriteLine("Derived.Compute");
-    // Cannot access InternalWork — it\'s private to Base
+        Console.WriteLine("Derived.DoWork");
+    } 
 }
 ```
 
-**Summary of which access modifiers can be combined with `virtual`:**
+**Note:** 
 
-| Access modifier | Can be `virtual`? |
-|---|---|
-| `private` |  No (CS0621) |
-| `protected` | … Yes |
-| `internal` | … Yes |
-| `protected internal` | … Yes |
-| `public` | … Yes |
-
-<div align="right">
-    <b><a href="#table-of-contents">↥ back to top</a></b>
-</div>
-
-## Q. How do you override a method in C#?
-
-To override a method:
-
-1. The base class method must be marked `virtual`, `abstract`, or `override`.
-2. The derived class method must use the `override` keyword.
-3. The signature (name, parameter types, return type) must match exactly.
-
-```cs
-public class Animal
-{
-    public virtual string Speak() => "...";               // virtual — can be overridden
-    public virtual string Describe() => $"I am an Animal";
-}
-
-public class Dog : Animal
-{
-    public override string Speak() => "Woof!";             // overrides Animal.Speak
-    // Describe() not overridden — Dog uses Animal\'s version
-}
-
-public class GoldenRetriever : Dog
-{
-    // Override again — must still match signature
-    public override string Speak() => "Woof Woof!";
-    public override string Describe() => "I am a Golden Retriever";
-}
-
-Animal a = new GoldenRetriever();
-Console.WriteLine(a.Speak());    // Output: Woof Woof!   (runtime type decides)
-Console.WriteLine(a.Describe()); // Output: I am a Golden Retriever
-```
-
-**Calling the base implementation from an override:**
-
-```cs
-public class TimestampLogger
-{
-    public virtual void Log(string message) =>
-        Console.WriteLine($"[LOG] {message}");
-}
-
-public class PrefixLogger : TimestampLogger
-{
-    public override void Log(string message)
-    {
-        base.Log(message);             // call base first
-        Console.WriteLine($"  at {DateTime.UtcNow:HH:mm:ss UTC}");
-    }
-}
-
-new PrefixLogger().Log("App started");
-// [LOG] App started
-//   at 14:32:01 UTC
-```
-
-**Preventing further override with `sealed override`:**
-
-```cs
-public class SpecialDog : Dog
-{
-    // sealed — no class deriving from SpecialDog can override Speak again
-    public sealed override string Speak() => "Bark Bark!";
-}
-```
-
-**Abstract method override (mandatory):**
-
-```cs
-public abstract class Shape
-{
-    public abstract double Area(); // no body — must be overridden
-}
-
-public class Circle(double r) : Shape
-{
-    public override double Area() => Math.PI * r * r; // required
-}
-```
-
-<div align="right">
-    <b><a href="#table-of-contents">↥ back to top</a></b>
-</div>
-
-## Q. What is the difference between `override` and `new` keywords in C#?
-
-Both `override` and `new` let a derived class define a method with the same name as a base class method, but they have fundamentally different behavior:
-
-| Aspect | `override` | `new` (hiding) |
-|--------|-----------|----------------|
-| Base requirement | Base method must be `virtual`/`abstract`/`override` | Any base method |
-| Polymorphism | … Yes — runtime type decides |  No — reference type decides |
-| Dispatch | Dynamic (runtime) | Static (compile-time) |
-| LSP compliance | … |  (often breaks it) |
-| Compiler warning if omitted | Error | Warning CS0108 (shadowing) |
-
-```cs
-public class Animal
-{
-    public virtual string Sound()   => "...";    // virtual
-    public string Category() => "Animal";         // non-virtual
-}
-
-public class Dog : Animal
-{
-    public override string Sound()   => "Woof";  // polymorphic
-    public new string Category() => "Dog";        // hiding
-}
-
-// ---- Test via base reference ----
-Animal a = new Dog();
-
-// override: runtime type (Dog) decides
-Console.WriteLine(a.Sound());    // Output: Woof    Dog.Sound
-
-// new (hiding): reference type (Animal) decides
-Console.WriteLine(a.Category()); // Output: Animal  Animal.Category (NOT Dog!)
-
-// ---- Test via derived reference ----
-Dog d = new Dog();
-Console.WriteLine(d.Sound());    // Output: Woof
-Console.WriteLine(d.Category()); // Output: Dog
-```
-
-**Practical impact — hiding breaks polymorphism:**
-
-```cs
-void Describe(Animal a)
-{
-    Console.WriteLine($"Sound: {a.Sound()}, Category: {a.Category()}");
-}
-
-Describe(new Dog());
-// Sound: Woof        override works correctly (Dog\'s Sound)
-// Category: Animal   hiding is wrong here (expected "Dog", got "Animal")
-```
-
-**Rule:** Use `override` for polymorphic behavior. Use `new` only for intentional version breaking (e.g., a base class added a method that conflicts with an existing derived method) — and document it clearly.
+A private member is accessible only inside the class where it is declared. A derived class cannot access it, so it cannot override it.
 
 <div align="right">
     <b><a href="#table-of-contents">↥ back to top</a></b>
@@ -7588,91 +6049,63 @@ Describe(new Dog());
 
 ## Q. How does inheritance promote code reusability?
 
-Inheritance promotes reusability by allowing derived classes to **inherit and reuse** all non-private members from the base class without rewriting them — while adding or customising only what differs.
+Inheritance promotes code reusability in C# by allowing a derived (child) class to automatically inherit fields, properties, and methods from a base (parent) class without rewriting them. This centralizes shared logic in one place so you can build specialized classes on top of existing code.
 
-**1. Shared implementation — write once, reuse many times:**
+**Inheritance benefits**
+
+- **Code reuse**: common functionality is written once it the base class.
+- **Reduced duplication**: derived classes don\'t repeat common code.
+- **Maintainability**: changes to shared functionality can often be made in one place.
+- **Extensibility**: derived classes add their own functionality.  
+- **Polymorphism**: derived classes can override base-class behavior.
+
+**Example:**
 
 ```cs
-public class Vehicle
+// Base class: defines shared data and behavior once
+public class Employee
 {
-    public string Brand { get; }
-    public int Year { get; }
-    public string Registration { get; }
+    public string Name { get; set; }
+    public double Salary { get; set; }
 
-    public Vehicle(string brand, int year, string reg)
+    public virtual double GetPay()
     {
-        Brand = brand;
-        Year  = year;
-        Registration = reg;
+        return Salary;
     }
 
-    // Shared behavior — ALL vehicles log the same way
-    public void LogUsage(string action) =>
-        Console.WriteLine($"[{Registration}] {Brand} ({Year}): {action}");
-
-    public virtual string FuelType => "Unknown";
+    // Reused by all subclasses automatically
+    public void PrintPay()
+    {
+        Console.WriteLine($"{Name}: {GetPay()}");
+    }
 }
 
-public class Car(string brand, int year, string reg) : Vehicle(brand, year, reg)
+// Derived class: reuses Name, Salary, and PrintPay()
+public class Manager : Employee
 {
-    public override string FuelType => "Petrol";
-    public int Doors { get; init; } = 4;
+    public double Bonus { get; set; }
+
+    // Customizes only what changes
+    public override double GetPay()
+    {
+        return base.GetPay() + Bonus;
+    }
 }
 
-public class ElectricCar(string brand, int year, string reg) : Vehicle(brand, year, reg)
-{
-    public override string FuelType => "Electric";
-    public int RangeKm { get; init; }
-}
-
-// Both reuse LogUsage, Brand, Year, Registration without rewriting
-var car = new Car("BMW", 2023, "AB12 CDE") { Doors = 2 };
-var ev  = new ElectricCar("Tesla", 2025, "EV99 XYZ") { RangeKm = 500 };
-
-car.LogUsage("started"); // [AB12 CDE] BMW (2023): started
-ev.LogUsage("charged");  // [EV99 XYZ] Tesla (2025): charged
-
-Console.WriteLine(car.FuelType); // Petrol
-Console.WriteLine(ev.FuelType);  // Electric
-```
-
-**2. Hierarchical reuse — build progressively:**
-
-```cs
-public class Employee(string name, decimal salary)
-{
-    public string Name { get; } = name;
-    protected decimal Salary { get; set; } = salary;
-
-    public virtual decimal CalculatePay() => Salary;
-    public override string ToString() => $"{Name}: {CalculatePay():C}";
-}
-
-public class Manager(string name, decimal salary, decimal bonus)
-    : Employee(name, salary)
-{
-    private readonly decimal _bonus = bonus;
-    public override decimal CalculatePay() => base.CalculatePay() + _bonus;
-}
-
-public class ContractEmployee(string name, decimal hourlyRate, int hours)
-    : Employee(name, hourlyRate * hours)
-{
-    // CalculatePay() reused from Employee unchanged
-}
-
+// Usage
 Employee[] staff =
-[
-    new Employee("Alice", 4000m),
-    new Manager("Bob", 4000m, 1000m),
-    new ContractEmployee("Carol", 50m, 100),
-];
+{
+    new Employee { Name = "Alice", Salary = 4000 },
+    new Manager { Name = "Bob", Salary = 4000, Bonus = 1000 }
+};
 
-foreach (var e in staff)
-    Console.WriteLine(e); // uses reused ToString + polymorphic CalculatePay
-// Alice: £4,000.00
-// Bob: £5,000.00
-// Carol: £5,000.00
+foreach (var person in staff)
+{
+    person.PrintPay();
+}
+// Output:
+// Alice: 4000
+// Bob: 5000
 ```
 
 <div align="right">
@@ -7681,86 +6114,26 @@ foreach (var e in staff)
 
 ## Q. What are the potential pitfalls of using inheritance?
 
-Inheritance is powerful but easily misused. Common pitfalls:
+While inheritance promotes code reuse, overusing it can lead to tight coupling, fragile hierarchies, and rigid designs that become hard to change over time. When a derived class depends heavily on a base class\'s internal details, small updates at the top can break code across your entire project.
 
-**1. Fragile base class problem — base changes break derived classes:**
+**Key Pitfalls of Inheritance**
 
-```cs
-public class Collection
-{
-    private int _addCount = 0;
+- **Tight Coupling**: A derived class is permanently bound to its base class\'s implementation details. If you modify how a base class method works or change its internal state, derived classes can break unexpectedly.
 
-    public virtual void Add(string item) { _addCount++; /* logic */ }
+- **The Fragile Base Class Problem**: Adding a new method or changing an existing method in a base class can silently alter the behavior of subclasses—even if those subclasses were never edited.
 
-    // Adding a new virtual method that calls Add internally
-    public virtual void AddAll(string[] items)
-    {
-        foreach (var item in items) Add(item); // calls virtual Add
-    }
-}
+- **Single Inheritance Limitation**: C# allows a class to inherit from only one base class. If you use up that single inheritance slot for a minor helper feature, the class cannot inherit from another domain-specific base class later.
 
-public class InstrumentedCollection : Collection
-{
-    private int _count = 0;
-    public override void Add(string item)    { _count++; base.Add(item); }
-    public override void AddAll(string[] items) { _count += items.Length; base.AddAll(items); }
-    // AddAll calls base.AddAll which calls virtual Add ’ _count incremented TWICE per item!
-}
-```
+- **Rigid, Deep Hierarchies**: Deep trees (e.g., `Entity -> Person -> Employee -> SalariedEmployee -> Manager`) make code difficult to read and debug because behavior is scattered across multiple files. New requirements often do not fit neatly into the existing tree, forcing awkward workarounds.
 
-**2. Tight coupling — derived depends on base internals:**
+- **Violating the Liskov Substitution Principle (LSP)**: Subclasses sometimes inherit methods that do not make sense for them. For example, if a base Bird class has a `Fly()` method, a `Penguin` subclass either inherits broken behavior or must throw a `NotSupportedException`.
 
-```cs
-// If Base changes internal logic, Derived silently breaks
-public class Base
-{
-    protected int _value;
-    public virtual void Set(int v) { _value = v * 2; } // secret: doubles internally
-}
+- **Testing Complexity**: Unit testing a derived class in isolation is harder because you must also set up and satisfy all constructor parameters, dependencies, and state required by its base classes.
 
-public class Derived : Base
-{
-    public override void Set(int v) { base.Set(v); Console.WriteLine(_value); }
-    // Derived assumes _value == v, but gets v*2 — unexpected dependency
-}
-```
-
-**3. Violation of Liskov Substitution Principle (LSP):**
-
-```cs
-public class Rectangle
-{
-    public virtual int Width  { get; set; }
-    public virtual int Height { get; set; }
-    public int Area() => Width * Height;
-}
-
-public class Square : Rectangle //  Square IS-NOT substitutable for Rectangle
-{
-    public override int Width  { set { base.Width  = value; base.Height = value; } }
-    public override int Height { set { base.Height = value; base.Width  = value; } }
-}
-
-Rectangle r = new Square();
-r.Width = 4; r.Height = 5;
-Console.WriteLine(r.Area()); // Expected 20, got 25 — LSP violated!
-```
-
-**4. Deep inheritance hierarchies — hard to understand and maintain:**
-
-```cs
-// 6-level hierarchy — changing Animal ripples through everything
-Animal ’ Vertebrate ’ Mammal ’ Carnivore ’ Feline ’ Cat
-```
-
-**5. Inheritance for code reuse only (not "is-a"):**
-
-```cs
-//  Stack should NOT inherit List just to reuse its storage
-public class Stack<T> : List<T> // exposes Add, Remove, Insert — breaks Stack semantics
-```
+- **Overriding Virtual Methods in Constructors**: Calling a `virtual` method inside a base class constructor runs the subclass\'s overridden version before the subclass\'s own constructor and field initializers have executed, often causing `NullReferenceException` bugs.
 
 **Mitigations:**
+
 - Prefer **composition over inheritance** for behavior reuse.
 - Follow **LSP** — a derived class must be fully substitutable for its base.
 - Seal classes or methods when the hierarchy is intended to be closed.
@@ -7773,56 +6146,35 @@ public class Stack<T> : List<T> // exposes Add, Remove, Insert — breaks Stack 
 
 ## Q. How do you prevent a class from being inherited in C#?
 
-Apply the `sealed` keyword to the class. A sealed class cannot be used as a base class — any attempt to inherit from it is a **compile error (CS0509)**.
+Apply the `sealed` keyword to prevent a class from being inherited. A sealed class cannot be used as a base class — any attempt to inherit from it is a **compile error (CS0509)**.
+
+**Example:**
 
 ```cs
+// The 'sealed' keyword prevents any class from inheriting from DatabaseConnection
 public sealed class DatabaseConnection
 {
-    private readonly string _connectionString;
-
-    public DatabaseConnection(string connectionString)
+    public void Connect()
     {
-        if (string.IsNullOrWhiteSpace(connectionString))
-            throw new ArgumentException("Connection string required");
-        _connectionString = connectionString;
+        Console.WriteLine("Connected to database.");
     }
-
-    public void Open()  => Console.WriteLine($"Opening: {_connectionString}");
-    public void Close() => Console.WriteLine("Connection closed");
 }
 
-//  CS0509: 'MyConnection' cannot derive from sealed type 'DatabaseConnection'
-// public class MyConnection : DatabaseConnection { }
-```
-
-**Sealing a specific override (not the whole class):**
-
-```cs
-public class Animal
+// Compile-time Error (CS0509): 'MyConnection' cannot derive from sealed type 'DatabaseConnection'
+public class MyConnection : DatabaseConnection
 {
-    public virtual string Sound() => "...";
-}
-
-public class Dog : Animal
-{
-    // sealed on the override — Dog can be inherited, but Sound() cannot be overridden further
-    public sealed override string Sound() => "Woof";
-}
-
-public class GoldenRetriever : Dog
-{
-    //  CS0239: cannot override inherited member 'Dog.Sound()' because it is sealed
-    // public override string Sound() => "Woof Woof";
 }
 ```
 
-**Why seal a class?**
-- Security — prevent subclasses from altering security-critical behaviour.
-- Performance — the JIT compiler can optimise sealed class method calls (devirtualisation).
-- Design intent — signal that the type is complete and not designed for extension.
-- Immutability — `record` types in C# seal `==` and `Equals` by design; adding `sealed` to a record prevents positional cloning surprises.
+**Usage:**
+
+- **Security** — prevent subclasses from altering security-critical behavior.
+- **Performance** — the JIT compiler can optimize sealed class method calls (de-virtualization).
+- **Design intent** — signal that the type is complete and not designed for extension.
+- **Immutability** — `record` types in C# seal `==` and `Equals` by design; adding `sealed` to a record prevents positional cloning surprises.
 
 **Common examples of sealed classes in .NET:**
+
 - `System.String` — `sealed` to protect immutability guarantees.
 - `System.Int32`, `System.Boolean` — value types are implicitly sealed.
 
@@ -7832,12 +6184,15 @@ public class GoldenRetriever : Dog
 
 ## Q. What is explicit interface implementation in C# and when should it be used?
 
-**Explicit interface implementation** allows a class to implement an interface member without exposing it as a regular public method. The member is only accessible through a reference of the interface type.
+An **Explicit interface implementation** means a class implements an interface member in such a way that the member is accessible only through the interface reference, not directly through the class object. 
 
 **When to use it:**
+
 - Two interfaces declare the same method name with different intended semantics.
 - You want to hide interface members from the class\'s public API.
 - Implementing an interface purely as a contract without polluting IntelliSense.
+
+**Example:**
 
 ```cs
 interface IArea
@@ -7847,36 +6202,37 @@ interface IArea
 
 interface IPerimeter
 {
-    double Calculate();   // same name, different meaning
+    double Calculate();
 }
 
 public class Rectangle : IArea, IPerimeter
 {
-    public double Width { get; init; }
-    public double Height { get; init; }
+    public double Width { get; set; }
+    public double Height { get; set; }
 
-    //  Explicit implementation — only callable via the interface 
-    double IArea.Calculate()      => Width * Height;
-    double IPerimeter.Calculate() => 2 * (Width + Height);
+    // Explicit interface implementations using normal method blocks
+    double IArea.Calculate()
+    {
+        return Width * Height;
+    }
 
-    //  Optional convenience properties —————————————————————————
-    public double Area      => ((IArea)this).Calculate();
-    public double Perimeter => ((IPerimeter)this).Calculate();
+    double IPerimeter.Calculate()
+    {
+        return 2 * (Width + Height);
+    }
 }
 
+// Usage
 var rect = new Rectangle { Width = 5, Height = 3 };
 
-// Through the class directly — public Area/Perimeter properties
-Console.WriteLine(rect.Area);       // 15
-Console.WriteLine(rect.Perimeter);  // 16
+// Cast or assign to the specific interface to call Calculate()
+IArea area = rect;
+IPerimeter perimeter = rect;
 
-// Through the interface references
-IArea     ia = rect;
-IPerimeter ip = rect;
-Console.WriteLine(ia.Calculate());   // 15
-Console.WriteLine(ip.Calculate());   // 16
+Console.WriteLine(area.Calculate());      // Outputs: 15
+Console.WriteLine(perimeter.Calculate()); // Outputs: 16
 
-// rect.Calculate()   compile error — not accessible directly
+// rect.Calculate(); // Compile error: not accessible directly on Rectangle
 ```
 
 **Explicit vs implicit implementation:**
@@ -7896,72 +6252,39 @@ Console.WriteLine(ip.Calculate());   // 16
 
 **Default interface members** (C# 8+) allow interfaces to provide a **default implementation** for a method. Implementing classes can optionally override them. This enables interface versioning without breaking existing implementations.
 
+**Example:**
+
 ```cs
-//  1. Basic default implementation —————————————————————————————
-interface ILogger
+public interface ILogger
 {
+    // Standard abstract method (must be implemented by classes)
     void Log(string message);
 
-    // Default implementation — optional override in implementing class
-    void LogError(string message) => Log($"[ERROR] {message}");
-    void LogInfo(string message)  => Log($"[INFO]  {message}");
-}
-
-class ConsoleLogger : ILogger
-{
-    // Only required method implemented; defaults inherited
-    public void Log(string message) => Console.WriteLine(message);
-}
-
-class FileLogger : ILogger
-{
-    public void Log(string message) => File.AppendAllText("app.log", message + "\n");
-
-    // Override the default for a custom format
-    public void LogError(string message) => Log($"CRITICAL >> {message}");
-}
-
-ILogger console = new ConsoleLogger();
-console.LogInfo("Server started");   // [INFO]  Server started
-console.LogError("Disk full");       // [ERROR] Disk full
-
-ILogger file = new FileLogger();
-file.LogError("DB timeout");         // CRITICAL >> DB timeout (overridden)
-
-//  2. Interface evolution — adding a method without breaking callers
-interface ICache
-{
-    object? Get(string key);
-    void Set(string key, object value);
-
-    // Added in v2 — existing implementors are not broken
-    bool TryGet(string key, out object? value)
+    // Default interface method (provides a fallback implementation)
+    void LogError(string error)
     {
-        value = Get(key);
-        return value is not null;
+        Log("ERROR: " + error);
     }
 }
 
-//  3. Static abstract members (C# 11) — for generic math
-interface IAddable<T> where T : IAddable<T>
+public class ConsoleLogger : ILogger
 {
-    static abstract T operator +(T left, T right);
-    static abstract T Zero { get; }
+    // Only required to implement Log()
+    public void Log(string message)
+    {
+        Console.WriteLine(message);
+    }
 }
 
-record struct Vector2D(double X, double Y) : IAddable<Vector2D>
-{
-    public static Vector2D operator +(Vector2D a, Vector2D b) => new(a.X + b.X, a.Y + b.Y);
-    public static Vector2D Zero => new(0, 0);
-}
+// Usage
+ILogger logger = new ConsoleLogger();
 
-T Sum<T>(IEnumerable<T> items) where T : IAddable<T>
-    => items.Aggregate(T.Zero, (acc, x) => acc + x);
-
-Console.WriteLine(Sum(new[] { new Vector2D(1, 2), new Vector2D(3, 4) })); // Vector2D { X = 4, Y = 6 }
+logger.Log("System started.");       // Calls ConsoleLogger.Log
+logger.LogError("Disk space low.");  // Calls default ILogger.LogError
 ```
 
 **Key rules:**
+
 - Default members are only accessible through the **interface reference**, not through the class directly (unless the class explicitly overrides them).
 - A class is **not required** to override a default member.
 - `static`, `private`, `protected`, and `virtual` modifiers are allowed in interfaces.
@@ -7974,120 +6297,55 @@ Console.WriteLine(Sum(new[] { new Vector2D(1, 2), new Vector2D(3, 4) })); // Vec
 
 <br>
 
-## Q. What are collections in C# and why are they used?
-
-Collections are data structures that store, manage, and manipulate groups of related objects. Unlike arrays (fixed size), most .NET collections resize dynamically and provide rich APIs for searching, sorting, filtering, and thread-safe access.
-
-**Main collection namespaces:**
-- `System.Collections.Generic` — strongly typed, preferred in modern .NET
-- `System.Collections.Concurrent` — thread-safe collections
-- `System.Collections.Immutable` — immutable collections (.NET 5+)
-- `System.Collections.Frozen` — read-optimized frozen sets/dictionaries (.NET 8+)
-
-**Commonly used collections:**
-
-| Collection               | Key Feature                                 |
-|--------------------------|---------------------------------------------|
-| `List<T>`                | Ordered, resizable, index access            |
-| `Dictionary<K,V>`        | Key-value pairs, O(1) lookup                |
-| `HashSet<T>`             | Unique elements, fast membership check      |
-| `Queue<T>`               | FIFO order                                  |
-| `Stack<T>`               | LIFO order                                  |
-| `LinkedList<T>`          | Doubly linked, efficient insert/remove      |
-| `SortedDictionary<K,V>`  | Key-sorted dictionary                       |
-| `ConcurrentDictionary<K,V>` | Thread-safe key-value                   |
-| `ImmutableList<T>`       | Immutable, safe to share across threads     |
-| `FrozenDictionary<K,V>`  | Optimized read-only dictionary (.NET 8+)    |
-
-**Example — List<T>:**
-
-```cs
-var names = new List<string> { "Alice", "Bob", "Carol" };
-names.Add("Dave");
-names.Remove("Bob");
-
-foreach (var name in names)
-    Console.WriteLine(name);
-// Output: Alice Carol Dave
-```
-
-**Example — Dictionary<K,V>:**
-
-```cs
-var scores = new Dictionary<string, int>
-{
-    ["Alice"] = 95,
-    ["Bob"]   = 87,
-};
-
-scores["Carol"] = 92;
-
-if (scores.TryGetValue("Alice", out int score))
-    Console.WriteLine($"Alice: {score}"); // Alice: 95
-```
-
-**Example — FrozenDictionary (.NET 8+) for read-heavy scenarios:**
-
-```cs
-using System.Collections.Frozen;
-
-var lookup = new Dictionary<string, int>
-{
-    ["red"]   = 0xFF0000,
-    ["green"] = 0x00FF00,
-    ["blue"]  = 0x0000FF,
-}.ToFrozenDictionary();
-
-Console.WriteLine(lookup["red"].ToString("X")); // FF0000
-```
-
-**Example — Collection expressions (C# 12):**
-
-```cs
-List<int> numbers = [1, 2, 3, 4, 5];
-int[] arr = [.. numbers, 6, 7];  // spread operator
-```
-
-<div align="right">
-    <b><a href="#table-of-contents">↥ back to top</a></b>
-</div>
-
 ## Q. What is the difference between an array and a collection in C#?
 
-| Feature | Array (`T[]`) | Collection (e.g., `List<T>`) |
-|---------|--------------|------------------------------|
-| Size | Fixed at creation | Dynamic (grows/shrinks) |
-| Type safety | Always typed (`int[]`) | Generic collections are typed |
-| Performance | Fastest element access (O(1)) | Slightly more overhead |
-| Insertion/deletion | Not supported (fixed) | Efficient (`Add`, `Remove`) |
-| Interface | `IEnumerable`, `IList` | Richer API (LINQ, sort, search) |
+The primary difference is that arrays have a fixed size established upon creation, whereas collections are dynamically sized and can grow or shrink during runtime. While both store groups of elements, collections provide built-in methods and specialized data structures for advanced data manipulation
+
+| Feature     | Array                  | Collection                    |
+|-------------|------------------------|-------------------------------|
+| Size        | **Fixed**. Size is declared at initialization and cannot change. | **Dynamic**. Automatically resizes as items are added or removed. |
+| Type safety | **Strongly typed**. Can only hold elements of a single, specific data type (unless declared as `object[]`) | **Flexible**. Generic collections (`System.Collections.Generic`) are strongly typed, while non-generic collections (`ArrayList`) can hold mixed types. |
+| Performance | **Faster**. Stored in contiguous memory with minimal overhead and no boxing/unboxing for value types. | **Slightly slower**. Dynamic resizing and complex data structures add memory and CPU overhead. |
+| Built-in Methods|	**Basic**. Relies mostly on index access and static helper methods from the `System.Array` class.	|**Rich**. Includes ready-made methods like **.Add()**, **.Remove()**, **.Contains()**, and **.Clear()**. |
+| Interface   | `IEnumerable`, `IList` | Richer API (LINQ, sort, search) |
 | Null safety | Length is always known | `Count` property |
+
+**Example:**
 
 ```cs
 // Array — fixed size, fast direct access
-int[] scores = [10, 20, 30, 40, 50];
-Console.WriteLine(scores[2]); // 30
-// scores.Add(60); //  arrays have no Add — fixed size
+string[] employees = new string[3];
 
+employees[0] = "John";
+employees[1] = "David";
+employees[2] = "Marry";
+```
+
+```cs
 // List<T> — dynamic size, full API
-var names = new List<string> { "Alice", "Bob" };
-names.Add("Carol");
-names.Remove("Bob");
-Console.WriteLine(names.Count); // 2
+List<string> employees = new List<string>();
 
-// Modern collection expressions (C# 12)
-List<int> nums = [1, 2, 3];
-int[] arr     = [.. nums, 4, 5]; // spread into array
+employees.Add("John");
+employees.Add("David");
+employees.Add("Mary");
+
+employees.Add("Robert"); // can be added later
 ```
 
 **When to use arrays:**
+
 - Size is known upfront and fixed.
 - Maximum performance for index access.
 - Interop with native or unsafe code.
 
 **When to use collections:**
-- Size is unknown or changes at runtime.
-- You need built-in searching, sorting, filtering, or thread-safety.
+
+- Adding elements
+- Removing elements
+- Searching 
+- Key-value lookup
+- Preventing duplicates
+- FIFO/LIFO processing
 
 <div align="right">
     <b><a href="#table-of-contents">↥ back to top</a></b>
@@ -8095,59 +6353,37 @@ int[] arr     = [.. nums, 4, 5]; // spread into array
 
 ## Q. What are the different types of collections available in C#?
 
-.NET provides collections across several namespaces:
+In C#, collections are mainly organized into generic, non-generic, concurrent, and specialized collections. Generic collections (`System.Collections.Generic`) are the standard choice for most applications because they provide type safety and high performance.
 
-**`System.Collections.Generic` (strongly typed — preferred):**
+**1. Generic Collections (`System.Collections.Generic`)**
 
-| Type | Description |
-|------|-------------|
-| `List<T>` | Ordered, resizable, index access |
-| `Dictionary<K,V>` | Key-value, O(1) lookup |
-| `HashSet<T>` | Unique elements, fast membership |
-| `Queue<T>` | FIFO |
-| `Stack<T>` | LIFO |
-| `LinkedList<T>` | Doubly linked list |
-| `SortedList<K,V>` | Key-sorted, backed by array |
-| `SortedDictionary<K,V>` | Key-sorted, backed by BST |
-| `SortedSet<T>` | Unique sorted elements |
+These collections store elements of a single, specified type (`<T>`). They prevent runtime type errors and avoid boxing overhead.
 
-**`System.Collections.Concurrent` (thread-safe):**
+- `List<T>`: A dynamic array that grows automatically as you add items. It offers fast access by index and is the most commonly used collection.
+- `Dictionary<TKey, TValue>`: Stores data as key-value pairs for very fast lookups based on a unique key.
+- `HashSet<T>`: Stores an unordered collection of strictly unique elements. It is ideal for high-speed membership checks and mathematical set operations like unions or intersections.
+- `Queue<T>`: A First-In, First-Out (FIFO) collection. Items are added to the back and removed from the front, like a line at a store.
+- `Stack<T>`: A Last-In, First-Out (LIFO) collection. Items are added and removed from the top, like a stack of plates.
+- `LinkedList<T>`: A doubly linked list where each item points to the next and previous items. It allows fast insertions and deletions in the middle of the list without shifting memory.
+- `SortedList<TKey, TValue>` and `SortedDictionary<TKey, TValue>`: Key-value collections that automatically keep their elements sorted by key.
 
-| Type | Description |
-|------|-------------|
-| `ConcurrentDictionary<K,V>` | Thread-safe dictionary |
-| `ConcurrentQueue<T>` | Thread-safe FIFO |
-| `ConcurrentStack<T>` | Thread-safe LIFO |
-| `ConcurrentBag<T>` | Unordered, thread-safe bag |
-| `BlockingCollection<T>` | Bounded producer-consumer |
+**2. Concurrent Collections (`System.Collections.Concurrent`)**
 
-**`System.Collections.Immutable` (.NET 5+):**
+These collections are thread-safe. They are built for multi-threaded applications where multiple threads read and write data at the same time without needing manual locks.
 
-`ImmutableList<T>`, `ImmutableDictionary<K,V>`, `ImmutableArray<T>`, etc.
+- `ConcurrentDictionary<TKey, TValue>`: A thread-safe version of `Dictionary<TKey, TValue>`.
+- `ConcurrentQueue<T>`: A thread-safe FIFO queue.
+- `ConcurrentStack<T>`: A thread-safe LIFO stack.
+- `ConcurrentBag<T>`: An unordered, thread-safe collection optimized for scenarios where the same thread both adds and removes items.
+- `BlockingCollection<T>`: A wrapper that provides bounding and blocking features, commonly used for producer-consumer patterns.
 
-**`System.Collections.Frozen` (.NET 8+):**
+**3. Non-Generic Collections (`System.Collections`)**
 
-`FrozenDictionary<K,V>`, `FrozenSet<T>` — read-optimized, ideal for static lookup tables.
+These are legacy collections from older versions of .NET. They store everything as a generic object, which makes them slower and less safe than generic collections.
 
-```cs
-// Generic
-var list  = new List<int> { 1, 2, 3 };
-var dict  = new Dictionary<string, int> { ["a"] = 1 };
-var set   = new HashSet<string> { "x", "y", "z" };
-
-// Frozen (read-only optimized — .NET 8+)
-using System.Collections.Frozen;
-var frozen = new Dictionary<string, int> { ["one"] = 1, ["two"] = 2 }
-    .ToFrozenDictionary();
-Console.WriteLine(frozen["one"]); // 1
-
-// Immutable
-using System.Collections.Immutable;
-var immList = ImmutableList.Create(1, 2, 3);
-var added   = immList.Add(4); // returns NEW list
-Console.WriteLine(immList.Count); // 3 (original unchanged)
-Console.WriteLine(added.Count);   // 4
-```
+- `ArrayList`: The legacy, non-generic version of `List<T>`.
+- `Hashtable`: The legacy, non-generic version of `Dictionary<TKey, TValue>`.
+- `Queue` and `Stack`: Legacy versions of their generic counterparts.
 
 <div align="right">
     <b><a href="#table-of-contents">↥ back to top</a></b>
@@ -8155,7 +6391,7 @@ Console.WriteLine(added.Count);   // 4
 
 ## Q. What are Concurrent Collection Classes?
 
-Concurrent collection classes in the `System.Collections.Concurrent` namespace are **thread-safe** without requiring external locks. They use fine-grained locking or lock-free algorithms for better performance in multi-threaded scenarios.
+Concurrent collection classes in C# are specialized, **thread-safe** data structures located in the `System.Collections.Concurrent` namespace. They are designed to let multiple threads safely add, read, update, and remove items at the same time without corrupting data or requiring you to write manual lock statements.
 
 | Class | Description | Thread-safe operation |
 |-------|-------------|----------------------|
@@ -8165,48 +6401,49 @@ Concurrent collection classes in the `System.Collections.Concurrent` namespace a
 | `ConcurrentBag<T>` | Unordered thread-safe collection | `Add`, `TryTake` |
 | `BlockingCollection<T>` | Bounded producer-consumer | `Add`, `Take` (blocks when empty/full) |
 
+**Example:**
+
 ```cs
-// ConcurrentDictionary — safe multi-threaded add/update
+// 1. ConcurrentDictionary: Safe multi-threaded key-value store
+using System.Collections.Concurrent;
+
 var cache = new ConcurrentDictionary<string, int>();
 
-// Multiple threads can add/read simultaneously
-await Task.WhenAll(Enumerable.Range(0, 10).Select(i =>
-    Task.Run(() => cache.TryAdd($"key{i}", i))));
+cache.TryAdd("user1", 100);
+cache.AddOrUpdate("user1", 100, (key, oldVal) => oldVal + 50); // Safely updates to 150
+```
 
-Console.WriteLine(cache.Count); // 10 (always correct, no race conditions)
+```cs
+// 2. ConcurrentQueue: Safe First-In, First-Out (FIFO) queue
+using System.Collections.Concurrent;
 
-// GetOrAdd — atomic: get existing or add new
-int val = cache.GetOrAdd("key5", k => 99);
-Console.WriteLine(val); // 5 (already existed)
-
-// AddOrUpdate — atomic increment
-cache.AddOrUpdate("counter", 1, (_, existing) => existing + 1);
-
-// ConcurrentQueue — thread-safe producer/consumer
 var queue = new ConcurrentQueue<string>();
-queue.Enqueue("task1");
-queue.Enqueue("task2");
-
-if (queue.TryDequeue(out string? item))
-    Console.WriteLine(item); // task1
-
-// BlockingCollection — bounded buffer (blocks producer when full)
-var buffer = new BlockingCollection<int>(boundedCapacity: 5);
-
-var producer = Task.Run(() =>
+queue.Enqueue("Task 1");
+if (queue.TryDequeue(out string? task))
 {
-    for (int i = 0; i < 10; i++)
-    {
-        buffer.Add(i); // blocks when buffer is full
-        Console.WriteLine($"Produced: {i}");
-    }
-    buffer.CompleteAdding();
+    Console.WriteLine(task); // Outputs: Task 1
+}
+```
+
+```cs
+// 3. BlockingCollection: Producer-consumer pipeline
+using System.Collections.Concurrent;
+
+var buffer = new BlockingCollection<int>(boundedCapacity: 2);
+
+var producer = Task.Run(() => 
+{
+    buffer.Add(1);
+    buffer.Add(2);
+    buffer.CompleteAdding(); // Signals that no more items will be added
 });
 
-var consumer = Task.Run(() =>
+var consumer = Task.Run(() => 
 {
-    foreach (var n in buffer.GetConsumingEnumerable())
-        Console.WriteLine($"Consumed: {n}");
+    foreach (var item in buffer.GetConsumingEnumerable())
+    {
+        Console.WriteLine($"Processed: {item}");
+    }
 });
 
 await Task.WhenAll(producer, consumer);
@@ -8216,62 +6453,9 @@ await Task.WhenAll(producer, consumer);
     <b><a href="#table-of-contents">↥ back to top</a></b>
 </div>
 
-## Q. Explain Hashtable in C#?
+## Q. What is `IEnumerable<>` in C#?
 
-`Hashtable` is a **non-generic** key-value collection in `System.Collections` that stores objects as `object`/`object` pairs. It was the primary associative collection before generics were introduced in .NET 2.0. In modern .NET, `Dictionary<K,V>` is always preferred.
-
-```cs
-using System.Collections;
-
-var table = new Hashtable();
-table["name"]    = "Pradeep";
-table["age"]     = 30;
-table["active"]  = true;
-
-Console.WriteLine(table["name"]); // Pradeep
-
-// Iteration — key order is not guaranteed
-foreach (DictionaryEntry entry in table)
-    Console.WriteLine($"{entry.Key}: {entry.Value}");
-
-// Check existence
-Console.WriteLine(table.ContainsKey("age"));   // True
-Console.WriteLine(table.ContainsValue(30));    // True
-
-table.Remove("active");
-Console.WriteLine(table.Count); // 2
-```
-
-**Why `Dictionary<K,V>` is better than `Hashtable`:**
-
-| Feature | `Hashtable` | `Dictionary<K,V>` |
-|---------|------------|-------------------|
-| Type safety |  `object` — boxing/unboxing | … Strongly typed |
-| Performance | Slower (boxing overhead) | Faster (no boxing for value types) |
-| Null keys |  Not allowed |  Not allowed (same) |
-| Thread safety | Thread-safe for reads only | Use `ConcurrentDictionary` for writes |
-| Recommended | Legacy code only | … Always prefer |
-
-```cs
-// Modern equivalent — Dictionary<K,V>
-var dict = new Dictionary<string, object?>
-{
-    ["name"]   = "Pradeep",
-    ["age"]    = 30,
-    ["active"] = true,
-};
-
-if (dict.TryGetValue("age", out object? age))
-    Console.WriteLine((int)age); // 30
-```
-
-<div align="right">
-    <b><a href="#table-of-contents">↥ back to top</a></b>
-</div>
-
-## Q. What is IEnumerable<> in C#?
-
-`IEnumerable<T>` is the fundamental interface for all enumerable sequences in .NET. It exposes a single method `GetEnumerator()` that allows iterating through a collection with `foreach`.
+`IEnumerable<T>` is a generic interface in C# that represents a sequence of elements that can be enumerated using foreach. It is commonly used to expose collections in a read-oriented and loosely coupled manner and forms the basis for LINQ-to-Objects operation.
 
 ```cs
 // IEnumerable<T> definition (simplified)
@@ -8282,51 +6466,30 @@ public interface IEnumerable<out T> : IEnumerable
 ```
 
 **Key characteristics:**
+
 - **Forward-only, read-only** — no index access, no mutation.
 - **Deferred execution** — LINQ queries on `IEnumerable<T>` are not evaluated until iterated.
 - All .NET collections implement it (`List<T>`, `Array`, `Dictionary<K,V>`, etc.).
 - `yield return` creates custom `IEnumerable<T>` iterators.
 
+**Example:**
+
 ```cs
-// Any type implementing IEnumerable<T> works with foreach + LINQ
-IEnumerable<int> numbers = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+// Both a List<string> and a string[] can be treated as IEnumerable<string>
+IEnumerable<string> fruits = new List<string> { "Apple", "Banana", "Cherry" };
 
-var evens = numbers
-    .Where(n => n % 2 == 0)   // deferred — not executed yet
-    .Select(n => n * n);       // deferred — not executed yet
+// 1. Enables LINQ with deferred execution (nothing runs on this line)
+var filteredFruits = fruits.Where(f => f.StartsWith("A"));
 
-foreach (var n in evens)       // execution happens here
-    Console.Write($"{n} ");    // 4 16 36 64 100
-
-// Custom iterator with yield return
-IEnumerable<int> FibonacciSequence(int count)
+// 2. Enables foreach iteration (the query actually executes here)
+foreach (string fruit in filteredFruits)
 {
-    int a = 0, b = 1;
-    for (int i = 0; i < count; i++)
-    {
-        yield return a;
-        (a, b) = (b, a + b);
-    }
+    Console.WriteLine(fruit); // Output: Apple
 }
-
-foreach (var f in FibonacciSequence(8))
-    Console.Write($"{f} "); // 0 1 1 2 3 5 8 13
-
-// IAsyncEnumerable<T> — async streaming (C# 8+)
-async IAsyncEnumerable<int> GetDataAsync()
-{
-    for (int i = 0; i < 5; i++)
-    {
-        await Task.Delay(10); // simulate async I/O
-        yield return i;
-    }
-}
-
-await foreach (var item in GetDataAsync())
-    Console.Write($"{item} "); // 0 1 2 3 4
 ```
 
 **When to use `IEnumerable<T>` as a parameter/return type:**
+
 - Return it when you want to expose a lazy/streaming sequence.
 - Accept it as a parameter when you only need to iterate (most flexible).
 - Return `IReadOnlyList<T>` or `IReadOnlyCollection<T>` when callers need `Count` or index access.
@@ -8337,71 +6500,96 @@ await foreach (var item in GetDataAsync())
 
 ## Q. What is the difference between a BlockingCollection and a ConcurrentQueue or ConcurrentStack? In which scenarios would you choose to use the BlockingCollection, and why?
 
+The core difference is that `ConcurrentQueue<T>` and `ConcurrentStack<T>` are lock-free, non-blocking data structures, whereas `BlockingCollection<T>` is a thread-safe wrapper that adds blocking and bounding capabilities on top of any collection implementing `IProducerConsumerCollection<T>`.
+
 | Feature | `ConcurrentQueue<T>` / `ConcurrentStack<T>` | `BlockingCollection<T>` |
 |---------|----------------------------------------------|------------------------|
-| Blocking |  Non-blocking (`TryDequeue` returns false) | … Blocks consumer until item available |
-| Bounded capacity |  Unlimited | … Optional upper bound |
-| Completion signal |  No | … `CompleteAdding()` signals end-of-stream |
+| Blocking |  Non-blocking (`TryDequeue` returns false) | Blocks consumer until item available |
+| Bounded capacity |  Unlimited | Optional upper bound |
+| Completion signal |  No | `CompleteAdding()` signals end-of-stream |
 | Ordering | Queue=FIFO, Stack=LIFO | Wraps any `IProducerConsumerCollection<T>` |
 | Use case | Fire-and-forget, polling | Classic producer-consumer pipelines |
 
-**`ConcurrentQueue` — non-blocking, just thread-safe:**
+**1. `ConcurrentQueue` — non-blocking, just thread-safe:**
+
+**Example:**
 
 ```cs
-var queue = new ConcurrentQueue<int>();
-queue.Enqueue(1);
+using System;
+using System.Collections.Concurrent;
 
-// Returns false immediately if empty — caller must handle
-if (!queue.TryDequeue(out int item))
-    Console.WriteLine("Queue empty — try again later");
+var queue = new ConcurrentQueue<string>();
+
+// 1. Add items (Enqueue)
+queue.Enqueue("First");
+queue.Enqueue("Second");
+
+// 2. Safely remove and read items (TryDequeue)
+while (queue.TryDequeue(out string item))
+{
+    Console.WriteLine(item); 
+}
+// Output:
+// First
+// Second
+
+// 3. Trying to read when empty immediately returns false
+bool success = queue.TryDequeue(out string emptyItem); // success is false
 ```
 
-**`BlockingCollection` — blocks consumer, supports bounded buffer and completion:**
+**2. `BlockingCollection` — blocks consumer, supports bounded buffer and completion:**
+
+**Example:**
 
 ```cs
-// Bounded buffer: producer blocks when capacity reached
-var pipeline = new BlockingCollection<string>(boundedCapacity: 3);
+using System;
+using System.Collections.Concurrent;
+using System.Threading.Tasks;
 
-var producer = Task.Run(async () =>
+var collection = new BlockingCollection<string>();
+
+// 1. Producer: Add items from a background task
+Task.Run(() =>
 {
-    string[] items = ["A", "B", "C", "D", "E"];
-    foreach (var item in items)
-    {
-        pipeline.Add(item); // blocks if buffer is full
-        Console.WriteLine($"Produced: {item}");
-        await Task.Delay(50);
-    }
-    pipeline.CompleteAdding(); // signals no more items
+    collection.Add("First");
+    collection.Add("Second");
+    collection.CompleteAdding(); // Signals that no more items will be added
 });
 
-var consumer = Task.Run(() =>
+// 2. Consumer: Automatically waits for items and exits when CompleteAdding() is called
+foreach (string item in collection.GetConsumingEnumerable())
 {
-    // GetConsumingEnumerable blocks when empty, exits when CompleteAdding() called
-    foreach (var item in pipeline.GetConsumingEnumerable())
-        Console.WriteLine($"Consumed: {item}");
-});
+    Console.WriteLine(item);
+}
+// Output:
+// First
+// Second
 
-await Task.WhenAll(producer, consumer);
-```
-
-**`BlockingCollection` wrapping a `ConcurrentStack` (LIFO behavior):**
-
-```cs
-// Default is ConcurrentQueue (FIFO). Override with ConcurrentStack for LIFO:
-var lifoCollection = new BlockingCollection<int>(new ConcurrentStack<int>(), boundedCapacity: 10);
 ```
 
 **Choose `BlockingCollection` when:**
-- You need a classic **bounded producer-consumer** pattern.
-- Consumers should **block** rather than poll.
-- You need a **completion signal** (`CompleteAdding`).
-- You want to swap the underlying data structure (FIFO/LIFO/Bag).
+
+- **Throttle producers** with a bounded capacity limit.
+- **Pause consumers** automatically when the collection is empty.
+- **Signal completion** cleanly using CompleteAdding().
+- **Customize ordering** by wrapping a queue, stack, or bag.
+
+**Modern C# Consideration**
+
+- `ConcurrentQueue<T>`: I need a thread-safe FIFO collection and will manage coordination myself.
+- `ConcurrentStack<T>`: I need a thread-safe LIFO behavior
+- `BlockingCollection<T>`: I need a synchronous/thread-based procedure-consumer queue with blocking, bounded capacity and completion.
+- `Channel<T>`: I am building a modern async/await producer-consumer pipeline.
 
 <div align="right">
     <b><a href="#table-of-contents">↥ back to top</a></b>
 </div>
 
 ## Q. Explain the difference between IQueryable, ICollection, IList & IDictionary interfaces?
+
+In C#, `IQueryable`, `ICollection`, `IList`, and `IDictionary` all inherit from `IEnumerable`, but each adds specific capabilities for where queries execute and how data is accessed or modified in memory. 
+
+**Quick Comparison**
 
 | Interface | Namespace | Key purpose | Adds over parent |
 |-----------|-----------|-------------|-----------------|
@@ -8411,41 +6599,76 @@ var lifoCollection = new BlockingCollection<int>(new ConcurrentStack<int>(), bou
 | `IDictionary<K,V>` | `System.Collections.Generic` | Key-value mapping | `this[key]`, `Keys`, `Values`, `TryGetValue` |
 | `IQueryable<T>` | `System.Linq` | Remote/deferred queries | `Expression`, `Provider` — translates to SQL/etc. |
 
+**1. `IQueryable<T>` (Remote Querying)**
+
+`IQueryable<T>` is designed for querying external data sources like databases (e.g., via Entity Framework). Instead of loading all records into your application\'s memory first, it builds an expression tree and translates your C# LINQ queries into native database queries (like SQL) so filtering happens on the server. 
+
+- **When to use it**: When fetching filtered or paged data from a database to minimize network traffic. 
+
 ```cs
-// ICollection<T> — knows its count, can add/remove
-ICollection<string> col = new List<string> { "a", "b" };
-col.Add("c");
-Console.WriteLine(col.Count); // 3
+// Using Entity Framework Core
+IQueryable<User> activeUsersQuery = dbContext.Users
+    .Where(u => u.IsActive); // No SQL executed yet (Deferred Execution)
 
-// IList<T> — index access + ordered insertion
-IList<int> list = new List<int> { 10, 20, 30 };
-Console.WriteLine(list[1]); // 20
-list.Insert(1, 15);         // [10, 15, 20, 30]
-list.RemoveAt(0);            // [15, 20, 30]
-
-// IDictionary<K,V> — key-value access
-IDictionary<string, int> dict = new Dictionary<string, int>
-{
-    ["apple"] = 3,
-    ["banana"] = 5,
-};
-dict["cherry"] = 2;
-Console.WriteLine(dict["banana"]); // 5
-
-if (dict.TryGetValue("apple", out int count))
-    Console.WriteLine($"apple: {count}"); // apple: 3
-
-// IQueryable<T> — translates to SQL via EF Core
-// (requires a DbContext)
-// IQueryable<Product> query = dbContext.Products
-//     .Where(p => p.Price > 100)   // translated to SQL WHERE clause
-//     .OrderBy(p => p.Name);       // translated to SQL ORDER BY
-// var results = await query.ToListAsync(); // SQL executes here
+// SQL is generated and executed on the database server ONLY here:
+List<User> activeUsers = activeUsersQuery.ToList(); 
 ```
 
-**`IQueryable<T>` vs `IEnumerable<T>` key distinction:**
-- `IEnumerable<T>`: executes in-memory (C# code runs).
-- `IQueryable<T>`: translates expression tree to the remote query language (SQL, OData) — filtering happens at the database, not in memory.
+**2.` ICollection<T>` (Basic Modification & Counting)**
+
+ICollection<T> extends IEnumerable<T> by adding the ability to check the size of a collection (Count) and modify it (Add, Remove, Clear, Contains). However, it has no concept of item order or index positions. 
+
+- **When to use it**: When you need to add, remove, or count items in memory, and order does not matter (commonly used for Entity Framework navigation properties). 
+
+```cs
+ICollection<string> fruits = new List<string> { "Apple", "Banana" };
+
+fruits.Add("Cherry");       // Allowed
+fruits.Remove("Apple");     // Allowed
+int total = fruits.Count;   // Allowed (Returns 2)
+
+// string item = fruits[0]; // COMPILER ERROR: No indexing support
+```
+
+**3. `IList<T>` (Ordered & Index-Based Access)**
+
+`IList<T>` extends `ICollection<T>` and introduces index-based operations. It allows you to read, insert, or remove items at a specific zero-based position. 
+
+- **When to use it**: When the sequence of elements matters and you need direct access by index. 
+
+```cs
+IList<string> cities = new List<string> { "Bengaluru", "Mumbai", "Delhi" };
+
+cities.Insert(1, "Chennai"); // Inserts at index 1
+string secondCity = cities[1]; // Access by index -> "Chennai"
+cities.RemoveAt(0);            // Removes "Bengaluru"
+```
+
+**4. `IDictionary<TKey, TValue>` (Key-Value Lookups)**
+
+`IDictionary<TKey, TValue>` represents a collection of unique keys mapped to values. Rather than looking up items by a numeric position, you retrieve values instantaneously using their unique key.
+
+- **When to use it**: When you need fast lookups, caching, or mapping between unique identifiers and objects. 
+
+```cs
+IDictionary<int, string> employeeRoles = new Dictionary<int, string>();
+
+employeeRoles.Add(101, "Developer");
+employeeRoles.Add(102, "Designer");
+
+// Fast lookup by key
+if (employeeRoles.ContainsKey(101))
+{
+    string role = employeeRoles[101]; // Returns "Developer"
+}
+```
+
+**When to Use Which**
+
+- Use `IQueryable<T>` when building database queries so filtering and paging happen on the database server before data is transferred.
+- Use `ICollection<T>` in method parameters or entity navigation properties when you only need to add, remove, or count items.
+- Use `IList<T>` when the order of elements matters or you need to access items by index.
+- Use `IDictionary<TKey, TValue>` when you need fast lookups using a unique identifier (like an ID or code) rather than iterating through a list.
 
 <div align="right">
     <b><a href="#table-of-contents">↥ back to top</a></b>
@@ -8453,46 +6676,59 @@ if (dict.TryGetValue("apple", out int count))
 
 ## Q. What is difference between Hashtable and Dictionary?
 
+Hashtable is an older, non-generic key-value collection that stores keys and values as objects, whereas Dictionary is generic and provides compile-time type-safety. Dictionary usually avoids casting and boxing/unboxing, so it is preferred in modern C# applications.
+
 | Feature | `Hashtable` | `Dictionary<K,V>` |
 |---------|------------|-------------------|
 | Namespace | `System.Collections` | `System.Collections.Generic` |
-| Type safety |  Non-generic (`object`) | … Generic — strongly typed |
+| Type safety |  Non-generic (`object`) |  Generic (strongly typed) |
 | Performance | Slower (boxing for value types) | Faster (no boxing) |
-| Null key |  Not allowed |  Not allowed |
-| Null value | … Allowed | … Allowed |
+| Null key |  Not allowed (`ArgumentNullException`) |  Not allowed (`ArgumentNullException`) |
+| Null value | Allowed | Allowed (for reference/nullable types only) |
 | Thread safety | Thread-safe for multiple readers | Not thread-safe (use `ConcurrentDictionary`) |
 | Ordering | Not guaranteed | Not guaranteed (insertion order in .NET 5+) |
 | Introduced | .NET 1.0 | .NET 2.0 (generics era) |
 
+**Example: Hashtable**
+
 ```cs
-// Hashtable — non-generic, stores object/object
-var ht = new Hashtable();
-ht["name"] = "Pradeep"; // boxing if value type
-ht[1]      = 42;
-Console.WriteLine((string)ht["name"]!); // requires cast
+using System.Collections;
 
-// Dictionary<K,V> — generic, type-safe, faster
-var dict = new Dictionary<string, int>
-{
-    ["apples"]  = 5,
-    ["bananas"] = 3,
-};
+Hashtable employees = new Hashtable();
 
-dict["cherries"] = 8;
+employees.Add(101, "Pradeep");
+employees.Add(102, "John");
 
-if (dict.TryGetValue("apples", out int qty))
-    Console.WriteLine($"Apples: {qty}"); // Apples: 5
+string name = (string)employees[101]; // Casting required
 
-// Iterate
-foreach (var (key, value) in dict)
-    Console.WriteLine($"{key}: {value}");
-
-// Thread-safe alternative
-var safe = new System.Collections.Concurrent.ConcurrentDictionary<string, int>();
-safe.TryAdd("x", 1);
+Console.WriteLine(name);
 ```
 
-**Rule:** Always use `Dictionary<K,V>` in new code. Use `Hashtable` only when maintaining legacy code.
+Since values are stored as object, Hastable allows mixed types.
+
+```cs
+Hashtable data = new Hashtable();
+
+data.Add(1, "Pradeep");
+data.Add("Age", 25);
+data.Add(3.14, true);
+```
+
+**Example: Dictionary**
+
+```cs
+using System.Collections.Generic;
+
+Dictionary<int, string> employees = new Dictionary<int, string>();
+
+employees.Add(101, "Pradeep");
+employees.Add(102, "John");
+
+string name = employees[101]; // No casting
+Console.WriteLine(name);
+```
+
+**Note:** Always use `Dictionary<K,V>` in new code. Use `Hashtable` only when maintaining legacy code.
 
 <div align="right">
     <b><a href="#table-of-contents">↥ back to top</a></b>
@@ -8500,55 +6736,83 @@ safe.TryAdd("x", 1);
 
 ## Q. What is difference between SortedList and SortedDictionary in C#?
 
-Both maintain key-value pairs **sorted by key**, but differ in their internal data structure and performance characteristics.
+Both `SortedList<TKey, TValue>` and `SortedDictionary<TKey, TValue>` store key-value pairs sorted automatically by their keys, but `SortedList` is backed by a continuous array (optimizing for lower memory usage and fast index-based access), while `SortedDictionary` is backed by a binary search tree (optimizing for fast insertions and deletions).
 
 | Feature | `SortedList<K,V>` | `SortedDictionary<K,V>` |
 |---------|-------------------|------------------------|
-| Internal structure | Two parallel arrays (keys + values) | Red-black BST |
-| Memory | Lower (arrays are compact) | Higher (BST nodes have overhead) |
+| Internal structure | Two dynamic arrays (one for keys, one for values). | Red-black tree (self-balancing binary search tree). |
+| Memory | **Lower**. Contiguous arrays use minimal extra memory per element. | **Higher**. Each entry requires a tree node object with parent/child references. |
 | Lookup by index | … `Keys[i]`, `Values[i]` |  Not supported |
 | Insert / Remove | O(n) — shifts array | O(log n) — BST rebalance |
 | Lookup by key | O(log n) binary search | O(log n) BST traversal |
 | Best for | Read-heavy, sorted enumeration | Frequent insert/delete |
 
+**Example: SortedList**
+
 ```cs
-// SortedList<K,V> — array-backed, index access
-var sortedList = new SortedList<string, int>
+using System;
+using System.Collections.Generic;
+
+class Program
 {
-    ["banana"] = 3,
-    ["apple"]  = 5,
-    ["cherry"] = 2,
-};
+    static void Main()
+    {
+        var list = new SortedList<int, string>();
 
-// Keys are always sorted
-foreach (var (k, v) in sortedList)
-    Console.WriteLine($"{k}: {v}");
-// apple: 5
-// banana: 3
-// cherry: 2
+        list.Add(30, "Charlie");
+        list.Add(10, "Alice");
+        list.Add(20, "Bob");
 
-// Index access (unique to SortedList)
-Console.WriteLine(sortedList.Keys[0]);   // apple
-Console.WriteLine(sortedList.Values[0]); // 5
+        foreach (var item in list)
+        {
+            Console.WriteLine($"{item.Key} - {item.Value}");
+        }
+    }
+}
 
-// SortedDictionary<K,V> — BST-backed, faster insert/delete
-var sortedDict = new SortedDictionary<string, int>
-{
-    ["banana"] = 3,
-    ["apple"]  = 5,
-    ["cherry"] = 2,
-};
-
-sortedDict.Add("date", 7); // O(log n) — faster than SortedList for frequent inserts
-
-foreach (var (k, v) in sortedDict)
-    Console.WriteLine($"{k}: {v}");
-// apple: 5, banana: 3, cherry: 2, date: 7 (sorted)
+/** 
+Output:
+10 - Alice
+20 - Bob
+30 - Charlie
+*/
 ```
 
-**Decision guide:**
-- Many reads, few insertions, need index access ’ `SortedList<K,V>`
-- Frequent insertions/deletions ’ `SortedDictionary<K,V>`
+**Example: SortedDictionary**
+
+```cs
+using System;
+using System.Collections.Generic;
+
+class Program
+{
+    static void Main()
+    {
+        var dictionary = new SortedDictionary<int, string>();
+
+        dictionary.Add(30, "Charlie");
+        dictionary.Add(10, "Alice");
+        dictionary.Add(20, "Bob");
+
+        foreach (var item in dictionary)
+        {
+            Console.WriteLine($"{item.Key} - {item.Value}");
+        }
+    }
+}
+
+/** 
+Output:
+10 - Alice
+20 - Bob
+30 - Charlie
+*/
+```
+
+**Note:**
+
+- Many reads, few insertions, need index access - `SortedList<K,V>`
+- Frequent insertions/deletions - `SortedDictionary<K,V>`
 
 <div align="right">
     <b><a href="#table-of-contents">↥ back to top</a></b>
@@ -8556,91 +6820,55 @@ foreach (var (k, v) in sortedDict)
 
 ## Q. What is the difference between Array and ArrayList?
 
-| Feature | `Array` (`T[]`) | `ArrayList` |
-|---------|----------------|-------------|
-| Type safety | … Strongly typed |  Stores `object` — no type safety |
-| Size | Fixed | Dynamic |
+An **Array** is a fixed-size, strongly-typed collection, while an **ArrayList** is a dynamically-sized, non-generic collection that can hold elements of any data type.
+
+| Feature     | `Array`        | `ArrayList` |
+|-------------|----------------|-------------|
+| Type safety | Strongly typed |  Stores `object` — no type safety |
+| Size        | Fixed          | Dynamic |
 | Performance | Fast — no boxing for value types | Slower — boxing/unboxing for value types |
-| Namespace | Built-in | `System.Collections` |
-| Generics | N/A | Non-generic — superseded by `List<T>` |
-| LINQ support | … | … (via cast to `IEnumerable`) |
+| Namespace   | `System` | `System.Collections` |
+| Generics    | N/A | Non-generic — superseded by `List<T>` |
+
+**1. Array**
+
+An array has a fixed size and normally contains elements of the same type.
 
 ```cs
 // Array — fixed size, typed
-int[] arr = new int[3] { 1, 2, 3 };
-arr[0] = 10;
-Console.WriteLine(arr.Length); // 3
-// arr[3] = 4; //  IndexOutOfRangeException
+int[] numbers = new int[3];
+
+numbers[0] = 10;
+numbers[1] = 20;
+numbers[2] = 30;
+
+// Can\'t add fourth item
+numbers[3] = 40; //  IndexOutOfRangeException
+
+Console.WriteLine(numbers.Length); // 3
+```
+
+**2. ArrayList**
+
+ArrayList can grow and shrink dynamically
+
+```cs
+using System.Collections;
 
 // ArrayList — dynamic, but loses type safety
-var al = new System.Collections.ArrayList();
-al.Add(1);        // boxing int ’ object
-al.Add("hello");  // mixes types — no compile error!
-al.Add(3.14);
+ArrayList items = new ArrayList();
 
-foreach (object item in al)
-    Console.WriteLine(item); // 1 / hello / 3.14
+items.Add(10);
+items.Add(20);
+items.Add(30);
 
-//  Runtime error possible:
-// int x = (int)al[1]; // InvalidCastException — "hello" is not int
-
-// … Modern replacement — List<T>
+// Modern alternative — List<T>
 var list = new List<int> { 1, 2, 3 };
 list.Add(4);
 Console.WriteLine(list.Count); // 4
 ```
 
-**Rule:** Never use `ArrayList` in new code. Use `List<T>` — it is type-safe, faster (no boxing), and has a richer API.
-
-<div align="right">
-    <b><a href="#table-of-contents">↥ back to top</a></b>
-</div>
-
-## Q. Whose performance is better array or arraylist?
-
-**Array (`T[]`) is significantly faster than `ArrayList`** for value types because:
-
-1. **No boxing** — arrays store value types directly; `ArrayList` boxes every value type into `object` (heap allocation per element).
-2. **No casting** — array element access is typed; `ArrayList` requires a cast on retrieval.
-3. **Better cache locality** — typed arrays are contiguous memory; `ArrayList` elements are object references scattered on the heap.
-
-```cs
-using System.Diagnostics;
-
-const int N = 1_000_000;
-
-// Array benchmark
-var sw = Stopwatch.StartNew();
-int[] intArray = new int[N];
-for (int i = 0; i < N; i++) intArray[i] = i;
-long sum1 = 0;
-foreach (int x in intArray) sum1 += x;
-sw.Stop();
-Console.WriteLine($"Array:     {sw.ElapsedMilliseconds}ms, Sum={sum1}");
-
-// ArrayList benchmark
-sw.Restart();
-var al = new System.Collections.ArrayList(N);
-for (int i = 0; i < N; i++) al.Add(i);         // boxing!
-long sum2 = 0;
-foreach (object x in al) sum2 += (int)x;        // unboxing!
-sw.Stop();
-Console.WriteLine($"ArrayList: {sw.ElapsedMilliseconds}ms, Sum={sum2}");
-
-// List<int> — same speed as array (no boxing)
-sw.Restart();
-var list = new List<int>(N);
-for (int i = 0; i < N; i++) list.Add(i);
-long sum3 = 0;
-foreach (int x in list) sum3 += x;
-sw.Stop();
-Console.WriteLine($"List<int>: {sw.ElapsedMilliseconds}ms, Sum={sum3}");
-// Typical: Array  List<int> >> ArrayList
-```
-
-**Performance ranking (value types):** `T[]`  `List<T>` >> `ArrayList`
-
-For **reference types** (classes), the boxing penalty disappears, so the gap narrows — but `List<T>` is still preferred for type safety.
+**Note:** Since `ArrayList` lacks type safety and can cause boxing/unboxing, `List<T>` is generally preferred in modern C#.
 
 <div align="right">
     <b><a href="#table-of-contents">↥ back to top</a></b>
@@ -8651,138 +6879,42 @@ For **reference types** (classes), the boxing penalty disappears, so the gap nar
 `SortedList<K,V>` is backed internally by **two parallel arrays**: one for keys and one for values. It is not backed by a separate public class — it manages the arrays directly.
 
 The internal implementation uses:
+
 - `TKey[] keys` — sorted array of keys (binary search for lookups).
 - `TValue[] values` — parallel array of corresponding values.
 
-```cs
-var sl = new SortedList<string, int>
-{
-    ["banana"] = 2,
-    ["apple"]  = 1,
-    ["cherry"] = 3,
-};
-
-// Internally, after insertion:
-// keys:   ["apple", "banana", "cherry"]    sorted array
-// values: [1,       2,        3]            parallel array
-
-// You can directly access the underlying key/value collections
-IList<string> keys   = sl.Keys;    // IList<TKey> view of the key array
-IList<int>    values = sl.Values;  // IList<TValue> view of the value array
-
-Console.WriteLine(sl.Keys[0]);   // apple   (index access — unique to SortedList)
-Console.WriteLine(sl.Values[0]); // 1
-
-// Index of a key
-int idx = sl.IndexOfKey("banana"); // 1 (binary search on the key array)
-Console.WriteLine(sl.Keys[idx]);   // banana
-```
-
-**Consequence of the array backing:**
-- Lookup: O(log n) binary search.
-- Insert/Remove: O(n) — elements must be shifted.
-- Memory: efficient, compact (no BST node overhead).
-
-<div align="right">
-    <b><a href="#table-of-contents">↥ back to top</a></b>
-</div>
-
-## Q. IEnumerable vs List - What to Use? How do they work?
-
-**`IEnumerable<T>`** — the minimal interface for any forward-only sequence. Provides `GetEnumerator()` only. May be lazy (deferred execution).
-
-**`List<T>`** — a concrete, in-memory, ordered, resizable collection implementing `IList<T>`, `ICollection<T>`, and `IEnumerable<T>`. All items are materialised in memory immediately.
-
-| Aspect | `IEnumerable<T>` | `List<T>` |
-|--------|-----------------|-----------|
-| Memory | Lazy — items produced on demand | Eager — all items in memory |
-| Execution | Deferred (LINQ queries) | Immediate |
-| `Count` / `Length` |  Not available (enumerate to count) | … O(1) `.Count` |
-| Index access |  | … `list[i]` |
-| Mutation |  | … `Add`, `Remove`, `Sort` |
-| Re-enumeration | May re-execute the query | … Safe — always same data |
-| Best for | Method parameters (widest compatibility) | In-memory data management |
+**Example:**
 
 ```cs
-// IEnumerable<T> — lazy, deferred
-IEnumerable<int> LazySquares(int n)
-{
-    for (int i = 1; i <= n; i++)
-    {
-        Console.WriteLine($"Computing {i}");
-        yield return i * i;
-    }
-}
+var list = new SortedList<int, string>();
 
-var seq = LazySquares(5); // nothing computed yet
-var first = seq.First();   // computes 1 only, stops
-Console.WriteLine(first);  // 1
-
-// List<T> — eager, in-memory
-List<int> squares = LazySquares(5).ToList(); // ALL 5 computed immediately
-Console.WriteLine(squares[2]); // 9 (O(1) index access)
-squares.Add(36);
-squares.Sort();
-
-// Use IEnumerable<T> as parameter type for maximum flexibility:
-void PrintAll(IEnumerable<int> items) // accepts List, array, query, etc.
-{
-    foreach (var item in items)
-        Console.Write($"{item} ");
-}
-
-PrintAll(squares);             // works
-PrintAll([1, 2, 3]);           // works (array)
-PrintAll(Enumerable.Range(1, 3)); // works (query)
+list.Add(30, "C");
+list.Add(10, "A");
+list.Add(20, "B");
+```
+Internal Structure
+```
+Keys:   [10, 20, 30]
+Values: ["A", "B", "C"]
+          |    |    |
+        matching indexes
 ```
 
-**Decision:**
-- Use `IEnumerable<T>` for **method parameters** (accepts any sequence).
-- Use `List<T>` when you need **mutation, indexing, or multiple iterations**.
-- Call `.ToList()` to materialise a lazy query into a concrete list.
+**How does it work**
 
-<div align="right">
-    <b><a href="#table-of-contents">↥ back to top</a></b>
-</div>
-
-## Q. When to use ArrayList over array[] in C#?
-
-**Answer: Almost never in modern .NET.** `ArrayList` was introduced in .NET 1.0 before generics existed. Since .NET 2.0, `List<T>` supersedes it completely.
-
-**The only remaining legitimate use** of `ArrayList` is when maintaining **legacy code** that predates generics (.NET 1.x era) and cannot be refactored.
-
-| Scenario | Recommendation |
-|----------|---------------|
-| New code — heterogeneous types | Use `List<object>` or a discriminated union/interface |
-| New code — homogeneous types | Use `List<T>` or `T[]` |
-| Interop with very old APIs expecting `ArrayList` | Use `ArrayList` only at the boundary |
-| Legacy maintenance | Keep `ArrayList`, refactor when possible |
-
-```cs
-//  Old approach — ArrayList loses type safety
-var al = new System.Collections.ArrayList();
-al.Add(42);       // boxing
-al.Add("hello");  // mixed types — no compile error
-int x = (int)al[0]; // unboxing — runtime error if wrong type
-
-// … Modern replacement
-var list = new List<int> { 42, 99 };
-list.Add(100); // type-safe, no boxing
-
-// For truly heterogeneous data, use object or an interface:
-var mixed = new List<object> { 42, "hello", 3.14, true };
-
-// Or better yet, a discriminated union via a sealed hierarchy / oneOf:
-sealed record IntValue(int Value);
-sealed record StringValue(string Value);
-var typed = new List<object> { new IntValue(42), new StringValue("hi") };
-```
+- **Searching**: Uses binary search on the sorted keys, approximately **O(log n)**.
+- **Insertion/deletion**: May require shifting array elements, so **O(n)**.
+- **Index-based access**: Efficient, **O(1)**.
+- **Memory**: Generally more memory-efficient than `SortedDictionary<TKey, TValue>`.
 
 <div align="right">
     <b><a href="#table-of-contents">↥ back to top</a></b>
 </div>
 
 ## Q. What are the differences between IEnumerable and IQueryable?
+
+`IEnumerable<T>` is mainly used for querying in-memory collections, whereas `IQuerable<T>` is designed for query providers such as Entity Framework Core, where LINQ expressions can be translated into SQL and executed at the database level. 
+
 
 | Feature | `IEnumerable<T>` | `IQueryable<T>` |
 |---------|-----------------|----------------|
@@ -8794,34 +6926,33 @@ var typed = new List<object> { new IntValue(42), new StringValue("hi") };
 | Inherits from | `IEnumerable` | `IEnumerable<T>` + `IQueryable` |
 | Use case | In-memory collections (List, Array) | ORM queries (EF Core, LINQ to SQL) |
 
+**Example:**
+
 ```cs
-var products = new List<Product>
-{
-    new("Laptop",  1200m),
-    new("Mouse",   25m),
-    new("Monitor", 400m),
-    new("Keyboard",75m),
-};
+// 1. IQueryable: Filtering happens ON THE DATABASE
+IQueryable<User> queryableUsers = dbContext.Users
+    .Where(u => u.IsActive)
+    .Take(5);
 
-// IEnumerable<T> — filters IN MEMORY (all 4 rows loaded first)
-IEnumerable<Product> expensiveEnum = products
-    .Where(p => p.Price > 100); // C# delegate, runs in-memory
+// Execution triggers here (when iterating or calling .ToList())
+List<User> result1 = queryableUsers.ToList(); 
+// Generated SQL: SELECT TOP 5 * FROM Users WHERE IsActive = 1
+// Data transferred over network: 5 rows
+```
+```cs
+// 2. IEnumerable: Filtering happens IN APPLICATION MEMORY
+IEnumerable<User> enumerableUsers = dbContext.Users
+    .AsEnumerable() // Forces data to load into memory first
+    .Where(u => u.IsActive)
+    .Take(5);
 
-// IQueryable<T> — with EF Core, WHERE translated to SQL (only matching rows fetched)
-// IQueryable<Product> expensiveQuery = dbContext.Products
-//     .Where(p => p.Price > 100); // becomes: SELECT * FROM Products WHERE Price > 100
-// var result = await expensiveQuery.ToListAsync(); // SQL executes here
-
-// Mixing: IQueryable ’ AsEnumerable() forces in-memory from that point
-// dbContext.Products
-//     .Where(p => p.Price > 100)   // SQL
-//     .AsEnumerable()              // switch to in-memory
-//     .Where(p => p.Name.Contains("a")); // C# in-memory filter
-
-record Product(string Name, decimal Price);
+// Execution triggers here
+List<User> result2 = enumerableUsers.ToList();
+// Generated SQL: SELECT * FROM Users
+// Data transferred over network: All 10,000 rows (9,995 are discarded in C#)
 ```
 
-**Key rule:** Use `IQueryable<T>` when the data lives in a remote store (database). Use `IEnumerable<T>` for in-memory data. Never filter a large database table with `IEnumerable` — it loads every row into memory before filtering.
+**Note:** Use `IQueryable<T>` when the data lives in a remote store (database). Use `IEnumerable<T>` for in-memory data. Never filter a large database table with `IEnumerable` — it loads every row into memory before filtering.
 
 <div align="right">
     <b><a href="#table-of-contents">↥ back to top</a></b>
@@ -8831,40 +6962,35 @@ record Product(string Name, decimal Price);
 
 `SortedList<K,V>` always keeps keys in **ascending order** by default. To sort in descending order, pass a custom `IComparer<K>` that reverses the comparison.
 
+**Example:**
+
 ```cs
-// Ascending (default)
-var ascending = new SortedList<int, string>
+using System;
+using System.Collections.Generic;
+
+class Program
 {
-    [3] = "three",
-    [1] = "one",
-    [2] = "two",
-};
+    static void Main()
+    {
+        // Pass a descending comparer to the constructor
+        var descendingList = new SortedList<int, string>(
+            Comparer<int>.Create((x, y) => y.CompareTo(x))
+        );
 
-foreach (var (k, v) in ascending)
-    Console.WriteLine($"{k}: {v}"); // 1 / 2 / 3
+        descendingList.Add(1, "One");
+        descendingList.Add(3, "Three");
+        descendingList.Add(2, "Two");
 
-// Descending — use Comparer<T>.Create with reversed comparison
-var descending = new SortedList<int, string>(
-    Comparer<int>.Create((a, b) => b.CompareTo(a))); // reverse!
-
-descending[3] = "three";
-descending[1] = "one";
-descending[2] = "two";
-
-foreach (var (k, v) in descending)
-    Console.WriteLine($"{k}: {v}"); // 3 / 2 / 1
-
-// For strings — descending alphabetically
-var names = new SortedList<string, int>(
-    StringComparer.OrdinalIgnoreCase, // case-insensitive
-    Comparer<string>.Create((a, b) => string.Compare(b, a, StringComparison.OrdinalIgnoreCase)));
-
-// Simpler: collect into a List and sort descending with LINQ
-var sl = new SortedList<int, string> { [1] = "a", [3] = "c", [2] = "b" };
-
-var sortedDesc = sl.OrderByDescending(kv => kv.Key).ToList();
-foreach (var (k, v) in sortedDesc)
-    Console.WriteLine($"{k}: {v}"); // 3 / 2 / 1
+        foreach (var kvp in descendingList)
+        {
+            Console.WriteLine($"{kvp.Key}: {kvp.Value}");
+        }
+        // Output:
+        // 3: Three
+        // 2: Two
+        // 1: One
+    }
+}
 ```
 
 <div align="right">
@@ -8873,52 +6999,59 @@ foreach (var (k, v) in sortedDesc)
 
 ## Q. What is a `HashSet` and when would you use it?
 
-`HashSet<T>` is an **unordered collection of unique elements** backed by a hash table. It provides O(1) average-case operations for `Add`, `Remove`, and `Contains`.
+In C#, a `HashSet<T>` is an **unordered collection** that stores only unique elements and provides fast, constant-time (**O(1)**) lookups, additions, and removals. You should use a `HashSet<T>` whenever you need to prevent duplicate values, rapidly check if an item exists in a large dataset, or perform mathematical set operations like unions and intersections. 
 
-**Use it when:**
-- You need **uniqueness** enforcement automatically.
-- You need fast **membership testing** (`Contains`).
-- You need **set operations** (union, intersection, difference).
+**How `HashSet<T>` Works**
+
+Under the hood, a `HashSet<T>` uses a hash table. When you add an element, C# computes its hash code via `GetHashCode()` and places it into a corresponding "bucket". 
+- **Automatic deduplication**: If you call `.Add()` with an item that is already in the set, it simply ignores the addition and returns false without throwing an error. 
+- **No indexing or order**: Because items are placed based on hash codes rather than sequence, you cannot access elements by index (e.g., `mySet[0]` is invalid), and the order of items is not guaranteed. 
+
+**When to Use a `HashSet<T>`**
+
+- **Fast membership checks**: If you frequently call `.Contains()` on a large collection (such as checking if a user ID is banned or if a word exists in a dictionary), `HashSet<T>` finds the answer almost instantaneously regardless of collection size. 
+- **Removing duplicates**: Passing a `List<T>` or array into a `HashSet<T>` constructor (`new HashSet<string>(myList)`) is one of the fastest ways to strip out duplicate values. 
+- **Mathematical set operations**: `HashSet<T>` includes built-in, in-place methods to compare and combine collections:
+	- `UnionWith()` combines unique items from two sets.
+	- `IntersectWith()` keeps only items present in both sets.
+	- `ExceptWith()` removes items that exist in another collection.
+	- `IsSubsetOf()` / `Overlaps()` checks relationships between two datasets. 
+
+**Example:**
 
 ```cs
+using System;
+using System.Collections.Generic;
+
 // Basic usage
 var fruits = new HashSet<string> { "apple", "banana", "cherry" };
-fruits.Add("apple");    //  duplicate ignored — returns false
-fruits.Add("date");     // … added
 
+fruits.Add("apple");    // false (already exists, ignored)
+fruits.Add("date");     // true
+
+// Fast O(1) lookup
 Console.WriteLine(fruits.Contains("banana")); // True  — O(1)
 Console.WriteLine(fruits.Count);              // 4
-
+```
+```cs
 // Set operations
 var a = new HashSet<int> { 1, 2, 3, 4, 5 };
 var b = new HashSet<int> { 3, 4, 5, 6, 7 };
 
-// Union — all elements from both
-var union = new HashSet<int>(a);
-union.UnionWith(b);
-Console.WriteLine(string.Join(",", union)); // 1,2,3,4,5,6,7
-
-// Intersection — elements in both
-var intersection = new HashSet<int>(a);
-intersection.IntersectWith(b);
-Console.WriteLine(string.Join(",", intersection)); // 3,4,5
-
-// Difference — elements in a but not b
-var diff = new HashSet<int>(a);
-diff.ExceptWith(b);
-Console.WriteLine(string.Join(",", diff)); // 1,2
+Console.WriteLine(string.Join(",", a.Union(b)));     // 1,2,3,4,5,6,7
+Console.WriteLine(string.Join(",", a.Intersect(b))); // 3,4,5
+Console.WriteLine(string.Join(",", a.Except(b)));    // 1,2
 
 // Remove duplicates from a list — common pattern
 var withDuplicates = new List<int> { 1, 2, 2, 3, 3, 3, 4 };
 var unique = new HashSet<int>(withDuplicates);
 Console.WriteLine(string.Join(",", unique)); // 1,2,3,4
-
-// Frozen variant (.NET 8+) — for read-only lookup tables
-using System.Collections.Frozen;
-FrozenSet<string> reserved = FrozenSet.ToFrozenSet(
-    new[] { "class", "void", "public", "private" });
-Console.WriteLine(reserved.Contains("void")); // True
 ```
+
+**Important Caveats**
+
+- **Custom Objects**: If you store custom classes or structs in a `HashSet<T>`, you must properly override `Equals()` and `GetHashCode()` (or pass an `IEqualityComparer<T>` to the constructor) so the set knows how to identify duplicates.
+- **Thread Safety**: `HashSet<T>` is not thread-safe. For multi-threaded scenarios, use `ConcurrentDictionary<TKey, byte>` or implement manual locking. 
 
 <div align="right">
     <b><a href="#table-of-contents">↥ back to top</a></b>
@@ -8926,52 +7059,75 @@ Console.WriteLine(reserved.Contains("void")); // True
 
 ## Q. How is LinkedList used in C#?
 
-`LinkedList<T>` is a **doubly linked list** where each node (`LinkedListNode<T>`) holds a value and references to the previous and next nodes. It excels at **O(1) insertion and removal** at any position when you already have a reference to the node.
+In C#, `LinkedList<T>` is a **generic doubly linked list** from `System.Collections.Generic` where each node (`LinkedListNode<T>`) holds a value and references to the previous and next nodes. It excels at **O(1) insertion and removal** at any position when you already have a reference to the node.
+
+It is useful when you need to insert or remove items frequently, especially when you already have a reference to the node.
+
+**1. Basic Example**
 
 ```cs
-var ll = new LinkedList<string>();
+using System;
+using System.Collections.Generic;
 
-// Add to end / beginning
-ll.AddLast("B");
-ll.AddFirst("A");
-ll.AddLast("C");
-// List: A <-> B <-> C
-
-Console.WriteLine(string.Join(" -> ", ll)); // A -> B -> C
-
-// Find a node and insert before/after it
-var nodeB = ll.Find("B")!;
-ll.AddBefore(nodeB, "A.5");
-ll.AddAfter(nodeB, "B.5");
-// List: A <-> A.5 <-> B <-> B.5 <-> C
-
-Console.WriteLine(string.Join(" -> ", ll)); // A -> A.5 -> B -> B.5 -> C
-
-// Remove by value or node
-ll.Remove("A.5");
-ll.Remove(nodeB); // O(1) — already have the node reference
-Console.WriteLine(string.Join(" -> ", ll)); // A -> B.5 -> C
-
-// Traverse forward and backward
-var node = ll.First;
-while (node is not null)
+class Program
 {
-    Console.Write($"{node.Value} ");
-    node = node.Next;
-}
-// A B.5 C
+    static void Main() 
+    {
+        LinkedList<string> fruits = new LinkedList<string>();
 
-node = ll.Last;
-while (node is not null)
-{
-    Console.Write($"{node.Value} ");
-    node = node.Previous;
+        fruits.AddLast("Apple");
+        fruits.AddLast("Banana");
+        fruits.AddLast("Mango");
+
+        foreach(string fruit in fruits)
+        {
+            Console.WriteLine(fruit);
+        }
+    }
 }
-// C B.5 A
+
+/**
+Output:
+    Apple
+    Banana
+    Mango
+*/
 ```
 
+**2. Common LinkedList Operations**
+
+```cs
+LinkedList<int> numbers = new LinkedList<int>();
+
+// Add to end / beginning
+numbers.AddFirst(10); // 10
+numbers.AddLast(30); // 10, 30
+
+LinkedListNode<int> node = numbers.Find(30);
+
+numbers.AddBefore(node, 20); // 10, 20, 30
+numbers.AddAfter(node, 40); // 10, 20, 30, 40
+
+// Remove by value or node
+numbers.Remove(20); // 10, 30, 40
+numbers.RemoveFirst(); // 30, 40
+numbers.RemoveLast(); // 30
+```
+
+**`LinkedList<T>` Common Operations**
+
+| Operation | Method(s) | Time Complexity |
+| :--- | :--- | :--- |
+| **Add to ends** | `AddFirst(value)`, `AddLast(value)` | `O(1)` |
+| **Insert near node** | `AddBefore(node, value)`, `AddAfter(node, value)` | `O(1)` |
+| **Remove from ends** | `RemoveFirst()`, `RemoveLast()` | `O(1)` |
+| **Remove specific item** | `Remove(value)` or `Remove(node)` | `O(n)` by value / `O(1)` by node |
+| **Search** | `Find(value)`, `FindLast(value)`, `Contains(value)` | `O(n)` |
+| **Clear all** | `Clear()` | `O(n)` |
+
+
 **When to use `LinkedList<T>`:**
-- Frequent **insertions/removals in the middle** of a sequence (O(1) if node ref known).
+- Frequent **insertions/removals in the middle** of a sequence (**O(1)** if node ref known).
 - Implementing **LRU cache** (move-to-front pattern).
 - **Undo/redo** lists, browser history navigation.
 
@@ -8985,7 +7141,7 @@ while (node is not null)
 
 ## Q. What is difference between Stack and Heap?
 
-In .NET, **stack** and **heap** are the two primary memory regions used during program execution.
+The stack is primarily used for mathod execution and local data, while the managed heap stores dynamically allocation objects. Stack memory is reclaimed automatically as method calls retun, whereas heap objects are managed by the .NET Garbage Collector.
 
 | Aspect | Stack | Heap |
 |--------|-------|------|
@@ -8997,20 +7153,22 @@ In .NET, **stack** and **heap** are the two primary memory regions used during p
 | Thread | Each thread has its own stack | Shared across all threads |
 | Fragmentation | None (LIFO) | Can fragment over time |
 
+**Example:**
+
 ```cs
-void Method()
+class Employee
 {
-    int x = 42;              // value type — stored on stack
-    double y = 3.14;         // value type — stored on stack
-
-    var list = new List<int>(); // reference type — object on heap
-                                // `list` variable (reference) on stack
-
-    var point = new Point(1, 2); // struct — on stack (value type)
-    var obj   = new object();    // class  — on heap (reference type)
+    public int Id;
+    public string Name;
 }
+void CreateEmployee()
+{
+    int agee = 30;
 
-public record struct Point(int X, int Y); // struct = value type
+    Employee emp = new Employee();
+    emp.Id = 101;
+    emp.Name = "Pradeep";
+}
 ```
 
 **Visual:**
@@ -9018,13 +7176,13 @@ public record struct Point(int X, int Y); // struct = value type
 ```
 STACK (per thread)            HEAP (shared)
 —————————————————           ————————————————————————
- x = 42                      List<int> object        
- y = 3.14                     [_items array, Count]  
- list ————————————————————–                         
- point = (1,2)               object {}               
- obj ——————————————————————–                         
+ age = 28                      Employee Object        
+ emp  ---------------------->  Id  = 101  
+                               Name = "Pradeep"                     
 —————————————————           ————————————————————————
 ```
+
+**age** is a local **int. emp** is a reference variable, while the Employe instance crated with new lives on the managed heap.
 
 <div align="right">
     <b><a href="#table-of-contents">↥ back to top</a></b>
@@ -9035,35 +7193,32 @@ STACK (per thread)            HEAP (shared)
 **Strings are reference types — their content is allocated on the heap.** The variable holding the reference lives on the stack (or inline in an object), but the actual string data is on the heap.
 
 However, `string` has special behavior:
+
 - **String interning** — the CLR interns string literals; identical literals share the same heap object.
 - **Immutability** — strings are immutable; every "modification" creates a new heap object.
 
+**Example:**
+
 ```cs
-string s1 = "hello"; // literal — interned on heap, reference on stack
-string s2 = "hello"; // same interned object — s1 and s2 point to same heap address
+// 1. Interning: Identical literals share the same heap memory
+string s1 = "hello";
+string s2 = "hello";
+Console.WriteLine(ReferenceEquals(s1, s2)); // True
 
-Console.WriteLine(object.ReferenceEquals(s1, s2)); // True (interned)
+// 2. Runtime strings: Created dynamically, so they get a new heap address
+string s3 = new string('h', 5); 
+Console.WriteLine(ReferenceEquals(s1, s3)); // False
 
-string s3 = new string("hello".ToCharArray()); // forced new object — NOT interned
-Console.WriteLine(object.ReferenceEquals(s1, s3)); // False
+// 3. Immutability: Modifying a string always creates a new object
+string text = "Hello";
+text += " World"; // Allocates a brand-new string on the heap
 
-// Manual interning
-string s4 = string.Intern(s3); // returns the interned version
-Console.WriteLine(object.ReferenceEquals(s1, s4)); // True
-
-// String immutability — each operation allocates a new heap object
-string original = "Hello";
-string modified = original + " World"; // new heap string
-Console.WriteLine(object.ReferenceEquals(original, modified)); // False
-
-// For many string operations, use StringBuilder (single buffer)
+// 4. Optimization: Use StringBuilder for loops to avoid repeated heap allocations
 var sb = new System.Text.StringBuilder();
-for (int i = 0; i < 1000; i++)
+for (int i = 0; i < 100; i++)
     sb.Append(i);
-string result = sb.ToString(); // single heap allocation
+string result = sb.ToString(); // Only one final string allocated
 ```
-
-**Summary:** String variable ’ stack (or field in object); String content ’ always heap.
 
 <div align="right">
     <b><a href="#table-of-contents">↥ back to top</a></b>
@@ -9071,40 +7226,41 @@ string result = sb.ToString(); // single heap allocation
 
 ## Q. How many stack and heaps are created for an application?
 
-- **Stack:** One stack per **thread**. Each thread gets its own private stack (default ~1 MB, configurable).
-- **Heap:** One **managed heap** per **process** (AppDomain), shared across all threads.
+**1. Stack:** One stack per **thread**. Each thread gets its own private stack (default ~1 MB, configurable).
+
+**2. Heap:** One **managed heap** per **process** (AppDomain), shared across all threads.
 
 .NET\'s managed heap is internally divided into:
-- **Small Object Heap (SOH)** — Generation 0, 1, 2 for objects < 85,000 bytes.
-- **Large Object Heap (LOH)** — objects ≥ 85,000 bytes (arrays, large strings).
-- **Pinned Object Heap (POH)** — .NET 5+ — pinned objects that must not be moved by GC.
+
+- **Small Object Heap (SOH)**: Divided into Generations 0, 1, and 2 for normal objects.
+- **Large Object Heap (LOH)**:  For objects 85,000 bytes or larger (such as huge strings or arrays) to avoid expensive memory copying.
+- **Pinned Object Heap (POH)**: For objects pinned in memory so the GC cannot move them during unmanaged interop.
+
+**Example:**
 
 ```cs
-// Each new thread = new stack
-var t1 = new Thread(() =>
-{
-    int x = 10; // on t1\'s own stack
-    Console.WriteLine($"Thread {Thread.CurrentThread.ManagedThreadId}: x={x}");
-});
+// 1. Stacks are private: Each thread gets its own local variable 'x'
+Task t1 = Task.Run(() => { int x = 10; Console.WriteLine($"T1 stack: {x}"); });
+Task t2 = Task.Run(() => { int x = 20; Console.WriteLine($"T2 stack: {x}"); });
 
-var t2 = new Thread(() =>
-{
-    int x = 20; // on t2\'s own stack — different from t1\'s x
-    Console.WriteLine($"Thread {Thread.CurrentThread.ManagedThreadId}: x={x}");
-});
-
-t1.Start(); t2.Start();
-t1.Join();  t2.Join();
-
-// Heap is shared — reference types visible across threads
-var shared = new List<int>();
-var t3 = new Thread(() => shared.Add(1)); // modifies shared heap object
-var t4 = new Thread(() => shared.Add(2)); // same heap object
-t3.Start(); t4.Start();
-t3.Join();  t4.Join();
-Console.WriteLine(shared.Count); // 2 (both threads wrote to same heap list)
-// Note: List<T> is NOT thread-safe — use ConcurrentBag or lock in production
+await Task.WhenAll(t1, t2);
 ```
+```cs
+// 2. Heap is shared: Both threads modify the exact same List on the heap
+var sharedList = new List<int>(); // Allocated once on the shared heap
+
+Task t3 = Task.Run(() => sharedList.Add(1));
+Task t4 = Task.Run(() => sharedList.Add(2));
+
+await Task.WhenAll(t3, t4);
+
+Console.WriteLine($"Shared heap count: {sharedList.Count}"); // Output: 2
+// Note: List<T> isn\'t thread-safe; use lock or ConcurrentBag in real apps
+```
+
+**Note**:
+
+In C#, each thread has its onw stack. Heap memory is managed by the .NET Garbage Collector and shared by threads. Internally, the GC can manage multiple heap segments or heaps depending on the GC mode, so there isn\'t a fixed rule of excatly one heap per application.
 
 <div align="right">
     <b><a href="#table-of-contents">↥ back to top</a></b>
@@ -9112,34 +7268,29 @@ Console.WriteLine(shared.Count); // 2 (both threads wrote to same heap list)
 
 ## Q. How are stack and heap memory deallocated?
 
-**Stack deallocation — automatic and immediate:**
+**1. Stack Deallocation: automatically removed when the method returns**
 
-Stack memory is released as soon as a method returns. The stack pointer moves back (stack "unwinds"). No GC involvement.
+When a method is called, a **stack frame** is created for that method. When the method finishes, its stack frame is popped from the stack.
 
 ```cs
-void Outer()
+void Calculate()
 {
-    Inner();
-    // After Inner() returns, all of Inner\'s stack frame is gone
-}
-
-void Inner()
-{
-    int a = 10;       // allocated on stack
-    double b = 3.14;  // allocated on stack
-} // stack frame released here — a and b are gone
+    int a = 10;
+    int b = 20;
+    int result = a + b;
+} // stack frame (a, b, result) is popped immediately here
 ```
 
-**Heap deallocation — by the Garbage Collector (GC):**
+**2. Heap Deallocation: handled by the Garbage Collector (GC)**
 
 Objects on the heap are not freed immediately. The GC traces live references and collects unreachable objects in generations (Gen 0, 1, 2).
 
 ```cs
-void CreateObject()
+void CreateEmployee()
 {
-    var obj = new byte[1000]; // allocated on heap
-    // use obj...
-} // obj reference is gone from stack — object is GC-eligible
+    Employee emp = new Employee(); // allocated on heap, 'emp' reference on stack
+    emp.Name = "Pradeep";          // use emp...
+} // 'emp' reference is popped from stack — Employee object is now GC-eligible
 // GC may collect it at any later point
 
 // Force collection (for demonstration only — avoid in production)
@@ -9147,11 +7298,14 @@ GC.Collect();
 GC.WaitForPendingFinalizers();
 ```
 
-**`IDisposable` / `using` — release unmanaged resources deterministically:**
+**`IDisposable` / `using`: release unmanaged resources deterministically:**
 
 ```cs
-using var stream = new FileStream("file.txt", FileMode.OpenOrCreate);
-// stream is disposed (file handle released) here — deterministic, not waiting for GC
+void WriteFile()
+{
+    using var stream = new FileStream("file.txt", FileMode.OpenOrCreate);
+    // use stream...
+} // stream.Dispose() runs automatically here (file handle released deterministically)
 ```
 
 | Memory | Released by | When |
@@ -9166,52 +7320,49 @@ using var stream = new FileStream("file.txt", FileMode.OpenOrCreate);
 
 ## Q. Who clears the heap memory?
 
-The **.NET Garbage Collector (GC)** is responsible for clearing heap memory. It:
+The **.NET Garbage Collector (GC)** automatically manages heap memory. When an object is no longer reachable, it becomes eligible for garbage collection, and the GC eventually reclaims that memory.
 
 1. **Traces** all live object references starting from GC roots (static fields, local variables, CPU registers, GC handles).
 2. **Marks** reachable objects as alive.
 3. **Collects** (sweeps) objects not marked — their memory is reclaimed.
 4. **Compacts** the heap to remove fragmentation (for Gen 0/1/2; LOH is not compacted by default).
 
+**Example:**
+
 ```cs
+// 1. GC Cleanup (Non-deterministic via Finalizer)
 public class Resource
 {
-    private readonly string _name;
-    public Resource(string name) => _name = name;
-
-    // Finalizer — called by GC on a separate finalizer thread
-    ~Resource() => Console.WriteLine($"GC collected: {_name}");
+    ~Resource() => Console.WriteLine("GC collected object"); // Runs when GC clears heap
 }
 
-// Demonstrate GC collection
-var r = new Resource("MyResource");
-r = null!; // remove the only reference — object becomes unreachable
-
-GC.Collect();               // request a GC (not guaranteed immediate)
-GC.WaitForPendingFinalizers(); // wait for finalizer to run
-// Output: GC collected: MyResource
-
-// For deterministic cleanup of unmanaged resources:
-public class ManagedResource : IDisposable
+void DemoGC()
 {
-    private bool _disposed;
+    var r = new Resource();
+} // 'r' goes out of scope and becomes unreachable
 
+DemoGC();
+GC.Collect();                  // Force GC for demo
+GC.WaitForPendingFinalizers(); // Output: GC collected object
+```
+```cs
+// 2. Deterministic Cleanup (IDisposable + using)
+public class FileHolder : IDisposable
+{
     public void Dispose()
     {
-        if (_disposed) return;
-        // Free unmanaged resources here (file handles, network connections, etc.)
-        Console.WriteLine("Resource disposed");
-        _disposed = true;
-        GC.SuppressFinalize(this); // tell GC not to call finalizer
+        Console.WriteLine("Unmanaged resource freed immediately");
+        GC.SuppressFinalize(this); // Skip finalizer since cleanup is already done
     }
 
-    ~ManagedResource() => Dispose(); // fallback if Dispose not called
+    ~FileHolder() => Dispose(); // Backup safety net if 'using' wasn\'t used
 }
 
-using var res = new ManagedResource(); // Dispose called at end of using block
+using var file = new FileHolder(); // Dispose() runs automatically at scope exit
 ```
 
-**GC generations:**
+**GC Generations:**
+
 - **Gen 0** — short-lived objects (most common). Collected frequently.
 - **Gen 1** — survived Gen 0. Buffer between Gen 0 and Gen 2.
 - **Gen 2** — long-lived objects. Collected infrequently (full GC).
@@ -9223,7 +7374,7 @@ using var res = new ManagedResource(); // Dispose called at end of using block
 
 ## Q. Where is structure allocated Stack or Heap?
 
-**It depends on context** — not always the stack:
+A struct is a value type, but it is not always stored on the stack. A local struct may be stored on the stack, while a struct that is part of a class or array is stored inline as part of that heap object. Boxing a struct also creates an object on the managed heap.
 
 | Where struct is used | Allocation location |
 |---------------------|---------------------|
@@ -9233,81 +7384,54 @@ using var res = new ManagedResource(); // Dispose called at end of using block
 | Boxed (cast to `object` or interface) | **Heap** |
 | Array element (`int[]`, `Point[]`) | **Heap** (arrays are reference types) |
 
-```cs
-public struct Point { public int X, Y; }
-public class Container { public Point Location; } // Point field — on heap inside Container
-
-void Demo()
-{
-    Point p1 = new Point { X = 1, Y = 2 }; // local var — STACK
-
-    var c = new Container();
-    c.Location = new Point { X = 3, Y = 4 }; // field in class — HEAP
-
-    Point[] points = [new(1, 2), new(3, 4)]; // array — HEAP (contiguous)
-
-    // Boxing — struct moved to heap
-    object boxed = p1;               // heap allocation!
-    Point unboxed = (Point)boxed;    // copy back from heap
-}
-
-// readonly record struct (C# 10) — best practice for immutable value types
-public readonly record struct Vector2D(double X, double Y)
-{
-    public double Length => Math.Sqrt(X * X + Y * Y);
-}
-
-void VectorDemo()
-{
-    Vector2D v = new(3, 4); // STACK — local variable
-    Console.WriteLine(v.Length); // 5
-}
-```
-
-**Key point:** The common saying "structs are on the stack" is an oversimplification. Structs follow the same allocation rules as their container.
-
-<div align="right">
-    <b><a href="#table-of-contents">↥ back to top</a></b>
-</div>
-
-## Q. Can structures get created on Heap?
-
-**Yes.** Structs can live on the heap in several scenarios:
-
-1. **Boxed** — cast to `object` or an interface.
-2. **Field of a class** — embedded in the class object\'s heap memory.
-3. **Element of an array** — arrays are reference types (heap).
-4. **Captured by a closure** — if a struct local variable is captured by a lambda/delegate, it may be promoted to the heap.
-5. **`async` state machine** — local struct variables in async methods are stored in the heap-allocated state machine object.
+**1. Local struct variable**
 
 ```cs
-public struct Counter { public int Value; }
-
-// 1. Boxing — struct moves to heap
-Counter c = new Counter { Value = 5 };
-object boxed = c;  // heap allocation, copy of c
-
-// 2. Class field — struct embedded in heap object
-public class Wrapper { public Counter Counter; }
-var w = new Wrapper(); // w.Counter lives on heap (inside Wrapper)
-
-// 3. Array — heap
-Counter[] arr = new Counter[3]; // 3 Counter structs, all on heap
-
-// 4. Closure capture
-int x = 10; // local int (struct) captured by lambda ’ promoted to heap
-Action inc = () => x++; // x is now on the heap inside a display class
-inc();
-Console.WriteLine(x); // 11
-
-// 5. async method — locals stored in heap state machine
-async Task AsyncDemo()
+struct Point
 {
-    Counter local = new Counter { Value = 1 }; // stored in async state machine (heap)
-    await Task.Delay(1);
-    Console.WriteLine(local.Value);
+    public int X;
+    public int Y;
+}
+
+void Test()
+{
+    Point p = new Point();
+    p.X = 10;
+    p.Y = 20;
 }
 ```
+Conceptually, **p** can typically be stored as part of the method\'s execution data, often in the **stack**.
+
+**2. Struct inside a class**
+
+```cs
+class Employee
+{
+    public Point Location;
+}
+
+Employee emp = new Employee();
+```
+Here, **Employee** is a reference-type object on the managed heap, and the **Point** struct is stored **inside that object**.
+
+**3. Struct inside an array**
+
+```cs
+Point[] points = new Point[100];
+```
+
+Arrays are refrence types. The array is on the managed heap, and the **Point** values are stored **inline within the array**.
+
+**4. Boxing a struct**
+
+A struct can also be **boxed**, which creates an object on the managed heap
+
+```cs
+int number = 100;
+
+object obj = number; // Boxing
+```
+**number** is an **int**, which is itself a struct (**System.Int32**). Boxing creates a heap object containing a copy of its value.
 
 <div align="right">
     <b><a href="#table-of-contents">↥ back to top</a></b>
@@ -9315,36 +7439,33 @@ async Task AsyncDemo()
 
 ## Q. Is there a way we can see this Heap memory?
 
-Yes — several tools and APIs expose the managed heap:
+Yes, you can inspect the managed heap directly using Visual Studio\'s built-in diagnostic tools, command-line utilities, or by checking memory addresses in C# code.
 
 **1. Via code — `GC` APIs:**
 
 ```cs
-// Total memory currently used by managed heap
-long before = GC.GetTotalMemory(forceFullCollection: false);
+// 1. Track heap growth
+long before = GC.GetTotalMemory(false);
 
-var list = new List<byte[]>();
-for (int i = 0; i < 100; i++)
-    list.Add(new byte[1024]); // allocate 100 KB
+var data = new byte[100_000]; // Allocate ~100 KB on the heap
 
-long after = GC.GetTotalMemory(forceFullCollection: false);
+long after = GC.GetTotalMemory(false);
 Console.WriteLine($"Heap grew by: {(after - before) / 1024} KB");
 
-// GC memory info (.NET 5+)
-GCMemoryInfo info = GC.GetGCMemoryInfo();
-Console.WriteLine($"Heap size: {info.HeapSizeBytes / 1_048_576:F1} MB");
-Console.WriteLine($"Committed: {info.TotalCommittedBytes / 1_048_576:F1} MB");
-Console.WriteLine($"Gen0 size: {info.GenerationInfo[0].SizeAfterBytes} bytes");
-Console.WriteLine($"Gen2 size: {info.GenerationInfo[2].SizeAfterBytes} bytes");
+// 2. Check overall heap stats (.NET 5+)
+var info = GC.GetGCMemoryInfo();
+Console.WriteLine($"Total Heap Size: {info.HeapSizeBytes / 1024 / 1024} MB");
 
-// Generation of a specific object
+// 3. Track an object\'s GC generation
 var obj = new object();
-Console.WriteLine($"obj is in Gen{GC.GetGeneration(obj)}"); // 0 (just allocated)
-GC.Collect();
-Console.WriteLine($"obj is in Gen{GC.GetGeneration(obj)}"); // 1 (survived collection)
+Console.WriteLine($"Before GC: Gen {GC.GetGeneration(obj)}"); // Gen 0
+
+GC.Collect(); // Force garbage collection
+Console.WriteLine($"After GC:  Gen {GC.GetGeneration(obj)}"); // Gen 1
 ```
 
 **2. External tools:**
+
 - **dotMemory** (JetBrains) — heap snapshots, object retention paths.
 - **Visual Studio Diagnostic Tools** — heap allocation timeline, snapshot comparison.
 - **PerfView** — GC events, allocation stacks.
@@ -9361,142 +7482,39 @@ dotnet-gcdump collect -p <pid>
     <b><a href="#table-of-contents">↥ back to top</a></b>
 </div>
 
-## Q. Explain stack and Heap?
-
-**Stack** is a **LIFO (Last-In, First-Out)** memory region used for method call frames and local variables. Each thread has its own stack. Memory is allocated and deallocated automatically and instantly as methods are called and return.
-
-**Heap** is a **large, shared memory region** managed by the .NET GC. Reference type objects are allocated here. The GC periodically reclaims memory from unreachable objects.
-
-```
- Stack (per thread)                  Heap (shared, GC managed)
- —————————————————————————         —————————————————————————
-  Main() frame                      ————————————————————— 
-    args reference —————————————–   string[] args        
-    person ref —————————————————–  ————————————————————— 
- —————————————————————————          ————————————————————— 
-  CreatePerson() frame               Person object        
-    name = "Pradeep"                  Name: "Pradeep"     
-    age  = 30                         Age:  30            
-    p ref ——————————————————————–  ————————————————————— 
- —————————————————————————         —————————————————————————
-```
-
-```cs
-class Person { public string Name { get; } = ""; public int Age; }
-
-void Demo()
-{
-    int age = 30;                  // value type ’ stack
-    string name = "Pradeep";      // reference ’ stack, content ’ heap
-    Person p = new Person();       // reference ’ stack, object ’ heap
-
-    Console.WriteLine(GC.GetGeneration(p)); // 0 — just allocated
-} // stack frame released; p reference gone; Person object GC-eligible
-```
-
-**Summary:**
-
-| Stack | Heap |
-|-------|------|
-| Fast, automatic, LIFO | Slower, GC-managed |
-| Value types + references | Reference type objects |
-| Per-thread | Shared across threads |
-| Limited size (~1 MB) | Large (GB range) |
-| No fragmentation | Can fragment (GC compacts) |
-
-<div align="right">
-    <b><a href="#table-of-contents">↥ back to top</a></b>
-</div>
-
 ## Q. Where are stack and heap stored?
 
-Both stack and heap are stored in **RAM (physical and virtual memory)**, managed by the OS and the .NET runtime:
+Both the stack and the managed heap are stored in your application\'s RAM (virtual memory), specifically inside the private memory space allocated to your process by the operating system. They are not separate physical hardware chips—they are simply different regions of the same RAM that the .NET Common Language Runtime (CLR) organizes and manages in different ways.
 
-- **Stack** — each thread\'s stack is allocated as a contiguous block of virtual memory by the OS when the thread is created. The CPU\'s stack pointer register (`RSP` on x64) tracks the current top.
-- **Managed heap** — the .NET runtime requests virtual memory pages from the OS via VirtualAlloc (Windows) or mmap (Linux/macOS). The GC manages segments within this virtual memory.
+- **Stack (Per-Thread)** — each thread\'s stack is allocated as a contiguous block of virtual memory by the OS when the thread is created. The CPU\'s stack pointer register (`RSP` on x64) tracks the current top.
 
-```cs
-// You can observe memory allocations via the Environment class
-Console.WriteLine($"64-bit process: {Environment.Is64BitProcess}");
+- **Managed Heap (Shared)** — the .NET runtime requests virtual memory pages from the OS via VirtualAlloc (Windows) or mmap (Linux/macOS). The GC manages segments within this virtual memory.
 
-// Working set and virtual memory
-using var proc = System.Diagnostics.Process.GetCurrentProcess();
-Console.WriteLine($"Working set:   {proc.WorkingSet64 / 1_048_576} MB");
-Console.WriteLine($"Virtual memory:{proc.VirtualMemorySize64 / 1_048_576} MB");
-Console.WriteLine($"Private memory:{proc.PrivateMemorySize64 / 1_048_576} MB");
-
-// Heap info via GC
-GCMemoryInfo info = GC.GetGCMemoryInfo();
-Console.WriteLine($"Total heap committed: {info.TotalCommittedBytes / 1_048_576} MB");
-```
-
-**Conceptually:**
-```
-Physical RAM
-   OS kernel code + data
-   Thread 1 stack (virtual address range, ~1 MB reserved)
-   Thread 2 stack (separate range)
-   Managed heap segments (GC-managed, can grow)
-        Gen 0 segment
-        Gen 1 segment
-        Gen 2 segment
-        LOH segment
-   Native heaps (unmanaged, DLL code, etc.)
-```
-
-<div align="right">
-    <b><a href="#table-of-contents">↥ back to top</a></b>
-</div>
-
-## Q. What goes on stack and what goes on heap?
-
-**Stack:**
-- Local value type variables (`int`, `double`, `bool`, `char`, `struct`, `enum`)
-- Method parameters (value types passed by value)
-- References (pointers) to heap objects
-- Return addresses for method calls
-
-**Heap:**
-- All reference type objects (`class`, `string`, `array`, `delegate`, `interface` instances)
-- Static fields (stored in a special "high-frequency heap" / static area)
-- Boxed value types
-- Large objects (≥ 85,000 bytes go to LOH)
+**Example: Viewing Process Memory in C#**
 
 ```cs
-public struct Point { public int X, Y; }   // value type
-public class Circle { public double R; }   // reference type
+using System.Diagnostics;
 
-void Example()
-{
-    //  STACK ————————————————————————————————————————
-    int age     = 30;          // int ’ stack
-    bool active = true;        // bool ’ stack
-    Point pt    = new(3, 4);   // struct ’ stack (inline)
-    Circle c    = new() { R = 5 }; // c (reference) ’ stack; object ’ heap
+// 1. Check total RAM used by this application
+using var proc = Process.GetCurrentProcess();
+Console.WriteLine($"App RAM Usage (Working Set): {proc.WorkingSet64 / 1024 / 1024} MB");
 
-    //  HEAP —————————————————————————————————————————
-    // new Circle() object is on heap, 'c' on stack points to it
-    var list = new List<int>(); // List object on heap; 'list' ref on stack
-    list.Add(42);               // int 42 stored inside the List\'s backing array (heap)
-
-    // Boxing — value type moved to heap
-    object boxed = age;         // new heap allocation; 'boxed' ref on stack
-
-    // Array — always heap (array is a reference type)
-    int[] arr = [1, 2, 3];      // array object on heap; 'arr' ref on stack
-}
+// 2. Check memory managed specifically by the .NET GC
+var info = GC.GetGCMemoryInfo();
+Console.WriteLine($"Managed Heap Size: {info.HeapSizeBytes / 1024 / 1024} MB");
 ```
 
-**Rule of thumb:**
+**Memory Layout Overview:**
 
-| Category | Where |
-|----------|-------|
-| `int`, `double`, `bool`, `char`, `decimal` | Stack (as locals) |
-| `struct` | Stack (as locals) |
-| `class` instance | Heap |
-| `string` content | Heap |
-| `array` | Heap |
-| Reference variable | Stack |
+```
+Process Memory (RAM)
+├── Thread 1 Stack (~1 MB)
+├── Thread 2 Stack (~1 MB)
+├── Managed Heap (GC-managed)
+│   ├── Gen 0 / Gen 1 / Gen 2
+│   └── Large Object Heap (LOH)
+└── Native Memory (Runtime, DLLs, unmanaged code)
+```
 
 <div align="right">
     <b><a href="#table-of-contents">↥ back to top</a></b>
@@ -9504,7 +7522,9 @@ void Example()
 
 ## Q. How is the stack memory address arranged?
 
-The stack grows **downward** in memory on x86/x64 architectures. When a new method frame is pushed, the stack pointer (RSP) is **decremented** (moves toward lower addresses). When the method returns, RSP is **incremented** back (moves toward higher addresses).
+Each .NET thread has its own stack in virtual memory. On common platforms, the stack grows from higher addresses toward lower addresses. Method calls create stack frames, and when methods return those frames are released. The exact layout is controlled by the JIT complier, runtime, CPU architecture, and operating system, so C# programs should not rely on specific stack addresses.
+
+**Conceptual Example**
 
 ```
 High addresses
@@ -9539,7 +7559,8 @@ void OuterMethod() => InnerMethod();
 OuterMethod();
 ```
 
-**Key points:**
+**Notes:**
+
 - Stack memory is **contiguous** — excellent CPU cache behavior.
 - **Stack overflow** occurs when too many frames are pushed (e.g., infinite recursion) and RSP goes past the stack\'s reserved limit.
 - Each thread\'s stack is independent — different threads have stacks at different address ranges.
@@ -9548,197 +7569,72 @@ OuterMethod();
     <b><a href="#table-of-contents">↥ back to top</a></b>
 </div>
 
-## Q. How is stack memory deallocated LIFO or FIFO?
-
-**LIFO (Last-In, First-Out).** Stack memory deallocation is strictly LIFO — the most recently pushed frame is always released first (when its method returns).
-
-```cs
-void A()
-{
-    int x = 1; // pushed when A() called
-    Console.WriteLine("A: entered");
-    B();       // B\'s frame pushed ON TOP of A\'s frame
-    Console.WriteLine("A: B returned"); // A\'s frame still alive
-} // A\'s frame popped — x released
-
-void B()
-{
-    int y = 2; // pushed when B() called
-    Console.WriteLine("B: entered");
-    C();       // C\'s frame pushed on top
-    Console.WriteLine("B: C returned");
-} // B\'s frame popped — y released
-
-void C()
-{
-    int z = 3; // pushed last
-    Console.WriteLine("C: entered");
-} // C\'s frame popped FIRST — z released first (LIFO)
-
-A();
-// Output:
-// A: entered
-// B: entered
-// C: entered    C allocated last
-// B: C returned
-// A: B returned
-// Stack release order: C first, then B, then A (LIFO)
-```
-
-**Why LIFO works:** Methods call each other in a nested (tree) structure. A callee always returns before its caller — so the callee\'s frame is always on top and is always freed first. This makes a simple stack pointer increment sufficient for deallocation — no GC, no scanning, no bookkeeping.
-
-<div align="right">
-    <b><a href="#table-of-contents">↥ back to top</a></b>
-</div>
-
-## Q. How do you choose between `List<T>` and `ArrayList` in C#?
-
-**Always choose `List<T>` in new code.** `ArrayList` is a legacy type that predates generics and should not be used in modern .NET.
-
-| Decision factor | `ArrayList` | `List<T>` |
-|----------------|------------|-----------|
-| Type safety |  Stores `object` — runtime cast errors | … Compile-time type checking |
-| Performance (value types) |  Boxing/unboxing on every operation | … No boxing — direct storage |
-| IntelliSense / tooling |  All methods return `object` | … Full typed IntelliSense |
-| LINQ | Requires cast | … Native LINQ support |
-| Recommended | Legacy code only | … Always |
-
-```cs
-//  ArrayList — avoid in new code
-var al = new System.Collections.ArrayList();
-al.Add(42);       // boxing int ’ object
-al.Add("mixed");  // no compile error — mixed types allowed
-int n = (int)al[0]; // unboxing, runtime error if wrong type
-
-// … List<T> — always prefer
-var list = new List<int> { 1, 2, 3 };
-list.Add(4);         // no boxing
-list.Add(5);
-Console.WriteLine(list.Count); // 5
-
-// List<T> with LINQ
-var evens = list.Where(x => x % 2 == 0).ToList();
-Console.WriteLine(string.Join(",", evens)); // 2,4
-
-// List<T> capacity pre-allocation for performance
-var large = new List<int>(capacity: 1_000_000);
-for (int i = 0; i < 1_000_000; i++)
-    large.Add(i); // no re-allocation needed — capacity was pre-set
-```
-
-<div align="right">
-    <b><a href="#table-of-contents">↥ back to top</a></b>
-</div>
-
 ## Q. How do you iterate over a collection in C#?
 
-```cs
-var numbers = new List<int> { 1, 2, 3, 4, 5 };
+In C#, the most common and idiomatic way to iterate over a collection is using a `foreach` loop, though you can also use `for` loops, LINQ, or `Span<T>` depending on whether you need index access or maximum performance.
 
-// 1. foreach — simplest, works on any IEnumerable<T>
-foreach (int n in numbers)
-    Console.Write($"{n} "); // 1 2 3 4 5
+**1. `foreach` Loop**
 
-// 2. for loop — when you need the index
-for (int i = 0; i < numbers.Count; i++)
-    Console.Write($"[{i}]={numbers[i]} ");
+Use `foreach` whenever you simply want to read every item in any collection (`List<T>`, arrays, `Dictionary<K,V>`, `HashSet<T>`, or `IEnumerable<T>`). It is clean, readable, and prevents off-by-one index errors.
 
-// 3. LINQ — declarative, composable
-numbers.ForEach(Console.WriteLine);    // List<T>.ForEach
-var doubled = numbers.Select(n => n * 2).ToList();
+```csharp
+var fruits = new List<string> { "Apple", "Banana", "Cherry" };
 
-// 4. while with enumerator — manual control
-using var enumerator = numbers.GetEnumerator();
-while (enumerator.MoveNext())
-    Console.Write($"{enumerator.Current} ");
-
-// 5. Span<T> / ReadOnlySpan<T> — zero-allocation iteration (C# 7.2+)
-int[] arr = [10, 20, 30, 40];
-ReadOnlySpan<int> span = arr;
-foreach (ref readonly int item in span)
-    Console.Write($"{item} ");
-
-// 6. Dictionary iteration
-var dict = new Dictionary<string, int> { ["a"] = 1, ["b"] = 2 };
-foreach (var (key, value) in dict) // deconstruction (C# 7+)
-    Console.WriteLine($"{key}={value}");
-
-// 7. Parallel iteration (CPU-bound work)
-Parallel.ForEach(numbers, n => Console.Write($"{n * n} ")); // order not guaranteed
-
-// 8. Async iteration — IAsyncEnumerable<T> (C# 8+)
-async IAsyncEnumerable<int> GetAsync()
+foreach (var fruit in fruits)
 {
-    foreach (var n in numbers)
-    {
-        await Task.Delay(1);
-        yield return n;
-    }
-}
-
-await foreach (int n in GetAsync())
-    Console.Write($"{n} ");
-```
-
-<div align="right">
-    <b><a href="#table-of-contents">↥ back to top</a></b>
-</div>
-
-## Q. What is the difference between `IEnumerable` and `ICollection` in C#?
-
-`ICollection<T>` extends `IEnumerable<T>` by adding **size awareness** and **modification** capabilities.
-
-| Member | `IEnumerable<T>` | `ICollection<T>` |
-|--------|-----------------|-----------------|
-| `GetEnumerator()` | … | … (inherited) |
-| `Count` |  | … |
-| `IsReadOnly` |  | … |
-| `Add(T)` |  | … |
-| `Remove(T)` |  | … |
-| `Contains(T)` |  | … |
-| `Clear()` |  | … |
-| `CopyTo(T[], int)` |  | … |
-
-```cs
-// IEnumerable<T> — iterate only
-IEnumerable<int> seq = [1, 2, 3, 4, 5];
-foreach (var n in seq) Console.Write($"{n} ");
-// seq.Count(); // works via LINQ extension, but O(n)
-// seq.Add(6);  //  no Add on IEnumerable
-
-// ICollection<T> — add, remove, count
-ICollection<string> col = new List<string> { "Alice", "Bob" };
-col.Add("Carol");
-col.Remove("Bob");
-Console.WriteLine(col.Count);          // 2
-Console.WriteLine(col.Contains("Alice")); // True
-
-// Implementing ICollection<T>
-public class FixedSizeCollection<T> : ICollection<T>
-{
-    private readonly List<T> _inner = [];
-    private readonly int _maxSize;
-
-    public FixedSizeCollection(int maxSize) => _maxSize = maxSize;
-
-    public int Count => _inner.Count;
-    public bool IsReadOnly => false;
-
-    public void Add(T item)
-    {
-        if (_inner.Count >= _maxSize)
-            throw new InvalidOperationException("Collection is full");
-        _inner.Add(item);
-    }
-
-    public bool Remove(T item)      => _inner.Remove(item);
-    public bool Contains(T item)    => _inner.Contains(item);
-    public void Clear()             => _inner.Clear();
-    public void CopyTo(T[] arr, int i) => _inner.CopyTo(arr, i);
-    public IEnumerator<T> GetEnumerator() => _inner.GetEnumerator();
-    System.Collections.IEnumerator System.Collections.IEnumerable.GetEnumerator() => GetEnumerator();
+    Console.WriteLine(fruit);
 }
 ```
+
+> **Note:** You cannot add or remove items from the collection inside a `foreach` loop, or C# will throw an `InvalidOperationException`.
+
+**2. `for` Loop**
+
+Use a standard `for` loop on indexable collections (like arrays or `List<T>`) when you need the element\'s position, want to iterate backward, or need to modify elements in place.
+
+```csharp
+for (int i = 0; i < fruits.Count; i++)
+{
+    Console.WriteLine($"{i}: {fruits[i]}");
+}
+```
+
+**3. `List<T>.ForEach()` or LINQ (Concise / Functional Style)**
+
+If you are already working with a `List<T>`, it has a built-in `.ForEach()` method. For filtering or transforming items while iterating, use LINQ (`System.Linq`).
+
+```csharp
+// Built-in List<T>.ForEach
+fruits.ForEach(fruit => Console.WriteLine(fruit));
+
+// LINQ (filter + iterate)
+foreach (var fruit in fruits.Where(f => f.StartsWith("A")))
+{
+    Console.WriteLine(fruit);
+}
+```
+
+**4. `CollectionsMarshal.AsSpan` (High-Performance / Zero-Allocation)**
+
+If you are iterating over a large `List<T>` in a performance-critical path, you can convert it to a `Span<T>` to avoid enumerator overhead and bounds checking.
+
+```csharp
+using System.Runtime.InteropServices;
+
+foreach (ref var fruit in CollectionsMarshal.AsSpan(fruits))
+{
+    Console.WriteLine(fruit);
+}
+```
+
+**Quick Comparison**
+
+| Approach | Best Used When... | Works On |
+| :--- | :--- | :--- |
+| **`foreach`** | Reading items sequentially (default choice) | Any `IEnumerable<T>` |
+| **`for`** | You need the index (`i`), reverse order, or in-place updates | Arrays, `List<T>`, `Span<T>` |
+| **`List.ForEach`** | Running a quick one-liner action on a list | `List<T>` only |
+| **`Span<T>`** | Maximum speed in tight loops | Arrays, `List<T>` (via `CollectionsMarshal`) |
 
 <div align="right">
     <b><a href="#table-of-contents">↥ back to top</a></b>
@@ -9746,58 +7642,74 @@ public class FixedSizeCollection<T> : ICollection<T>
 
 ## Q. How do you sort a collection in C#?
 
-```cs
-// 1. List<T>.Sort() — in-place, uses default comparer
-var numbers = new List<int> { 5, 3, 1, 4, 2 };
-numbers.Sort();
-Console.WriteLine(string.Join(",", numbers)); // 1,2,3,4,5
+In C#, collection can be sorted using methods such as List<T>.Sort() or LINQ methods such as OrderBy(), OrderByDescending(), ThenBy(), and ThenByDecending().Sort() modifies the original List<T>, while LINQ ordering returns a new ordered sequence without modifying the original collection.
 
-// 2. List<T>.Sort() with custom comparer — descending
-numbers.Sort((a, b) => b.CompareTo(a));
-Console.WriteLine(string.Join(",", numbers)); // 5,4,3,2,1
+**1. LINQ `OrderBy` & `Order`**
 
-// 3. Array.Sort()
-int[] arr = [5, 3, 1, 4, 2];
-Array.Sort(arr);
-Console.WriteLine(string.Join(",", arr)); // 1,2,3,4,5
+Use LINQ (`System.Linq`) when you want to keep your original collection untouched or when sorting any `IEnumerable<T>` (such as a `HashSet<T>`, `Dictionary`, or query result).
 
-// 4. LINQ OrderBy / OrderByDescending — returns new sequence (non-destructive)
-var names = new List<string> { "Charlie", "Alice", "Bob" };
-var sorted = names.OrderBy(n => n).ToList();
-var desc   = names.OrderByDescending(n => n).ToList();
-Console.WriteLine(string.Join(",", sorted)); // Alice,Bob,Charlie
-Console.WriteLine(string.Join(",", desc));   // Charlie,Bob,Alice
+```csharp
+var numbers = new List<int> { 5, 1, 4, 2, 3 };
 
-// 5. Sort complex objects
-record Product(string Name, decimal Price);
+// Ascending (.NET 7+ shorthand)
+var ascending = numbers.Order().ToList(); // [1, 2, 3, 4, 5]
 
-var products = new List<Product>
-{
-    new("Laptop", 999m),
-    new("Mouse", 25m),
-    new("Monitor", 400m),
-};
+// Descending (.NET 7+ shorthand)
+var descending = numbers.OrderDescending().ToList(); // [5, 4, 3, 2, 1]
 
-// By single property
-var byPrice = products.OrderBy(p => p.Price).ToList();
-
-// By multiple properties
-var sorted2 = products
-    .OrderBy(p => p.Name.Length) // primary
-    .ThenBy(p => p.Price)        // secondary
+// Sorting custom objects by multiple properties
+var sortedPeople = people
+    .OrderBy(p => p.LastName)
+    .ThenByDescending(p => p.Age)
     .ToList();
-
-foreach (var p in byPrice)
-    Console.WriteLine($"{p.Name}: {p.Price:C}");
-
-// 6. IComparer<T> — reusable custom sort logic
-var byNameDesc = new List<string> { "Charlie", "Alice", "Bob" };
-byNameDesc.Sort(StringComparer.OrdinalIgnoreCase); // case-insensitive ascending
-
-// 7. CollectionsMarshal / Span sort (.NET 5+) — zero-allocation in-place
-var span = System.Runtime.InteropServices.CollectionsMarshal.AsSpan(numbers);
-span.Sort(); // sorts the List\'s backing array directly
 ```
+
+> **Note:** If you are on .NET 6 or older, use `numbers.OrderBy(x => x)` instead of `numbers.Order()`.
+
+**2. In-Place `.Sort()`**
+
+Use `.Sort()` on a `List<T>` or `Array.Sort()` on an array when you want maximum performance and don\'t need to preserve the original order.
+
+```csharp
+var fruits = new List<string> { "Banana", "Apple", "Cherry" };
+
+// 1. Default alphabetical sort (modifies 'fruits' directly)
+fruits.Sort(); // ["Apple", "Banana", "Cherry"]
+
+// 2. Custom comparison (e.g., sort by string length)
+fruits.Sort((a, b) => a.Length.CompareTo(b.Length));
+```
+
+For arrays, use the static `Array.Sort(myArray)` method in the exact same way.
+
+**3. Custom Default Sorting (`IComparable<T>`)**
+
+If you have a custom class or struct that you frequently sort, implement `IComparable<T>` so `.Sort()` and `.Order()` know how to compare two instances automatically.
+
+```csharp
+public class Product : IComparable<Product>
+{
+    public string Name { get; set; }
+    public decimal Price { get; set; }
+
+    public int CompareTo(Product? other)
+    {
+        if (other is null) return 1;
+        return Price.CompareTo(other.Price); // Default sort by Price
+    }
+}
+
+// Now works automatically:
+products.Sort();
+```
+
+## Quick Comparison
+
+| Method | Modifies Original? | Memory Allocation | Works On |
+| :--- | :--- | :--- | :--- |
+| **`Order()` / `OrderBy()`** | No (returns new sequence) | Allocates new buffers | Any `IEnumerable<T>` |
+| **`List<T>.Sort()`** | **Yes** (in-place) | Zero extra allocation | `List<T>` only |
+| **`Array.Sort()`** | **Yes** (in-place) | Zero extra allocation | Arrays (`T[]`) & `Span<T>` |
 
 <div align="right">
     <b><a href="#table-of-contents">↥ back to top</a></b>
@@ -9805,49 +7717,60 @@ span.Sort(); // sorts the List\'s backing array directly
 
 ## Q. How do you remove duplicates from a collection in C#?
 
-```cs
-var withDups = new List<int> { 1, 2, 2, 3, 3, 3, 4, 4, 5 };
+In C#, the easiest and cleanest way to remove duplicates is using **LINQ\'s `.Distinct()` or `.DistinctBy()`**, while **`HashSet<T>`** is the best choice when you need maximum speed or want to prevent duplicates from ever being added.
 
-// 1. HashSet<T> — fastest, loses order
-var unique1 = new HashSet<int>(withDups);
-Console.WriteLine(string.Join(",", unique1)); // 1,2,3,4,5 (order may vary)
+**1. LINQ `.Distinct()` (Easiest & Preserves Order)**
 
-// 2. LINQ Distinct() — preserves first occurrence order
-var unique2 = withDups.Distinct().ToList();
-Console.WriteLine(string.Join(",", unique2)); // 1,2,3,4,5 (ordered)
+Use `.Distinct()` (`System.Linq`) on any collection of primitive types (`int`, `string`), `record` types, or classes that override `Equals` and `GetHashCode`. It returns a new sequence without modifying the original collection.
 
-// 3. LINQ DistinctBy (C# 6 / .NET 6+) — by property
-record Product(string Name, decimal Price);
+```csharp
+var numbers = new List<int> { 1, 2, 2, 3, 4, 4, 5 };
 
-var products = new List<Product>
+var uniqueNumbers = numbers.Distinct().ToList(); // [1, 2, 3, 4, 5]
+
+// Case-insensitive string deduplication
+var words = new List<string> { "Apple", "apple", "Banana" };
+var uniqueWords = words.Distinct(StringComparer.OrdinalIgnoreCase).ToList(); // ["Apple", "Banana"]
+```
+
+**2. LINQ `.DistinctBy()` (Best for Custom Objects — .NET 6+)**
+
+When deduplicating a collection of custom objects based on a specific property (like an `Id` or `Email`), use `.DistinctBy()`. It keeps the first occurrence it encounters.
+
+```csharp
+var users = new List<User>
 {
-    new("Laptop",  999m),
-    new("Mouse",   25m),
-    new("Laptop",  899m), // duplicate name
-    new("Monitor", 400m),
+    new User(1, "Alice"),
+    new User(1, "Alice Duplicate"),
+    new User(2, "Bob")
 };
 
-var distinctByName = products.DistinctBy(p => p.Name).ToList();
-foreach (var p in distinctByName)
-    Console.WriteLine($"{p.Name}: {p.Price:C}");
-// Laptop: £999.00, Mouse: £25.00, Monitor: £400.00
-
-// 4. GroupBy — group then take first (more control)
-var deduplicated = products
-    .GroupBy(p => p.Name)
-    .Select(g => g.OrderBy(p => p.Price).First()) // take cheapest per name
-    .ToList();
-
-// 5. ToHashSet() extension — convenient
-var strings = new[] { "apple", "banana", "apple", "cherry", "banana" };
-var uniqueStrings = strings.ToHashSet();
-Console.WriteLine(string.Join(",", uniqueStrings)); // apple,banana,cherry
-
-// 6. Custom equality — using IEqualityComparer
-var uniqueIgnoreCase = strings
-    .Distinct(StringComparer.OrdinalIgnoreCase)
-    .ToList();
+var uniqueUsers = users.DistinctBy(u => u.Id).ToList(); // Keeps User 1 ("Alice") and User 2 ("Bob")
 ```
+
+**3. `HashSet<T>` (Fastest / Best for Large Collections)**
+
+A `HashSet<T>` automatically enforces uniqueness with $O(1)$ lookup speed. Convert your collection to a `HashSet<T>` if order does not matter, or use it to filter a `List<T>` in place.
+
+```csharp
+var items = new List<string> { "A", "B", "A", "C" };
+
+// Option A: Convert directly to a HashSet
+var uniqueSet = new HashSet<string>(items); // { "A", "B", "C" }
+
+// Option B: Remove duplicates in-place on an existing List<T>
+var seen = new HashSet<string>();
+items.RemoveAll(item => !seen.Add(item)); // 'items' is now ["A", "B", "C"]
+```
+
+**Quick Comparison**
+
+| Approach | Preserves Order? | Modifies Original? | Best Used When... |
+| :--- | :--- | :--- | :--- |
+| **`.Distinct()`** | **Yes** | No | Deduplicating primitives, strings, or `record`s |
+| **`.DistinctBy()`** | **Yes** | No | Deduplicating objects by a specific property (.NET 6+) |
+| **`new HashSet<T>()`** | No (not guaranteed) | No | Maximum speed or fast `.Contains()` lookups later |
+| **`List.RemoveAll()` + `HashSet`** | **Yes** | **Yes** (in-place) | Mutating an existing `List<T>` without allocating a new list |
 
 <div align="right">
     <b><a href="#table-of-contents">↥ back to top</a></b>
@@ -9855,53 +7778,52 @@ var uniqueIgnoreCase = strings
 
 ## Q. What is the difference between `Queue` and `Stack` in C#?
 
-| Feature | `Queue<T>` | `Stack<T>` |
-|---------|-----------|-----------|
-| Order | **FIFO** — First In, First Out | **LIFO** — Last In, First Out |
-| Add | `Enqueue(item)` | `Push(item)` |
-| Remove | `Dequeue()` | `Pop()` |
-| Peek (no remove) | `Peek()` | `Peek()` |
-| Non-removing try | `TryDequeue(out T)` | `TryPop(out T)` |
-| Use case | Task queues, BFS, print spoolers | Undo/redo, call stack simulation, DFS |
+In C#, the core difference between a `Queue<T>` and a `Stack<T>` is the order in which elements are removed: **`Queue<T>` uses FIFO (First-In, First-Out)**, while **`Stack<T>` uses LIFO (Last-In, First-Out)**.
 
-```cs
-// Queue<T> — FIFO
+**Key Differences** 
+
+| Feature | `Queue<T>` | `Stack<T>` |
+| :--- | :--- | :--- |
+| **Ordering Principle** | **FIFO** (First-In, First-Out) | **LIFO** (Last-In, First-Out) |
+| **Add Element** | `Enqueue(item)` (adds to the back) | `Push(item)` (adds to the top) |
+| **Remove & Return** | `Dequeue()` (removes from the front) | `Pop()` (removes from the top) |
+| **Inspect Next Item** | `Peek()` / `TryPeek()` (looks at front) | `Peek()` / `TryPeek()` (looks at top) |
+| **Safe Removal** | `TryDequeue(out item)` | `TryPop(out item)` |
+| **Common Use Cases** | Task scheduling, print jobs, message queues, BFS | Undo/redo history, browser back button, DFS, recursion |
+
+**1. `Queue<T>` Example (First-In, First-Out)**
+
+Items are processed in the exact order they arrived.
+
+```csharp
 var queue = new Queue<string>();
 queue.Enqueue("First");
 queue.Enqueue("Second");
 queue.Enqueue("Third");
 
-Console.WriteLine(queue.Dequeue()); // First   oldest item out
-Console.WriteLine(queue.Peek());    // Second  next without removing
-Console.WriteLine(queue.Count);     // 2
+Console.WriteLine(queue.Dequeue()); // Output: "First" (oldest item)
+Console.WriteLine(queue.Peek());    // Output: "Second" (next in line, not removed)
+```
 
-// Practical: task processing queue
-var taskQueue = new Queue<Func<Task>>();
-taskQueue.Enqueue(() => Task.Run(() => Console.WriteLine("Task A")));
-taskQueue.Enqueue(() => Task.Run(() => Console.WriteLine("Task B")));
+**2. `Stack<T>` Example (Last-In, First-Out)**
 
-while (taskQueue.TryDequeue(out var task))
-    await task();
+The most recently added item is always processed first.
 
-// Stack<T> — LIFO
+```csharp
 var stack = new Stack<string>();
 stack.Push("First");
 stack.Push("Second");
 stack.Push("Third");
 
-Console.WriteLine(stack.Pop());  // Third   most recent item out
-Console.WriteLine(stack.Peek()); // Second  next without removing
-Console.WriteLine(stack.Count);  // 2
-
-// Practical: undo history
-var undoStack = new Stack<string>();
-undoStack.Push("Type 'Hello'");
-undoStack.Push("Type ' World'");
-undoStack.Push("Delete 'World'");
-
-Console.WriteLine($"Undo: {undoStack.Pop()}"); // Undo: Delete 'World'
-Console.WriteLine($"Undo: {undoStack.Pop()}"); // Undo: Type ' World'
+Console.WriteLine(stack.Pop());  // Output: "Third" (newest item)
+Console.WriteLine(stack.Peek()); // Output: "Second" (new top item, not removed)
 ```
+
+**Notes**
+
+* **Empty Collection Exceptions:** Calling `Dequeue()`, `Pop()`, or `Peek()` on an empty collection throws an `InvalidOperationException`. Use `TryDequeue`, `TryPop`, or `TryPeek` to avoid exceptions when a collection might be empty.
+* **Thread Safety:** Standard `Queue<T>` and `Stack<T>` (in `System.Collections.Generic`) are not thread-safe. For multi-threaded scenarios, use `ConcurrentQueue<T>` and `ConcurrentStack<T>` from `System.Collections.Concurrent`.
+* **Performance:** Both collections are backed by an internal dynamic array, giving `Enqueue`, `Dequeue`, `Push`, and `Pop` **O(1)** amortized time complexity.
 
 <div align="right">
     <b><a href="#table-of-contents">↥ back to top</a></b>
@@ -9909,97 +7831,84 @@ Console.WriteLine($"Undo: {undoStack.Pop()}"); // Undo: Type ' World'
 
 ## Q. How do you convert an array to a collection in C#?
 
-```cs
-int[] arr = [1, 2, 3, 4, 5];
+In C#, you can convert an array (`T[]`) into a collection using **collection constructors**, **LINQ extension methods**, or **C# 12 collection expressions (`[.. array]`)**, depending on which target collection type you need.
 
-// 1. To List<T>
-var list = arr.ToList();             // LINQ extension — O(n) copy
-var list2 = new List<int>(arr);      // constructor overload
-Console.WriteLine(list.GetType().Name); // List`1
+**1. Convert to `List<T>` (Most Common)**
 
-// 2. To HashSet<T> — deduplicate while converting
-var set = arr.ToHashSet();
-int[] withDups = [1, 2, 2, 3, 3];
-var uniqueSet = withDups.ToHashSet(); // { 1, 2, 3 }
+You can pass the array directly into the `List<T>` constructor, use LINQ\'s `.ToList()`, or use a C# 12 spread expression.
 
-// 3. To Queue<T>
-var queue = new Queue<int>(arr);     // FIFO order preserved
+```csharp
+string[] fruitsArray = { "Apple", "Banana", "Cherry" };
 
-// 4. To Stack<T>
-var stack = new Stack<int>(arr);     // note: iteration order is reversed
+// Option A: Constructor (Fastest — allocates exact capacity immediately)
+List<string> list1 = new List<string>(fruitsArray);
 
-// 5. To Dictionary<K,V>
-string[] words = ["apple", "banana", "cherry"];
-var wordDict = words.ToDictionary(w => w, w => w.Length);
-// { "apple": 5, "banana": 6, "cherry": 6 }
+// Option B: LINQ extension method
+List<string> list2 = fruitsArray.ToList();
 
-// 6. To ImmutableList<T>
-using System.Collections.Immutable;
-var immutable = arr.ToImmutableList();
-var added = immutable.Add(6); // returns new list; original unchanged
-
-// 7. To Span<T> / Memory<T> — zero-copy (for performance-sensitive code)
-Span<int> span     = arr.AsSpan();
-Memory<int> memory = arr.AsMemory();
-span[0] = 99; // modifies the original array
-
-// 8. Collection expressions (C# 12) — spread operator
-List<int> merged = [.. arr, 6, 7, 8]; // spread arr + append literals
-
-// 9. As IEnumerable<T> — no copy (already implements it)
-IEnumerable<int> enumerable = arr;
-foreach (var n in enumerable) Console.Write($"{n} ");
+// Option C: C# 12 Collection Expression (Modern & concise)
+List<string> list3 = [.. fruitsArray];
 ```
 
-<div align="right">
-    <b><a href="#table-of-contents">↥ back to top</a></b>
-</div>
+**2. Convert to `HashSet<T>` (For Unique Elements)**
 
-## Q. What are the thread-safe collection classes available in C#?
+Pass the array to the `HashSet<T>` constructor or call `.ToHashSet()` to automatically strip duplicates and enable fast O(1) lookups.
 
-Thread-safe collections in `System.Collections.Concurrent` use fine-grained locking or lock-free algorithms (CAS — compare-and-swap) instead of requiring external `lock` statements.
+```csharp
+int[] numbers = { 1, 2, 2, 3, 4 };
 
-| Class | Thread-safe equivalent of | Key operations |
-|-------|--------------------------|----------------|
-| `ConcurrentDictionary<K,V>` | `Dictionary<K,V>` | `TryAdd`, `TryUpdate`, `GetOrAdd`, `AddOrUpdate` |
-| `ConcurrentQueue<T>` | `Queue<T>` | `Enqueue`, `TryDequeue`, `TryPeek` |
-| `ConcurrentStack<T>` | `Stack<T>` | `Push`, `TryPop`, `TryPeek` |
-| `ConcurrentBag<T>` | (unordered) | `Add`, `TryTake`, `TryPeek` |
-| `BlockingCollection<T>` | (producer-consumer) | `Add`, `Take`, `GetConsumingEnumerable` |
+// Constructor
+HashSet<int> set1 = new HashSet<int>(numbers); // { 1, 2, 3, 4 }
 
-```cs
-// ConcurrentDictionary — atomic operations
-var counter = new ConcurrentDictionary<string, int>();
-
-await Task.WhenAll(Enumerable.Range(0, 1000).Select(_ =>
-    Task.Run(() => counter.AddOrUpdate("hits", 1, (_, old) => old + 1))));
-
-Console.WriteLine(counter["hits"]); // 1000 (always correct)
-
-// ConcurrentQueue — thread-safe task distribution
-var workQueue = new ConcurrentQueue<int>();
-for (int i = 0; i < 10; i++) workQueue.Enqueue(i);
-
-var workers = Enumerable.Range(0, 3).Select(_ => Task.Run(() =>
-{
-    while (workQueue.TryDequeue(out int item))
-        Console.WriteLine($"Thread {Thread.CurrentThread.ManagedThreadId} processed {item}");
-}));
-
-await Task.WhenAll(workers);
-
-// ConcurrentBag — unordered, thread-local storage (good for object pools)
-var bag = new ConcurrentBag<int>();
-await Task.WhenAll(Enumerable.Range(0, 5).Select(i =>
-    Task.Run(() => bag.Add(i))));
-Console.WriteLine(bag.Count); // 5
-
-// ImmutableList — safe to share across threads (read-only after creation)
-using System.Collections.Immutable;
-var shared = ImmutableList.Create(1, 2, 3);
-// Any thread can read — no synchronisation needed (immutable)
-var modified = shared.Add(4); // returns NEW list, original unchanged
+// LINQ (.NET Standard 2.1 / .NET Core 2.0+)
+HashSet<int> set2 = numbers.ToHashSet();
 ```
+
+**3. Convert to `Dictionary<TKey, TValue>`**
+
+Use LINQ\'s `.ToDictionary()` when you want to map each array element to a key (and optionally transform the value).
+
+```csharp
+string[] names = { "Alice", "Bob", "Charlie" };
+
+// Map each name to its string length
+Dictionary<string, int> nameLengths = names.ToDictionary(
+    keySelector: name => name,
+    elementSelector: name => name.Length
+);
+```
+
+> **Note:** Keys must be unique, or `.ToDictionary()` will throw an `ArgumentException`.
+
+**4. Convert to `Queue<T>`, `Stack<T>`, or `LinkedList<T>`**
+
+All standard generic collections accept any `IEnumerable<T>` (including arrays) directly in their constructors:
+
+```csharp
+int[] items = { 10, 20, 30 };
+
+var queue = new Queue<int>(items);           // FIFO: 10 is at the front
+var stack = new Stack<int>(items);           // LIFO: 30 is at the top
+var linkedList = new LinkedList<int>(items); // Doubly-linked list
+```
+
+**5. Zero-Copy Wrapper (`Array.AsReadOnly`)**
+
+If you only need a read-only `IList<T>` / `IReadOnlyList<T>` wrapper without copying the array\'s elements into new memory, use `Array.AsReadOnly()`.
+
+```csharp
+ReadOnlyCollection<string> readOnly = Array.AsReadOnly(fruitsArray);
+```
+
+**Quick Comparison**
+
+| Target Collection | Best / Fastest Method | Copies Data? |
+| :--- | :--- | :--- |
+| **`List<T>`** | `new List<T>(array)` or `[.. array]` | Yes |
+| **`HashSet<T>`** | `new HashSet<T>(array)` or `array.ToHashSet()` | Yes (deduplicated) |
+| **`Dictionary<K, V>`** | `array.ToDictionary(k => ..., v => ...)` | Yes |
+| **`Queue<T>` / `Stack<T>`** | `new Queue<T>(array)` / `new Stack<T>(array)` | Yes |
+| **`ReadOnlyCollection<T>`** | `Array.AsReadOnly(array)` | **No** (wraps existing array) |
 
 <div align="right">
     <b><a href="#table-of-contents">↥ back to top</a></b>
@@ -10008,222 +7917,94 @@ var modified = shared.Add(4); // returns NEW list, original unchanged
 ## Q. How do you use LINQ with collections in C#?
 
 LINQ (Language Integrated Query) provides a rich set of extension methods on `IEnumerable<T>` for querying and transforming collections declaratively.
+LINQ allows us to query collections in C# using methods such as **Where**, **Select**, **OrderBy**, **GroupBy** and **FirstOrDefault**. It provides a concise and readable way to filter, sort, transform, group and aggregate data.
 
-```cs
-record Product(string Name, string Category, decimal Price, int Stock);
+**1. Essential LINQ Operations (Method Syntax)**
 
-var products = new List<Product>
-{
-    new("Laptop",   "Electronics", 999m,  15),
-    new("Mouse",    "Electronics", 25m,   200),
-    new("Desk",     "Furniture",   350m,  30),
-    new("Monitor",  "Electronics", 450m,  50),
-    new("Chair",    "Furniture",   250m,  40),
-    new("Keyboard", "Electronics", 75m,   150),
-};
+Most developers use **method syntax** (extension methods with lambda expressions) because it chains cleanly and exposes every LINQ operator.
 
-// Filter (Where)
-var electronics = products.Where(p => p.Category == "Electronics").ToList();
+```csharp
+using System.Linq;
 
-// Project (Select)
-var names = products.Select(p => p.Name).ToList();
+var numbers = new List<int> { 1, 2, 3, 4, 5 };
 
-// Sort (OrderBy / ThenBy)
-var sorted = products
-    .OrderBy(p => p.Category)
-    .ThenByDescending(p => p.Price)
+// 1. Filter & Transform
+var evenDoubled = numbers
+    .Where(n => n % 2 == 0) // [2, 4]
+    .Select(n => n * 2)     // [4, 8]
     .ToList();
 
-// Aggregate
-decimal total = products.Sum(p => p.Price);
-decimal avg   = products.Average(p => p.Price);
-int     count = products.Count(p => p.Price > 100);
+// 2. Find an Item
+int firstOverThree = numbers.FirstOrDefault(n => n > 3); // 4
 
-Console.WriteLine($"Total: {total:C}, Avg: {avg:C}, Count>100: {count}");
+// 3. Check Conditions
+bool hasEven = numbers.Any(n => n % 2 == 0); // true
 
-// Group
-var byCategory = products
-    .GroupBy(p => p.Category)
-    .Select(g => new { Category = g.Key, Count = g.Count(), TotalValue = g.Sum(p => p.Price) })
-    .ToList();
-
-foreach (var g in byCategory)
-    Console.WriteLine($"{g.Category}: {g.Count} items, £{g.TotalValue}");
-
-// Flat map (SelectMany)
-var tags = new[] { new[] { "a", "b" }, new[] { "c", "d" } };
-var allTags = tags.SelectMany(t => t).ToList(); // [a, b, c, d]
-
-// First / Single / Any / All
-var cheapest = products.MinBy(p => p.Price);
-bool anyOutOfStock = products.Any(p => p.Stock == 0);
-bool allInStock    = products.All(p => p.Stock > 0);
-
-// Distinct / DistinctBy (.NET 6+)
-var categories = products.DistinctBy(p => p.Category).Select(p => p.Category).ToList();
-
-// Take / Skip / Chunk
-var page1 = products.OrderBy(p => p.Name).Take(3).ToList();
-var page2 = products.OrderBy(p => p.Name).Skip(3).Take(3).ToList();
-var pages = products.Chunk(2).ToList(); // groups of 2
-
-// Query syntax (equivalent to method syntax above)
-var expensiveElectronics =
-    from p in products
-    where p.Category == "Electronics" && p.Price > 100
-    orderby p.Price descending
-    select p;
-
-foreach (var p in expensiveElectronics)
-    Console.WriteLine($"{p.Name}: {p.Price:C}");
+// 4. Aggregate
+int total = numbers.Sum(); // 15
 ```
 
-<div align="right">
-    <b><a href="#table-of-contents">↥ back to top</a></b>
-</div>
+**2. Grouping & Joining Objects**
 
-## Q. What is the difference between `Array` and `List` in C#?
+LINQ shines when working with collections of objects (like DTOs, records, or database models):
 
-| Feature | `T[]` (Array) | `List<T>` |
-|---------|--------------|-----------|
-| Size | Fixed at creation | Dynamic (auto-resizes) |
-| Type | Value/reference — contiguous memory | Backed by `T[]`, resized on demand |
-| Index access | … O(1) | … O(1) |
-| Add / Remove |  Not supported | … `Add`, `Remove`, `Insert` |
-| `Length` / `Count` | `Length` | `Count` |
-| Memory | Slightly more efficient (no metadata) | Small overhead for capacity tracking |
-| Multi-dimensional | … (`int[,]`, `int[][]`) |  (use `List<List<T>>` instead) |
-| LINQ | … | … |
-| Span/Memory | … `AsSpan()` | … `CollectionsMarshal.AsSpan()` |
-| Interop (P/Invoke, etc.) | Preferred |  Usually requires `.ToArray()` |
+```csharp
+var employees = new List<Employee>
+{
+    new("Alice", "Engineering", 95000),
+    new("Bob", "Engineering", 105000),
+    new("Charlie", "Sales", 75000)
+};
 
-```cs
-// Array — fixed size
-int[] arr = new int[5];
-arr[0] = 10;
-// arr[5] = 60; //  IndexOutOfRangeException
+// Group by Department and calculate average salary
+var deptSummary = employees
+    .GroupBy(e => e.Department)
+    .Select(group => new
+    {
+        Department = group.Key,
+        Count = group.Count(),
+        AverageSalary = group.Average(e => e.Salary)
+    })
+    .ToList();
+```
 
-// List<T> — dynamic
+**3. Query Syntax (SQL-Like Alternative)**
+
+C# also supports a SQL-like **query syntax**, which compiles down to the exact same method calls under the hood. It is most useful for multi-source `join`s or nested `from` clauses.
+
+```csharp
+var highEarners =
+    from e in employees
+    where e.Salary > 80000
+    orderby e.Name
+    select e.Name;
+```
+
+**4. Deferred Execution (Crucial Concept)**
+
+Most LINQ queries (`.Where()`, `.Select()`, `.OrderBy()`) use **deferred execution**—they do **not** run when defined. Instead, they build a query pipeline that executes only when you iterate over it (`foreach`) or call a materializing method (`.ToList()`, `.ToArray()`, `.Count()`, `.First()`).
+
+```csharp
 var list = new List<int> { 1, 2, 3 };
-list.Add(4);          // grows automatically
-list.Insert(0, 0);    // [0, 1, 2, 3, 4]
-list.Remove(2);       // [0, 1, 3, 4]
-list.RemoveAt(0);     // [1, 3, 4]
+var query = list.Where(x => x > 1); // Query defined (not executed yet)
 
-Console.WriteLine(list.Count); // 3
+list.Add(4);                        // Modifying source before execution!
 
-// Convert between them
-int[] fromList = list.ToArray();
-List<int> fromArr = arr.ToList();
-
-// Performance — pre-allocate List capacity to avoid re-allocations
-var preAllocated = new List<int>(capacity: 1_000_000);
-for (int i = 0; i < 1_000_000; i++)
-    preAllocated.Add(i); // no re-allocations needed
+var result = query.ToList();        // Executes now -> [2, 3, 4]
 ```
 
-**Decision:** Use `T[]` when size is fixed and performance/interop is critical. Use `List<T>` when you need dynamic sizing and rich collection APIs.
+**Quick Reference Table**
 
-<div align="right">
-    <b><a href="#table-of-contents">↥ back to top</a></b>
-</div>
-
-## Q. What is the difference between Array and Collections?
-
-| Aspect | Array (`T[]`) | Collections (e.g., `List<T>`, `Dictionary<K,V>`) |
-|--------|--------------|--------------------------------------------------|
-| Size | Fixed | Dynamic |
-| Type | Single type, contiguous memory | Generic (strongly typed), backed by arrays/BSTs |
-| Flexibility | Minimal — only index access | Rich API: search, sort, filter, thread-safe variants |
-| Interfaces | `IList<T>`, `IEnumerable<T>` | Same + `ICollection<T>` and more |
-| Overhead | Minimal | Small metadata overhead |
-| Multi-dim | … (`int[,]`) |  (nest collections) |
-| Nullability | Can hold nulls | Depends on type |
-
-```cs
-// Array — tight, fixed, minimal API
-int[] arr = [10, 20, 30];
-Console.WriteLine(arr.Length); // 3
-// arr[3] = 40; //  cannot resize
-
-// List<T> — flexible, rich
-var list = new List<int>([10, 20, 30]);
-list.Add(40);
-list.Remove(20);
-list.Sort();
-Console.WriteLine(list.Count); // 3
-
-// Dictionary<K,V> — key-value, O(1) lookup
-var dict = new Dictionary<string, int>
-{
-    ["one"] = 1, ["two"] = 2, ["three"] = 3,
-};
-Console.WriteLine(dict["two"]); // 2
-
-// HashSet<T> — unique values, O(1) membership
-var set = new HashSet<int> { 1, 2, 3, 2, 1 };
-Console.WriteLine(set.Count); // 3 (duplicates removed)
-```
-
-**In summary:** Arrays are the primitive building block. Collections are higher-level abstractions that wrap arrays (or other structures) and add functionality. Most collections internally use arrays.
-
-<div align="right">
-    <b><a href="#table-of-contents">↥ back to top</a></b>
-</div>
-
-## Q. What are generic collections?
-
-**Generic collections** are type-parameterised collection classes in `System.Collections.Generic` that enforce type safety at compile time and avoid boxing/unboxing for value types. They were introduced in .NET 2.0 and replaced the non-generic collections (`ArrayList`, `Hashtable`, etc.).
-
-**Benefits:**
-- Compile-time type checking — no accidental mixing of types.
-- Better performance — no boxing for value types.
-- Cleaner API — all methods are typed.
-- IntelliSense works correctly.
-
-```cs
-// Generic List<T>
-var numbers = new List<int> { 1, 2, 3 };
-numbers.Add(4);
-// numbers.Add("text"); //  compile error — type-safe
-
-// Generic Dictionary<K,V>
-var scores = new Dictionary<string, int>
-{
-    ["Alice"] = 95,
-    ["Bob"]   = 87,
-};
-scores["Carol"] = 92;
-
-if (scores.TryGetValue("Alice", out int score))
-    Console.WriteLine($"Alice: {score}"); // Alice: 95
-
-// Generic HashSet<T>
-var unique = new HashSet<string> { "apple", "banana", "apple" };
-Console.WriteLine(unique.Count); // 2
-
-// Generic Queue<T> and Stack<T>
-var queue = new Queue<int>();
-queue.Enqueue(1); queue.Enqueue(2);
-Console.WriteLine(queue.Dequeue()); // 1
-
-var stack = new Stack<string>();
-stack.Push("first"); stack.Push("second");
-Console.WriteLine(stack.Pop()); // second
-
-// Generic custom class
-public class Repository<T> where T : class
-{
-    private readonly List<T> _items = [];
-    public void Add(T item) => _items.Add(item);
-    public IReadOnlyList<T> GetAll() => _items;
-}
-
-var repo = new Repository<string>();
-repo.Add("hello");
-repo.Add("world");
-Console.WriteLine(repo.GetAll().Count); // 2
-```
+| Goal | LINQ Method(s) | Execution Type |
+| :--- | :--- | :--- |
+| **Filter items** | `.Where(...)`, `.OfType<T>()`, `.Take(n)`, `.Skip(n)` | Deferred |
+| **Transform / Flatten** | `.Select(...)`, `.SelectMany(...)` | Deferred |
+| **Sort** | `.Order()`, `.OrderBy(...)`, `.ThenBy(...)` | Deferred |
+| **Group** | `.GroupBy(...)`, `.Chunk(size)` | Deferred |
+| **Find single item** | `.FirstOrDefault()`, `.SingleOrDefault()`, `.LastOrDefault()` | Immediate |
+| **Check conditions** | `.Any()`, `.All()`, `.Contains()` | Immediate |
+| **Calculate / Aggregate** | `.Count()`, `.Sum()`, `.Min()`, `.Max()`, `.Aggregate()` | Immediate |
+| **Materialize** | `.ToList()`, `.ToArray()`, `.ToDictionary()`, `.ToHashSet()` | Immediate |
 
 <div align="right">
     <b><a href="#table-of-contents">↥ back to top</a></b>
@@ -10231,21 +8012,44 @@ Console.WriteLine(repo.GetAll().Count); // 2
 
 ## Q. How can you optimize memory usage and performance when working with large data collections in C#?
 
-**Key optimisations:**
+When working with large data collections in C#, the biggest gains usually come from choosing the right collection, avoiding unnecessary allication/copies, and processing data lazily or in batches.
+
+To optimize memory usage and performance with large collections in C#, stream data lazily instead of buffering it all at once, pre-size your collections, and use memory-slicing primitives like` Span<T>` and `ArrayPool<T>` to eliminate Garbage Collector (GC) pressure.
+
+**Choose the right collection**
+
+|Requirement            | Prefer            | Typical complexity  |
+|:----------------------|:------------------|:--------------------|
+| Sequential collection | `List<T>`           | Fast indexed access |
+| Fast loopup by key    | `Dicstionary<TKey, TValue>`| O(1) average lookup|
+| Unique values         | `HashSet<T>`        | O(1) average lookup |
+| FIFO processing       | `Queue<T>`          | O(1) enqueue/dequeue|
+| LIFO processing       | `Stack<T>`          | O(1) push/pop       |
+| Repeated sorted access| `SortedSet<T>/SortedDictionary<TKey, TValue>`| O(log n)|
 
 **1. Pre-allocate capacity:**
 
-```cs
-//  No capacity — triggers multiple re-allocations as list grows
-var list = new List<int>();
-for (int i = 0; i < 1_000_000; i++) list.Add(i);
+Initializing a collection with its expected size allocates the backing array once upfront instead of dynamically resizing it as elements are added. This prevents the runtime from repeatedly allocating larger arrays, copying existing items, and leaving old arrays behind for the Garbage Collector.
 
-// … Pre-allocate — single backing array allocation
+```cs
+// Slow: Resizes and copies multiple times as it grows
+var list = new List<int>();
+for (int i = 0; i < 1_000_000; i++) 
+{
+    list.Add(i);
+}
+
+// Fast: Allocates exact memory once upfront
 var list2 = new List<int>(capacity: 1_000_000);
-for (int i = 0; i < 1_000_000; i++) list2.Add(i);
+for (int i = 0; i < 1_000_000; i++) 
+{
+    list2.Add(i);
+}
 ```
 
 **2. Use `Span<T>` and `Memory<T>` for zero-allocation slicing:**
+
+`Span<T>` and `Memory<T>` provide a lightweight, type-safe window over an existing block of contiguous memory without copying its contents. You can slice, read, and manipulate sub-sections of arrays or strings with zero heap allocations.
 
 ```cs
 int[] arr = Enumerable.Range(0, 1_000_000).ToArray();
@@ -10253,7 +8057,7 @@ int[] arr = Enumerable.Range(0, 1_000_000).ToArray();
 //  Creates a new array copy
 int[] slice = arr[100..200];
 
-// … Zero-copy view
+// Zero-copy view
 ReadOnlySpan<int> span = arr.AsSpan(100, 100);
 int sum = 0;
 foreach (ref readonly int n in span) sum += n;
@@ -10261,13 +8065,15 @@ foreach (ref readonly int n in span) sum += n;
 
 **3. Use `ArrayPool<T>` for temporary buffers:**
 
+`ArrayPool<T>` maintains a shared pool of reusable arrays that you can rent for short-lived operations and return once finished. Reusing buffers avoids frequent allocations on the Large Object Heap (LOH) and dramatically reduces Garbage Collector pauses.
+
 ```cs
 using System.Buffers;
 
 //  Allocates a new array each time (GC pressure)
 void ProcessData(byte[] data) { /* ... */ }
 
-// … Rent from pool — no GC allocation
+// Rent from pool — no GC allocation
 byte[] buffer = ArrayPool<byte>.Shared.Rent(4096);
 try
 {
@@ -10282,11 +8088,13 @@ finally
 
 **4. Use `IEnumerable<T>` with `yield` for streaming (avoid loading all data):**
 
+Using yield return builds a state machine that produces and consumes items lazily one at a time rather than buffering the entire dataset upfront. This keeps your memory footprint flat (O(1)) regardless of how massive the underlying data source is.
+
 ```cs
 //  Loads all 10M records into memory
 List<int> LoadAll() => Enumerable.Range(0, 10_000_000).ToList();
 
-// … Streams one at a time — O(1) memory
+// Streams one at a time — O(1) memory
 IEnumerable<int> StreamAll()
 {
     for (int i = 0; i < 10_000_000; i++)
@@ -10300,37 +8108,43 @@ foreach (var item in StreamAll().Where(n => n % 1000 == 0))
 
 **5. Use `FrozenDictionary` / `FrozenSet` for read-only lookup (.NET 8+):**
 
+Frozen collections trade a slightly higher upfront creation cost to organize internal hash buckets specifically for ultra-fast read performance. They are ideal for static lookup tables or configuration data that is populated once at startup and read frequently thereafter.
+
 ```cs
 using System.Collections.Frozen;
 
 // FrozenDictionary is optimised for frequent reads — faster than Dictionary for lookups
-var lookup = new Dictionary<string, int> { ["a"] = 1, ["b"] = 2 }
+var lookup = new Dictionary<string, int> { ["Admin"] = 1, ["User"] = 2 }
     .ToFrozenDictionary();
 
 // Very fast Contains/lookup — ideal for static configuration, keyword lists
-Console.WriteLine(lookup.ContainsKey("a")); // True
+Console.WriteLine(lookup.ContainsKey("Admin")); // True
 ```
 
 **6. Use `LINQ Chunk()` to process in batches:**
 
-```cs
-var allItems = Enumerable.Range(1, 100_000);
+`Chunk()` splits a large sequence into fixed-size arrays on the fly so you can process data in manageable, bounded pages. This caps peak memory usage while letting you take advantage of bulk I/O operations like batch database inserts or API calls.
 
-foreach (var batch in allItems.Chunk(1000))
+```cs
+var items = Enumerable.Range(1, 100_000);
+
+// Splits the stream into smaller arrays of 1,000 items
+foreach (int[] batch in items.Chunk(1000))
 {
-    // Process 1000 items at a time — limits peak memory
-    await ProcessBatchAsync(batch);
+    await SaveBatchAsync(batch);
 }
 ```
 
 **7. Avoid LINQ materialisation when not needed:**
 
-```cs
-//  Materialises to List unnecessarily
-var list = items.Where(x => x > 0).ToList().Count;
+Calling `.ToList()` or `.ToArray()` mid-query forces immediate execution and allocates a brand-new collection in memory just to hold intermediate results. Keeping queries deferred—or using terminal methods like `.Count()` and `.Any()` directly—evaluates items in a single pass with minimal overhead.
 
-// … Count without materialising
-var count = items.Count(x => x > 0); // single pass, no intermediate list
+```cs
+// Bad: Allocates a whole list just to count items
+int count = items.Where(x => x > 0).ToList().Count;
+
+// Good: Counts directly in a single pass with zero allocations
+int count = items.Count(x => x > 0);
 ```
 
 <div align="right">
@@ -10339,63 +8153,97 @@ var count = items.Count(x => x > 0); // single pass, no intermediate list
 
 ## Q. How do you use `List<T>` in C# with common operations?
 
-`List<T>` is the most commonly used generic collection in .NET. It is a resizable array that provides O(1) indexed access, O(1) amortised appends, and O(n) inserts/removes.
+`List<T>` is a generic dynamically sized collection in C# that maintains insertion order and provides index-based access. Common operations includes **Add**, **AddRange**, **Insert**, **Remove**, **RemoveAt**, **Contains**, **Find**, **Sort**, and **Clear**. It is good choice when the collection size can change and frequent index-based access is reuired.
 
-```cs
-//  1. Create and initialise ————————————————————————————————————
-var fruits = new List<string> { "Apple", "Banana", "Cherry" };
+**1. Creating and Initializing a List**
 
-//  2. Add / Insert —————————————————————————————————————————————
-fruits.Add("Date");                   // append
-fruits.Insert(1, "Avocado");          // insert at index 1
-fruits.AddRange(["Elderberry", "Fig"]); // add multiple
+You can create an empty list, pre-size its capacity, or initialize it with values right away:
 
-//  3. Access ———————————————————————————————————————————————————
-Console.WriteLine(fruits[0]);        // Apple
-Console.WriteLine(fruits.Count);     // 6
+```csharp
+using System.Collections.Generic;
 
-//  4. Search ———————————————————————————————————————————————————
-Console.WriteLine(fruits.Contains("Banana"));       // True
-Console.WriteLine(fruits.IndexOf("Cherry"));        // 3 (after insert)
-Console.WriteLine(fruits.Find(f => f.StartsWith("A"))); // Apple
+// Empty list
+List<string> fruits = new List<string>();
 
-//  5. Remove ———————————————————————————————————————————————————
-fruits.Remove("Banana");              // by value
-fruits.RemoveAt(0);                   // by index
-fruits.RemoveAll(f => f.Length > 5);  // by predicate
+// Pre-sized capacity (better performance if you know the approximate size)
+List<int> numbers = new List<int>(100);
 
-//  6. Sort and reverse —————————————————————————————————————————
-fruits.Sort();
-fruits.Reverse();
+// Collection expression (C# 12+)
+List<string> colors = ["Red", "Green", "Blue"];
+```
 
-//  7. Convert ——————————————————————————————————————————————————
-string[] array = fruits.ToArray();
-List<string> copy  = fruits.ToList();           // shallow copy
+**2. Adding Elements**
 
-//  8. Iterate ——————————————————————————————————————————————————
-foreach (var f in fruits)
-    Console.WriteLine(f);
+Use `Add` for single items, `AddRange` for multiple items, or `Insert` to place an item at a specific position:
 
-//  9. LINQ integration —————————————————————————————————————————
-var longNames = fruits.Where(f => f.Length > 4).OrderBy(f => f).ToList();
+```csharp
+List<string> cities = ["Bengaluru", "Mumbai"];
 
-//  10. Capacity vs Count ———————————————————————————————————————
-var numbers = new List<int>(capacity: 100);  // reserve space upfront
-Console.WriteLine(numbers.Capacity);  // 100
-Console.WriteLine(numbers.Count);     // 0  — no elements yet
+cities.Add("Delhi");                       // Adds to the end
+cities.AddRange(["Chennai", "Kolkata"]);   // Adds multiple items to the end
+cities.Insert(1, "Hyderabad");             // Inserts at index 1
+```
+
+**3. Accessing and Updating Elements**
+
+Like an array, `List<T>` uses zero-based indexing (`[0]` is the first item):
+
+```csharp
+string firstCity = cities[0];      // Reads "Bengaluru"
+cities[0] = "Pune";                // Updates index 0 to "Pune"
+int total = cities.Count;          // Gets the total number of items
+```
+
+**4. Searching and Checking Items**
+
+Check whether items exist or locate their exact positions:
+
+```csharp
+bool hasMumbai = cities.Contains("Mumbai");         // True
+int index = cities.IndexOf("Delhi");                // Returns index, or -1 if not found
+
+// Find items using a condition (predicate)
+string? match = cities.Find(c => c.StartsWith("C"));       // Returns first match ("Chennai")
+List<string> allMatches = cities.FindAll(c => c.Length > 5); // Returns all matches
+```
+
+**5. Removing Elements**
+
+Remove items by their value, index, or a matching condition:
+
+```csharp
+cities.Remove("Delhi");                 // Removes first occurrence of "Delhi"
+cities.RemoveAt(0);                     // Removes item at index 0
+cities.RemoveAll(c => c.EndsWith("i")); // Removes all items ending with 'i'
+cities.Clear();                         // Removes all items
+```
+
+**6. Iterating and Sorting**
+
+Loop through items with `foreach` or sort them in place:
+
+```csharp
+List<int> scores = [85, 42, 96, 70];
+
+scores.Sort();    // Sorts ascending: [42, 70, 85, 96]
+scores.Reverse(); // Reverses order: [96, 85, 70, 42]
+
+foreach (int score in scores)
+{
+    Console.WriteLine(score);
+}
 ```
 
 **Time complexity summary:**
 
-| Operation | Complexity |
-|-----------|-----------|
-| `Add` (end) | O(1) amortised |
-| `Insert` (middle) | O(n) |
-| `Remove` by value | O(n) |
-| `RemoveAt` (end) | O(1) |
-| Index access `[i]` | O(1) |
-| `Contains` | O(n) |
-| `BinarySearch` (sorted) | O(log n) |
+| Operation | Method / Syntax | Time Complexity |
+| :--- | :--- | :--- |
+| **Access by index** | `list[i]` | O(1) |
+| **Add to end** | `list.Add(item)` | O(1) amortized |
+| **Insert at index** | `list.Insert(i, item)` | O(n) |
+| **Remove item** | `list.Remove(item)` / `RemoveAt(i)` | O(n) |
+| **Search** | `list.Contains(item)` / `Find(...)` | O(n) |
+| **Sort** | `list.Sort()` | O(n log n) |
 
 <div align="right">
     <b><a href="#table-of-contents">↥ back to top</a></b>
@@ -10403,171 +8251,106 @@ Console.WriteLine(numbers.Count);     // 0  — no elements yet
 
 ## Q. How do you use `Dictionary<TKey, TValue>` in C# with CRUD operations?
 
-`Dictionary<TKey, TValue>` stores key–value pairs in a hash table, providing O(1) average-case lookups, inserts, and deletes.
+`Dictionary<TKey, TValue>` in C# stores data as key-value paris. Each key must be unique, which makes a dictionary especially useful when you need fast loopup, update or deletion by an identifier.
+
+**1. Create (Initializing and Adding Items)**
+
+You can initialize an empty dictionary, populate it with collection initializers, or add items safely using `Add` and `TryAdd`:
 
 ```cs
-//  1. Create ———————————————————————————————————————————————————
-var scores = new Dictionary<string, int>
+using System.Collections.Generic;
+
+// Initialize with key-value pairs
+var userRoles = new Dictionary<int, string>
 {
-    ["Alice"] = 95,
-    ["Bob"]   = 82,
-    ["Carol"] = 78,
+    [101] = "Admin",
+    [102] = "Editor"
 };
 
-//  2. Add / Update —————————————————————————————————————————————
-scores.Add("Dave", 91);              // throws if key exists
-scores["Eve"] = 88;                  // add or overwrite
-scores.TryAdd("Alice", 0);           // no-op if key exists — returns false
+// Add a new item (throws ArgumentException if key 103 already exists)
+userRoles.Add(103, "Viewer");
 
-scores["Bob"] = 85;                  // update existing value
-
-//  3. Read —————————————————————————————————————————————————————
-Console.WriteLine(scores["Alice"]);  // 95 — throws KeyNotFoundException if missing
-
-if (scores.TryGetValue("Frank", out int frankScore))
-    Console.WriteLine(frankScore);
-else
-    Console.WriteLine("Frank not found");
-
-// Safe default without exception
-int val = scores.GetValueOrDefault("Ghost", 0);
-
-//  4. Delete ———————————————————————————————————————————————————
-scores.Remove("Carol");              // returns true if removed
-scores.Remove("Carol");              // returns false — already gone, no exception
-
-//  5. Check existence ——————————————————————————————————————————
-Console.WriteLine(scores.ContainsKey("Alice"));   // True
-Console.WriteLine(scores.ContainsValue(91));      // True
-
-//  6. Iterate ——————————————————————————————————————————————————
-foreach (var (name, score) in scores)             // KeyValuePair deconstruction
-    Console.WriteLine($"{name}: {score}");
-
-foreach (string key in scores.Keys)   Console.WriteLine(key);
-foreach (int    v   in scores.Values) Console.WriteLine(v);
-
-//  7. Merge / upsert pattern ———————————————————————————————————
-var extras = new Dictionary<string, int> { ["Alice"] = 5, ["Zoe"] = 70 };
-foreach (var (k, v) in extras)
-    scores[k] = scores.GetValueOrDefault(k) + v;  // adds or accumulates
-
-//  8. Group by with Dictionary —————————————————————————————————
-string[] words = ["apple", "ant", "banana", "berry", "cherry"];
-var byFirstLetter = words.GroupBy(w => w[0])
-                         .ToDictionary(g => g.Key, g => g.ToList());
-Console.WriteLine(string.Join(", ", byFirstLetter['a']));  // apple, ant
-
-//  9. Concurrent access ————————————————————————————————————————
-// For thread-safe scenarios use ConcurrentDictionary<K,V>
-var concurrentScores = new System.Collections.Concurrent.ConcurrentDictionary<string, int>();
-concurrentScores.AddOrUpdate("Alice", 95, (_, old) => old + 5);
+// Safe add: returns false instead of throwing if the key exists
+bool added = userRoles.TryAdd(103, "Guest"); // false
 ```
 
-**Dictionary vs Hashtable:**
+**2. Read (Retrieving Values Safely)**
 
-| Feature | `Dictionary<K,V>` | `Hashtable` |
-|---------|-------------------|-------------|
-| Type safety | Generic — strongly typed | `object` — requires boxing |
-| Null key |  Not allowed | … Allowed |
-| Thread safety | Not thread-safe | Partially thread-safe (reads) |
-| Performance | Faster (no boxing) | Slower |
-| Preferred | … Modern code | Legacy code only |
-
-<div align="right">
-    <b><a href="#table-of-contents">↥ back to top</a></b>
-</div>
-
-## Q. How do you use `Stack<T>` and `Queue<T>` in C#?
-
-**`Stack<T>`** is a LIFO (Last-In, First-Out) collection. **`Queue<T>`** is a FIFO (First-In, First-Out) collection. Both provide O(1) push/pop and enqueue/dequeue operations.
+Always prefer `TryGetValue` when reading keys that might not exist, as direct indexing throws a `KeyNotFoundException`:
 
 ```cs
-// ••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••
-// Stack<T>  — LIFO
-// ••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••
-var stack = new Stack<string>();
+// Direct lookup (throws KeyNotFoundException if missing)
+string role = userRoles[101]; // "Admin"
 
-// Push — add to top
-stack.Push("First");
-stack.Push("Second");
-stack.Push("Third");
-Console.WriteLine(stack.Count);   // 3
+// Safe lookup (recommended)
+if (userRoles.TryGetValue(105, out string? foundRole))
+{
+    Console.WriteLine($"Role: {foundRole}");
+}
+else
+{
+    Console.WriteLine("User not found.");
+}
 
-// Peek — view top without removing
-Console.WriteLine(stack.Peek());  // Third
-
-// Pop — remove from top
-Console.WriteLine(stack.Pop());   // Third
-Console.WriteLine(stack.Pop());   // Second
-Console.WriteLine(stack.Count);   // 1
-
-// TryPop / TryPeek (safe, no exception on empty)
-if (stack.TryPop(out string? item))
-    Console.WriteLine($"Popped: {item}");   // Popped: First
-
-// Real-world: undo/redo, expression evaluation, DFS traversal
-var history = new Stack<string>();
-history.Push("Page A");
-history.Push("Page B");
-history.Push("Page C");
-string last = history.Pop();   // Go back to Page B
-Console.WriteLine(last);       // Page C
-
-// ••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••
-// Queue<T>  — FIFO
-// ••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••
-var queue = new Queue<string>();
-
-// Enqueue — add to back
-queue.Enqueue("Task 1");
-queue.Enqueue("Task 2");
-queue.Enqueue("Task 3");
-Console.WriteLine(queue.Count);     // 3
-
-// Peek — view front without removing
-Console.WriteLine(queue.Peek());    // Task 1
-
-// Dequeue — remove from front
-Console.WriteLine(queue.Dequeue()); // Task 1
-Console.WriteLine(queue.Dequeue()); // Task 2
-
-// TryDequeue / TryPeek (safe variants)
-if (queue.TryDequeue(out string? next))
-    Console.WriteLine($"Processing: {next}");   // Processing: Task 3
-
-// Real-world: request queuing, BFS, print spooler
-var printQueue = new Queue<string>();
-printQueue.Enqueue("Document1.pdf");
-printQueue.Enqueue("Document2.docx");
-
-while (printQueue.TryDequeue(out string? doc))
-    Console.WriteLine($"Printing: {doc}");
-
-// ••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••
-// PriorityQueue<TElement, TPriority>  — C# 10+
-// ••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••
-var pq = new PriorityQueue<string, int>();
-pq.Enqueue("Low priority task",    10);
-pq.Enqueue("High priority task",   1);
-pq.Enqueue("Medium priority task", 5);
-
-while (pq.TryDequeue(out string? task, out int priority))
-    Console.WriteLine($"[{priority}] {task}");
-// [1] High priority task
-// [5] Medium priority task
-// [10] Low priority task
+// Check existence
+bool hasKey = userRoles.ContainsKey(102);         // True (O(1) fast)
+bool hasValue = userRoles.ContainsValue("Admin"); // True (O(n) slow)
 ```
 
-**Stack vs Queue comparison:**
+**3. Update (Modifying Existing Values)**
 
-| Feature | `Stack<T>` (LIFO) | `Queue<T>` (FIFO) |
-|---------|------------------|------------------|
-| Add | `Push(item)` | `Enqueue(item)` |
-| Remove | `Pop()` | `Dequeue()` |
-| Peek | `Peek()` | `Peek()` |
-| Safe remove | `TryPop(out T)` | `TryDequeue(out T)` |
-| Use case | Undo, DFS, parsing | Task queues, BFS, printing |
+Using the indexer `[]` acts as an "upsert"—it updates the value if the key exists, or inserts a new entry if it doesn\'t:
+
+```cs
+// Upsert: updates key 102 to "SuperAdmin"
+userRoles[102] = "SuperAdmin";
+
+// Update only if the key already exists
+if (userRoles.ContainsKey(101))
+{
+    userRoles[101] = "Owner";
+}
+```
+
+**4. Delete (Removing Entries)**
+
+Remove items by key, optionally capture the deleted value, or wipe the entire dictionary:
+
+```cs
+// Remove by key (returns true if found and removed, false otherwise)
+bool removed = userRoles.Remove(103);
+
+// Remove and retrieve the deleted value in one step
+if (userRoles.Remove(102, out string? removedRole))
+{
+    Console.WriteLine($"Removed role: {removedRole}");
+}
+
+// Remove all entries
+userRoles.Clear();
+```
+
+**5. Iterating Over a Dictionary**
+
+Loop through `KeyValuePair<TKey, TValue>` entries using tuple deconstruction, or iterate over `.Keys` and `.Values` directly:
+
+```cs
+foreach (var (id, roleName) in userRoles)
+{
+    Console.WriteLine($"ID: {id}, Role: {roleName}");
+}
+```
+
+**Quick Reference Table**
+
+| CRUD Action | Method / Syntax | Behavior if Key Missing / Duplicate | Time Complexity |
+| :--- | :--- | :--- | :--- |
+| **Create** | `dict.Add(k, v)` | Throws `ArgumentException` on duplicate | O(1) amortized |
+| **Create (Safe)** | `dict.TryAdd(k, v)` | Returns `false` on duplicate | O(1) amortized |
+| **Read** | `dict[k]` | Throws `KeyNotFoundException` if missing | O(1) |
+| **Read (Safe)** | `dict.TryGetValue(k, out v)` | Returns `false` if missing | O(1) |
+| **Update** | `dict[k] = v` | Adds new key if missing (upsert) | O(1) amortized |
+| **Delete** | `dict.Remove(k)` | Returns `false` if missing | O(1) |
 
 <div align="right">
     <b><a href="#table-of-contents">↥ back to top</a></b>
@@ -10577,34 +8360,49 @@ while (pq.TryDequeue(out string? task, out int priority))
 
 <br>
 
-## Q. What is File Handling in C#.Net?
+## Q. What is File Handling in C#?
 
-**File handling** is the ability to create, read, write, append, copy, move, and delete files and directories from C# code. The primary namespaces are:
+**File handling** in C# is the process of creating, reading, writing, updating, and deleting files using classes available in the **System.IO** namespace. C# provides classes such as **File**, **FileStream**, **StreamReader**, and **StreamWrtiter** to perform file operations.
 
-| Namespace | Contents |
-|-----------|---------|
-| `System.IO` | `File`, `FileInfo`, `Directory`, `DirectoryInfo`, `Stream`, `StreamReader`, `StreamWriter`, `FileStream`, `MemoryStream`, `BinaryReader`, `BinaryWriter` |
-| `System.Text.Json` | `JsonSerializer`, `Utf8JsonReader`, `Utf8JsonWriter` |
-| `System.Xml` | `XmlReader`, `XmlWriter`, `XDocument` |
+**Common File Handling Operations**
+
+|Operation | Description       | Method          |
+|:---------|:------------------|:----------------|
+| Create   | Create a new file | File.Create()   |
+| Read     | Reads contents from a file | File.ReadAllText()/File.ReadAllLines()|
+| Write    | Writes contents to a file | File.WriteAllText()/File.WriteAllLines()|
+| Append   | Adds contents to an existing file | File.AppendAllText()/File.AppendAllLines()|
+| Delete   | Delete a file     | File.Delete() |
+| Check    | Check whether a file exists | File.Exists()|
+| Copy     | Copies a file    | File.Copy()   |
+| Move     | Moves or renames a file | File.Move()|
 
 **Example:**
 
 ```cs
-// Quick overview of the main file API
+using System;
 using System.IO;
 
-// Static helper class — convenient for one-off operations
-File.WriteAllText("note.txt", "Hello, .NET 10!");
-string content = File.ReadAllText("note.txt");
-Console.WriteLine(content); // Hello, .NET 10!
+class Program
+{
+    static void Main()
+    {
+        string path = "notes.txt";
 
-// Async versions (preferred in modern code)
-await File.WriteAllTextAsync("note.txt", "Hello async!");
-string text = await File.ReadAllTextAsync("note.txt");
+        // 1. Write text to a file (creates it if it doesn\'t exist)
+        File.WriteAllText(path, "Hello, C# File Handling!");
 
-// Check existence before operating
-if (File.Exists("note.txt"))
-    File.Delete("note.txt");
+        // 2. Append additional text without overwriting
+        File.AppendAllText(path, "\nAppended line.");
+
+        // 3. Read and display the content
+        if (File.Exists(path))
+        {
+            string content = File.ReadAllText(path);
+            Console.WriteLine(content);
+        }
+    }
+}
 ```
 
 <div align="right">
@@ -10613,46 +8411,91 @@ if (File.Exists("note.txt"))
 
 ## Q. How do you read a file in C#?
 
-```cs
-// 1. File.ReadAllText — small files, reads entire file as one string
-string text = await File.ReadAllTextAsync("data.txt");
+In C#, you can read a file using the **System.IO** namespace. The most common methods are `File.ReadAllText()`, `File.ReadAllLines()`, `File.ReadLines()`, and `StreamReader`.
 
-// 2. File.ReadAllLines — reads into string array (one element per line)
-string[] lines = await File.ReadAllLinesAsync("data.txt");
-foreach (string line in lines) Console.WriteLine(line);
+**1. Read the Entire File at Once (Small to Medium Files)**
 
-// 3. File.ReadAllBytes — binary content
-byte[] bytes = await File.ReadAllBytesAsync("image.png");
+Use `File.ReadAllText` to load the entire file into a single string, or `File.ReadAllLines` to load it into an array of strings (one per line).
 
-// 4. StreamReader — large files, line-by-line streaming (low memory)
-await using var reader = new StreamReader("large.csv");
-string? line;
-while ((line = await reader.ReadLineAsync()) is not null)
-    Console.WriteLine(line);
+```csharp
+using System;
+using System.IO;
 
-// 5. File.ReadLines — lazy IEnumerable<string>, never loads entire file
-foreach (string l in File.ReadLines("data.txt"))
-    Console.WriteLine(l); // reads one line at a time
+string filePath = "file.txt";
 
-// 6. FileStream with buffer — lowest level, maximum control
-await using var fs = new FileStream("data.bin",
-    FileMode.Open, FileAccess.Read, FileShare.Read, bufferSize: 4096, useAsync: true);
-byte[] buf = new byte[4096];
-int bytesRead;
-while ((bytesRead = await fs.ReadAsync(buf)) > 0)
-    Console.WriteLine($"Read {bytesRead} bytes");
+// Option A: Read into a single string
+string content = File.ReadAllText(filePath);
+Console.WriteLine(content);
 
-// 7. Pipes — zero-copy for high-throughput reading (.NET 5+)
-using System.IO.Pipelines;
-await using var pipeFs = File.OpenRead("data.bin");
-var reader2 = PipeReader.Create(pipeFs);
-while (true)
+// Option B: Read into an array of lines
+string[] lines = File.ReadAllLines(filePath);
+foreach (string line in lines)
 {
-    var result = await reader2.ReadAsync();
-    reader2.AdvanceTo(result.Buffer.End);
-    if (result.IsCompleted) break;
+    Console.WriteLine(line);
 }
 ```
+
+> **Note:** You can pass an optional `Encoding` parameter (e.g., `Encoding.UTF8`) as the second argument if needed.
+
+**2. Read Line-by-Line (Large Files)**
+
+Loading a massive file all at once can consume too much memory. Use `File.ReadLines` (which lazily streams lines) or `StreamReader` inside a `using` statement to ensure the file handle is properly closed.
+
+```csharp
+using System;
+using System.IO;
+
+string filePath = "largefile.txt";
+
+// Option A: Lazy enumeration with File.ReadLines
+foreach (string line in File.ReadLines(filePath))
+{
+    Console.WriteLine(line);
+}
+
+// Option B: Using StreamReader for full stream control
+using (StreamReader reader = new StreamReader(filePath))
+{
+    string line;
+    while ((line = reader.ReadLine()) != null)
+    {
+        Console.WriteLine(line);
+    }
+}
+```
+
+**3. Read Asynchronously (UI or Web Apps)**
+
+To avoid blocking the main thread in responsive applications (like ASP.NET, WPF, or MAUI), use the async equivalents:
+
+```csharp
+using System.IO;
+using System.Threading.Tasks;
+
+public async Task ReadFileAsync(string filePath)
+{
+    string content = await File.ReadAllTextAsync(filePath);
+    // Or: string[] lines = await File.ReadAllLinesAsync(filePath);
+}
+```
+
+**4. Read Raw Bytes (Binary Files)**
+
+For images, PDFs, or other non-text files, read the raw byte array:
+
+```csharp
+byte[] fileBytes = File.ReadAllBytes("image.png");
+```
+
+**Which Method Should You Choose?**
+
+| Method | Return Type | Best Use Case | Memory Usage |
+| :--- | :--- | :--- | :--- |
+| **`File.ReadAllText`** | `string` | Small text files needed as one block | High (loads whole file) |
+| **`File.ReadAllLines`** | `string[]` | Small text files needing random line access | High (loads whole file) |
+| **`File.ReadLines`** | `IEnumerable<string>` | Large text files processed sequentially | Low (streams one line at a time) |
+| **`StreamReader`** | `Stream` / `string` | Custom buffer sizes, encodings, or parsing | Low (streams data) |
+| **`File.ReadAllBytes`** | `byte[]` | Binary files (images, executables, audio) | High (loads whole file) |
 
 <div align="right">
     <b><a href="#table-of-contents">↥ back to top</a></b>
@@ -10660,48 +8503,103 @@ while (true)
 
 ## Q. How do you write to a file in C#?
 
-**Example:**
+In C#, you can write data to a file using the **System.IO** namespace. The most common methods are `File.WriteAllText()`, `File.WriteAllLines()`, `FileAppendAllText()`, `StreamWriter`, and `FileSystem`. 
 
-```cs
-// 1. File.WriteAllText — overwrites (or creates) the file
-await File.WriteAllTextAsync("output.txt", "Hello, .NET 10!");
+**1. Overwrite a File (Create or Replace)**
 
-// 2. File.WriteAllLines — writes each string as a line
-string[] lines = ["Line 1", "Line 2", "Line 3"];
-await File.WriteAllLinesAsync("output.txt", lines);
+Use `File.WriteAllText` to write a single string, or `File.WriteAllLines` to write a collection of strings (one per line). Both methods create the file if it doesn\'t exist, or **overwrite** it completely if it does.
 
-// 3. File.WriteAllBytes — binary data
-byte[] data = [0x50, 0x4B, 0x03, 0x04]; // ZIP magic bytes
-await File.WriteAllBytesAsync("archive.bin", data);
+```csharp
+using System.IO;
 
-// 4. StreamWriter — write line-by-line (useful for logging)
-await using var writer = new StreamWriter("log.txt", append: false);
-await writer.WriteLineAsync($"{DateTime.UtcNow:O} - App started");
-await writer.WriteLineAsync("Processing...");
-// Flushed and closed at end of using block
+string filePath = "output.txt";
 
-// 5. FileStream — raw bytes, full control
-await using var fs = new FileStream("data.bin",
-    FileMode.Create, FileAccess.Write, FileShare.None, 4096, useAsync: true);
-byte[] bytes = System.Text.Encoding.UTF8.GetBytes("Hello binary world");
-await fs.WriteAsync(bytes);
+// Option A: Write a single string
+File.WriteAllText(filePath, "Hello, World!");
 
-// 6. File.OpenWrite / File.Create — quick FileStream shortcuts
-await using var quick = File.Create("temp.txt");
-await quick.WriteAsync("quick write"u8.ToArray());
-
-// 7. Atomic write pattern — write to temp, then rename (avoids partial writes)
-string target = "config.json";
-string temp   = target + ".tmp";
-await File.WriteAllTextAsync(temp, System.Text.Json.JsonSerializer.Serialize(new { key = "val" }));
-File.Move(temp, target, overwrite: true); // atomic on same volume
+// Option B: Write an array or list of lines
+string[] lines = { "First line", "Second line", "Third line" };
+File.WriteAllLines(filePath, lines);
 ```
+
+**2. Append to an Existing File**
+
+To add content to the end of a file without erasing existing data, use `File.AppendAllText` or `File.AppendAllLines`:
+
+```csharp
+using System;
+using System.IO;
+
+string filePath = "log.txt";
+
+// Append a single string (adds a newline manually via Environment.NewLine)
+File.AppendAllText(filePath, "New log entry" + Environment.NewLine);
+
+// Append multiple lines automatically
+string[] newEntries = { "Entry 1", "Entry 2" };
+File.AppendAllLines(filePath, newEntries);
+```
+
+**3. Write Incrementally or Handle Large Data (`StreamWriter`)**
+
+When generating large files or writing inside a loop, opening and closing the file repeatedly with `File.AppendAllText` is slow. Instead, keep a `StreamWriter` open inside a `using` block:
+
+```csharp
+using System.IO;
+
+string filePath = "large_output.txt";
+
+// Pass 'true' as the second parameter to append; 'false' (default) overwrites
+using (StreamWriter writer = new StreamWriter(filePath, append: false))
+{
+    for (int i = 1; i <= 1000; i++)
+    {
+        writer.WriteLine($"Line number {i}");
+    }
+}
+```
+
+**4. Write Asynchronously (Web or UI Apps)**
+
+To prevent blocking the main thread in responsive applications, use the `Async` equivalents:
+
+```csharp
+using System.IO;
+using System.Threading.Tasks;
+
+public async Task WriteFileAsync(string filePath, string content)
+{
+    await File.WriteAllTextAsync(filePath, content);
+    // Or: await File.AppendAllTextAsync(filePath, content);
+}
+```
+
+**5. Write Raw Bytes (Binary Files)**
+
+For saving images, PDFs, or serialized binary data, pass a `byte[]` array to `File.WriteAllBytes`:
+
+```csharp
+byte[] data = { 0x48, 0x65, 0x6C, 0x6C, 0x6F };
+File.WriteAllBytes("binary.dat", data);
+```
+
+**Which Method Should You Choose?**
+
+| Method | Behavior | Best Use Case |
+| :--- | :--- | :--- |
+| **`File.WriteAllText`** | Overwrites / Creates | Saving a single string or small text block |
+| **`File.WriteAllLines`** | Overwrites / Creates | Saving an array or `List<string>` at once |
+| **`File.AppendAllText`** | Appends / Creates | Quickly adding a single log entry or line |
+| **`StreamWriter`** | Overwrites or Appends | Writing inside loops or generating large files |
+| **`File.WriteAllBytes`** | Overwrites / Creates | Saving binary files (images, audio, PDFs) |
 
 <div align="right">
     <b><a href="#table-of-contents">↥ back to top</a></b>
 </div>
 
 ## Q. What is the difference between `File.ReadAllText` and `File.ReadAllLines` in C#?
+
+The primary difference is their return type and how they structure the file\'s content: `File.ReadAllText` returns the entire file as a **single string**, whereas `File.ReadAllLines` splits the file by line breaks and returns a `string[]` array.
 
 | | `File.ReadAllText` | `File.ReadAllLines` |
 |-|-------------------|---------------------|
@@ -10716,27 +8614,17 @@ File.Move(temp, target, overwrite: true); // atomic on same volume
 ```cs
 // File content: "Hello\nWorld\nFoo"
 
-// ReadAllText — one string with newlines intact
-string all = await File.ReadAllTextAsync("data.txt");
-Console.WriteLine(all.Length);      // includes \n characters
-Console.WriteLine(all.Contains('\n')); // true
+// 1. ReadAllText: One single string (keeps \n)
+string text = File.ReadAllText("data.txt"); 
+Console.WriteLine(text.Length);          // 15 (includes \n)
 
-// ReadAllLines — array, newlines stripped
-string[] lines = await File.ReadAllLinesAsync("data.txt");
-Console.WriteLine(lines.Length);    // 3
-Console.WriteLine(lines[0]);        // Hello
-Console.WriteLine(lines[1]);        // World
+// 2. ReadAllLines: String array in memory (removes \n)
+string[] lines = File.ReadAllLines("data.txt"); 
+Console.WriteLine(lines[0]);             // "Hello"
 
-// File.ReadLines — lazy (no full load) — best for large files
-int lineCount = 0;
-foreach (string line in File.ReadLines("data.txt"))
-    lineCount++;
-Console.WriteLine(lineCount); // 3
-
-// When to choose:
-// ReadAllText  ’ parse JSON/XML/config as a whole string
-// ReadAllLines ’ process CSV/log line by line but file fits in memory
-// ReadLines    ’ large files that don\'t fit in memory (streaming)
+// 3. ReadLines: Streams one line at a time (best for large files)
+int count = File.ReadLines("data.txt").Count(); 
+Console.WriteLine(count);                // 3
 ```
 
 <div align="right">
@@ -10745,45 +8633,77 @@ Console.WriteLine(lineCount); // 3
 
 ## Q. How do you append text to an existing file in C#?
 
-**Example:**
+To append text to an existing file in C#, use **`File.AppendAllText`** for a single string, **`File.AppendAllLines`** for multiple lines, or **`StreamWriter`** when you need to write repeatedly inside a loop. All three methods automatically create the file if it does not already exist.
 
-```cs
-// 1. File.AppendAllText — simplest
-await File.AppendAllTextAsync("log.txt", $"{DateTime.UtcNow:O} - event\n");
+**1. Append a single string (`File.AppendAllText()`)**
 
-// 2. File.AppendAllLines — appends multiple lines
-string[] newLines = ["Entry 1", "Entry 2"];
-await File.AppendAllLinesAsync("log.txt", newLines);
+Use `File.AppendAllText()` from the `System.IO` namespace for quick, one-off text additions. Note that it does not automatically add a newline at the end unless you include `Environment.NewLine` or `\n`.
 
-// 3. StreamWriter with append: true
-await using var writer = new StreamWriter("log.txt", append: true);
-await writer.WriteLineAsync($"[{DateTime.UtcNow:HH:mm:ss}] Application started");
+```csharp
+using System;
+using System.IO;
 
-// 4. FileStream with FileMode.Append
-await using var fs = new FileStream("log.txt",
-    FileMode.Append, FileAccess.Write, FileShare.None, 4096, useAsync: true);
-byte[] entry = System.Text.Encoding.UTF8.GetBytes("appended line\n");
-await fs.WriteAsync(entry);
-
-// 5. High-frequency logging — keep StreamWriter open (don\'t reopen each write)
-public sealed class FileLogger : IAsyncDisposable
+class Program
 {
-    private readonly StreamWriter _writer;
-    public FileLogger(string path) =>
-        _writer = new StreamWriter(path, append: true) { AutoFlush = false };
-
-    public async Task LogAsync(string message)
+    static void Main()
     {
-        await _writer.WriteLineAsync($"{DateTime.UtcNow:O} {message}");
-        await _writer.FlushAsync(); // or batch and flush periodically
-    }
+        string filePath = @"C:\Files\file.txt";
+        string text = "This is a new line text.";
 
-    public async ValueTask DisposeAsync() => await _writer.DisposeAsync();
+        File.AppendAllText(filePath, text + Environment.NewLine);
+        Console.WriteLine("Text appended successfully!");
+    }
+}
+```
+
+**2. Append multiple lines (`File.AppendAllLines()`)**
+
+Use `File.AppendAllLines` when you have a collection of strings (like a `string[]` or `List<string>`). Each element is written on its own line.
+
+```csharp
+using System.Collections.Generic;
+using System.IO;
+
+string filePath = @"C:\Files\log.txt";
+List<string> lines = new()
+{
+    "First log entry.",
+    "Second log entry.",
+    "Third log entry."
+};
+
+File.AppendAllLines(filePath, lines);
+```
+
+**3. Append continuously in a loop (`StreamWriter()`)**
+
+Opening and closing a file repeatedly inside a loop hurts performance. Instead, pass `append: true` to `StreamWriter` inside a `using` block so the file stays open until all writes finish.
+
+```csharp
+using System.IO;
+
+string filePath = @"C:\Files\log.txt";
+
+using (StreamWriter writer = new StreamWriter(filePath, append: true))
+{
+    for (int i = 1; i <= 3; i++)
+    {
+        writer.WriteLine($"Loop entry #{i}");
+    }
 }
 
-await using var logger = new FileLogger("app.log");
-await logger.LogAsync("Server started");
+Console.WriteLine("Text appended successfully!");
 ```
+
+*(Alternatively, you can call `File.AppendText(filePath)` which returns a `StreamWriter` already configured in append mode).*
+
+**Which method should you choose?**
+
+| Method | Best Use Case | Adds Newline Automatically? | Async Equivalent |
+| :--- | :--- | :--- | :--- |
+| **`File.AppendAllText`** | Appending a single block of text in one call | No | `File.AppendAllTextAsync` |
+| **`File.AppendAllLines`** | Appending an array or list of strings | Yes (after each item) | `File.AppendAllLinesAsync` |
+| **`StreamWriter(..., true)`** | Appending inside loops or streaming large data | Only with `.WriteLine()` | `writer.WriteLineAsync()` |
 
 <div align="right">
     <b><a href="#table-of-contents">↥ back to top</a></b>
@@ -10791,51 +8711,53 @@ await logger.LogAsync("Server started");
 
 ## Q. How do you check if a file exists in C#?
 
+To check if a file exists in C#, use **`File.Exists(string path)`** from the **System.IO** namespace, which returns `true` if the file exists and you have permission to read it, and `false` otherwise.
+
+**1. Using File.Exists**
+
 **Example:**
 
 ```cs
-// 1. File.Exists — synchronous check (thread-safe to call)
-if (File.Exists("config.json"))
+using System;
+using System.IO;
+
+class Program
 {
-    string config = await File.ReadAllTextAsync("config.json");
-    Console.WriteLine(config);
+    static void Main()
+    {
+        string filePath = @"C:Files\file.txt";
+
+        if(File.Exists(filePath))
+        {
+            Console.WriteLine("File exists.");
+        }
+        else 
+        {
+            Console.WriteLine("File does not exists.");
+        }
+    }
+}
+```
+
+**2. Using FileInfo.Exists()**
+
+If you also plan to inspect file properties (such as size, creation time, or attributes) or perform multiple operations on the same file, instantiate a FileInfo object. FileInfo caches file metadata on the first lookup
+
+```cs
+using System.IO;
+
+string filePath = @"C:\Files\file.txt";
+
+FileInfo file = new FileInfo(filePath);
+
+if(file.Exists)
+{
+    Console.WriteLine("File exists");
 }
 else
 {
-    Console.WriteLine("Config not found, using defaults");
+    Console.WriteLine("File does not exist.");
 }
-
-// 2. Directory.Exists — for directories
-if (!Directory.Exists("logs"))
-    Directory.CreateDirectory("logs");
-
-// 3. FileInfo.Exists — when you need other file metadata too
-var fi = new FileInfo("data.csv");
-if (fi.Exists)
-    Console.WriteLine($"Size: {fi.Length} bytes, Modified: {fi.LastWriteTimeUtc}");
-
-// 4.  TOCTOU race condition — check-then-use is not atomic
-// Between Exists() check and the Open(), file could be deleted.
-// Safer: just open and handle the exception
-try
-{
-    string content = await File.ReadAllTextAsync("data.txt");
-    // process...
-}
-catch (FileNotFoundException)
-{
-    Console.WriteLine("File not found — skipping");
-}
-catch (UnauthorizedAccessException)
-{
-    Console.WriteLine("No permission to read file");
-}
-
-// 5. Path combiners — avoid hardcoded separators
-string basePath = AppContext.BaseDirectory;
-string filePath = Path.Combine(basePath, "data", "config.json");
-bool exists     = File.Exists(filePath);
-Console.WriteLine($"{filePath} exists: {exists}");
 ```
 
 <div align="right">
@@ -10844,55 +8766,65 @@ Console.WriteLine($"{filePath} exists: {exists}");
 
 ## Q. What is the purpose of the `StreamReader` and `StreamWriter` classes in C#?
 
-`StreamReader` and `StreamWriter` are text-oriented wrappers around a `Stream` that handle **character encoding** automatically. They read/write decoded text rather than raw bytes.
+The `StreamReader` and `StreamWriter` classes in C# (inside `System.IO`) read and write character-based text to and from underlying streams using a specific character encoding (such as UTF-8).
 
-**Example:**
+**1. StreamReader in C#:**
+
+StreamReader is used to read text data from a file, either line by line or all at once.
 
 ```cs
-// StreamReader — read text from any Stream
-// 1. From file path (convenience constructor)
-await using var reader = new StreamReader("data.txt", System.Text.Encoding.UTF8);
+// Reading a file using StreamReader
 
-// Read entire content
-string all = await reader.ReadToEndAsync();
+using System;
+using System.IO;
 
-// Read line by line
-string? line;
-while ((line = await reader.ReadLineAsync()) is not null)
-    Console.WriteLine(line);
+class Program
+{
+    static void Main()
+    {
+        using (StreamReader reader = new StreamReader("file.txt"))
+        {
+            string? line;
 
-// Check end-of-stream
-Console.WriteLine($"AtEnd: {reader.EndOfStream}");
+            while ((line = reader.ReadLine()) != null)
+            {
+                Console.WriteLine(line);
+            }
+        }
+    }
+}
+```
 
-// 2. From any Stream (e.g., HTTP response, MemoryStream)
-using var response = await new HttpClient().GetStreamAsync("https://example.com");
-using var sr       = new StreamReader(response);
-string html        = await sr.ReadToEndAsync();
+**2. StreamWriter in C#**
 
-// StreamWriter — write text to any Stream
-// 1. To file
-await using var writer = new StreamWriter("output.txt",
-    append: false,
-    encoding: System.Text.Encoding.UTF8);
+StreamWriter is used to write text data to a file.
 
-await writer.WriteAsync("Hello ");
-await writer.WriteLineAsync("World");
-await writer.WriteLineAsync($"Time: {DateTime.UtcNow}");
-// writer.FlushAsync() called automatically on dispose
+It can:
 
-// 2. AutoFlush — flush after every write (useful for log files)
-var logWriter = new StreamWriter("log.txt", append: true) { AutoFlush = true };
-await logWriter.WriteLineAsync("Started");
-await logWriter.DisposeAsync();
+- Create a new file.
+- Override an existing file.
+- Append text to an existing file.
 
-// 3. Write to MemoryStream (no file I/O)
-await using var ms      = new MemoryStream();
-await using var msWriter = new StreamWriter(ms, leaveOpen: true);
-await msWriter.WriteLineAsync("in-memory text");
-await msWriter.FlushAsync();
-ms.Position = 0;
-using var msReader = new StreamReader(ms);
-Console.WriteLine(await msReader.ReadToEndAsync()); // in-memory text
+```cs
+// Writing to a file using StreamWriter
+
+using System;
+using System.IO;
+
+class Program
+{
+    static void Main()
+    {
+        using (StreamWriter writer = new StramWriter("file.txt"))
+        {
+            writer.WriteLine("Hello World");
+            writer.WriteLine("Welcome to C#");
+            writer.WriteLine("Learning StreamWriter");
+        }
+
+        Console.WriteLine("File written successfully");
+    }
+}
 ```
 
 <div align="right">
@@ -10901,69 +8833,75 @@ Console.WriteLine(await msReader.ReadToEndAsync()); // in-memory text
 
 ## Q. How do you handle exceptions when working with files in C#?
 
-**Example:**
+In C#, File exceptions are handled using try, catch, and finally blocks to prevent from crashing when file operations fail.
+
+**Common File Exceptions in C#**
+
+|Exception                  | Description                 |
+|:--------------------------|:----------------------------|
+|FileNotFoundException      | File does not exist         |
+|DirectoryNotFoundException | Directory path does not exists|
+|UnauthorizedAccessException|Insufficient permission to access the file|
+|IOException                |File is locked or another I/O error occurs|
+|PathTooLongException       |File path exceeds supported limits|
+|ArgumentException          |Invalid argument supplied     |
+|NotSupportedException      |Unsupported path or operation |
+
+**1. Basic Exception Handling using try-catch:**
 
 ```cs
-// Common file I/O exceptions:
-// FileNotFoundException    — file does not exist
-// DirectoryNotFoundException — directory does not exist
-// UnauthorizedAccessException — no read/write permission
-// IOException              — disk full, file locked, I/O error
-// PathTooLongException     — path exceeds OS limit
-// NotSupportedException    — invalid path format
+using System;
+using System.IO;
 
-public async Task<string?> ReadFileSafeAsync(string path)
+class Program
 {
-    try
-    {
-        return await File.ReadAllTextAsync(path);
-    }
-    catch (FileNotFoundException)
-    {
-        Console.WriteLine($"File not found: {path}");
-        return null;
-    }
-    catch (UnauthorizedAccessException)
-    {
-        Console.WriteLine($"Access denied: {path}");
-        return null;
-    }
-    catch (IOException ex)
-    {
-        Console.WriteLine($"I/O error reading {path}: {ex.Message}");
-        return null;
-    }
-}
-
-// Ensure streams are always closed — use 'await using' or 'using'
-public async Task WriteFileSafeAsync(string path, string content)
-{
-    await using var writer = new StreamWriter(path); // disposed even on exception
-    await writer.WriteAsync(content);
-}
-
-// File sharing conflicts — retry with backoff
-public async Task<string> ReadWithRetryAsync(string path, int maxAttempts = 3)
-{
-    for (int attempt = 1; attempt <= maxAttempts; attempt++)
+    static void Main()
     {
         try
         {
-            return await File.ReadAllTextAsync(path);
+            string content = File.ReadAllText("file.txt");
+            Console.WriteLine(content);
         }
-        catch (IOException) when (attempt < maxAttempts)
+        catch (FileNotFoundException ex)
         {
-            await Task.Delay(200 * attempt); // exponential backoff
+            Console.WriteLine("File not found: " + ex.Message);
+        }
+        catch (UnauthorizedAccessException ex) 
+        {
+            Console.WriteLine("Access denied: " + ex.Message);
+        }
+        catch (IOException ex)
+        {
+            Console.WriteLine("File operation failed: " + ex.Message);
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine("Unexpected error: " + ex.Message);
         }
     }
-    throw new IOException($"Could not read {path} after {maxAttempts} attempts");
 }
+```
 
-// Check before delete (avoids exception for common case)
-public void DeleteIfExists(string path)
+**2. Using `using` with Exception Handling**
+
+The `using` statement automatically disposes of file resources, even when exceptions occur.
+
+```cs
+try
 {
-    try { File.Delete(path); }
-    catch (FileNotFoundException) { /* already gone — fine */ }
+    using (StreamReader reader = new StreamReader("file.txt"))
+    {
+        string content = reader.ReadToEnd();
+        Console.WriteLine(content);
+    }
+}
+catch (FileNotFoundException ex)
+{
+    Console.WriteLine("File not found: " + ex.Message);
+}
+catch (IOException ex)
+{
+    Console.WriteLine("File reading failed: " + ex.Message);
 }
 ```
 
@@ -10973,49 +8911,70 @@ public void DeleteIfExists(string path)
 
 ## Q. How do you delete a file in C#?
 
-**Example:**
+To delete a file in C#, use the `File.Delete()` static method or `FileInfo.Delete()` instance method from the **System.IO** namespace. Both methods permanently delete the file (bypassing the Recycle Bin) and do not throw an exception if the file does not exist.
+
+**1. Using File.Delete()**
+
+Use `File.Delete(string path)` for quick, one-off deletions where you already have the file path.
 
 ```cs
-// 1. File.Delete — throws if path is a directory or access denied; silent if not found
-File.Delete("temp.txt");
+using System;
+using System.IO;
 
-// 2. Safe delete — suppress FileNotFoundException
-public static void DeleteIfExists(string path)
+string filePath = "file.txt";
+
+try
 {
-    try { File.Delete(path); }
-    catch (FileNotFoundException) { }
+    if (File.Exists(filePath))
+    {
+        File.Delete(filePath);
+        Console.WriteLine("File deleted successfully.");
+    }
+    else
+    {
+        Console.WriteLine("File does not exist.");
+    }
 }
-
-// 3. Check + delete (note: TOCTOU race — prefer try/catch above)
-if (File.Exists("temp.txt"))
-    File.Delete("temp.txt");
-
-// 4. FileInfo.Delete
-var fi = new FileInfo("old.log");
-if (fi.Exists) fi.Delete();
-
-// 5. Delete directory (empty)
-Directory.Delete("emptyFolder");
-
-// 6. Delete directory and all contents recursively
-Directory.Delete("outputFolder", recursive: true);
-
-// 7. Move to recycle bin (Windows only — via P/Invoke or FileSystem.DeleteFile)
-// dotnet add package Microsoft.VisualBasic (included in .NET)
-Microsoft.VisualBasic.FileIO.FileSystem.DeleteFile(
-    "file.txt",
-    Microsoft.VisualBasic.FileIO.UIOption.OnlyErrorDialogs,
-    Microsoft.VisualBasic.FileIO.RecycleOption.SendToRecycleBin);
-
-// 8. Delete multiple files matching a pattern
-foreach (string file in Directory.GetFiles("logs", "*.log"))
-    File.Delete(file);
-
-// Or with LINQ
-Directory.EnumerateFiles("logs", "*.tmp")
-         .ToList()
-         .ForEach(File.Delete);
+catch (UnauthorizedAccessException)
+{
+    Console.WriteLine("Access denied or the file is marked as Read-Only.");
+}
+catch (IOException ex)
+{
+    Console.WriteLine($"File is currently in use by another process: {ex.Message}");
+}
 ```
+
+**2. Using FileInfo.Delete()**
+
+Use `FileInfo` if you are already working with file properties (like size, creation date, or attributes) before deleting it.
+
+```cs
+using System.IO;
+
+var fileInfo = new FileInfo("file.txt");
+
+if (fileInfo.Exists)
+{
+    // Optional: Remove ReadOnly attribute if needed before deleting
+    if (fileInfo.IsReadOnly)
+    {
+        fileInfo.IsReadOnly = false;
+    }
+
+    fileInfo.Delete();
+}
+```
+
+**`File.Delete()` vs `FileInfo.Delete()`**
+
+|Feature  | File.Delete() | FileInfo.Delete() |
+|:--------|:---------------|:-----------------|
+|Type     |Static method   |Instance method   |
+|Namespace|System.IO       |System.IO         |
+|Requires object creation|No | Yes            |
+|Deletes a file|Yes      |Yes                |
+|Best suited for|Simple file operations|Object-oriented file management|
 
 <div align="right">
     <b><a href="#table-of-contents">↥ back to top</a></b>
@@ -11023,48 +8982,104 @@ Directory.EnumerateFiles("logs", "*.tmp")
 
 ## Q. What is the difference between `FileStream` and `MemoryStream` in C#?
 
-| | `FileStream` | `MemoryStream` |
-|-|-------------|----------------|
-| **Backing store** | File on disk | In-memory byte array |
-| **Persistence** | Data persists after app exits | Lost when stream is disposed/app exits |
-| **Size limit** | Disk capacity | Available RAM |
-| **Performance** | Slower (disk I/O) | Very fast (RAM) |
-| **Async** | … `useAsync: true` | (but completes synchronously) |
-| **Use case** | Read/write actual files | Temporary buffers, unit testing, serialisation |
-| **Seek** | … (seekable) | … (seekable) |
+In C#, `FileStream` and `MemoryStream` are classes in the `System.IO` namespace used to read and write data. The main difference is where the data is stored.
 
-**Example:**
+- `FileStream`: Reads and writes data directly to files on disk.
+- `MemoryStream`: Reads and writes data in memory (RAM), without requiring a physical file.
+
+**Key Differences between FileStream and MemoryStream:**
+
+|Feature |FileStream | MemoryStream |
+|:----------|:-------------|:-----------------
+|Namespace  |System.IO     | System.IO |
+|Storage    |Disk(file system) | RAM   |
+|Performace |Generally slower due to disk I/O| Generally faster |
+|Data persistence|Data remains after application|Data is temporary|
+|File required| Yes | No |
+|Memory usage | Uses a relatively small buffer|Stores data in memory|
+|Best suited for|Reading/Writing files | Temporary data processing|
+|Common use cases | Longs, documents, large files | API responses, serialization, temporary buffers|
+
+**Example: Write Data using FileStream**
 
 ```cs
-// FileStream — backed by disk
-await using var fs = new FileStream("data.bin",
-    FileMode.Create, FileAccess.ReadWrite, FileShare.None, 4096, useAsync: true);
-await fs.WriteAsync("Hello file"u8.ToArray());
-fs.Position = 0;
-var buf = new byte[10];
-await fs.ReadAsync(buf);
-Console.WriteLine(System.Text.Encoding.UTF8.GetString(buf)); // Hello file
+using System;
+using System.IO;
+using System.Text;
 
-// MemoryStream — in-memory, no file
-await using var ms = new MemoryStream(capacity: 256);
-await ms.WriteAsync("Hello memory"u8.ToArray());
-ms.Position = 0;
-var mbuf = new byte[12];
-await ms.ReadAsync(mbuf);
-Console.WriteLine(System.Text.Encoding.UTF8.GetString(mbuf)); // Hello memory
+class Program
+{
+    static void Main()
+    {
+        string filePath = @"C:\temp\file.txt";
 
-// Common pattern: serialise to MemoryStream, then copy to FileStream
-var obj = new { Name = "Alice", Age = 30 };
-await using var output = new MemoryStream();
-await System.Text.Json.JsonSerializer.SerializeAsync(output, obj);
-output.Position = 0;
-await using var file = File.Create("person.json");
-await output.CopyToAsync(file);
+        using (FileStream fs = new FileStream(
+            filePath, FileMode.Create, FileAccess.Write))
+        {
+            string text = "Hello FileStream";
 
-// MemoryStream.ToArray() — get all bytes
-byte[] allBytes = ms.ToArray(); // independent copy
-// GetBuffer() — get underlying buffer (may have extra bytes past Length)
+            byte[] data = Encoding.UTF8.GetBytes(text);
+
+            fs.Write(data, 0, data.Length);
+        }
+
+        Console.WriteLine("Data written successfully.");
+    }
+}
 ```
+
+**Explanation**
+
+- `FileStream` opens or creates a physical file.
+- `FileMode.Create` creates a new file or overwrites an existing one.
+- `Encoding.UTF8.GetBytes()` converts text into bytes.
+- `fs.Write()` writes those bytes to the file.
+- `using` automatically closes and disposes the stream.
+
+**Example: Write and Read using MemoryStream**
+
+```cs
+using System;
+using System.IO;
+using System.Text;
+
+class Program
+{
+    static void Main()
+    {
+        using (MemoryStream ms = new MemoryStream())
+        {
+            string text = "Hello MemoryStream";
+
+            byte[] data = Encoding.UTF8.GetBytes(text);
+
+            // Write data into memory
+            ms.Write(data, 0, data.Length);
+
+            // Reset position to beginning
+            ms.Position = 0;
+
+            // Read data from memory
+            byte[] buffer = new byte[ms.Length];
+
+            ms.Read(buffer, 0, buffer.Length);
+
+            string result = Encoding.UTF8.GetString(buffer);
+
+            Console.WriteLine(result);
+        }
+    }
+}
+```
+
+**Explanation**
+
+- `MemoryStream` creates an in-memory stream.
+- `Encoding.UTF8.GetBytes()` converts text into bytes.
+- `ms.Write()` stores bytes in memory.
+- `ms.Position = 0` resets the stream position.
+- `ms.Read()` reads bytes from memory.
+- `Encoding.UTF8.GetString()` converts bytes back into text.
 
 <div align="right">
     <b><a href="#table-of-contents">↥ back to top</a></b>
@@ -11072,49 +9087,110 @@ byte[] allBytes = ms.ToArray(); // independent copy
 
 ## Q. How do you copy a file in C#?
 
-**Example:**
+The standard way to copy a file in C# is by using the `File.Copy()` method from the `System.IO` namespace.
+
+**1. Using File.Copy() in C#**
 
 ```cs
-// 1. File.Copy — simplest
-File.Copy("source.txt", "destination.txt", overwrite: true);
+using System;
+using System.IO;
 
-// 2. Async copy via streams (for large files with progress)
-public static async Task CopyFileAsync(
-    string source, string dest, IProgress<long>? progress = null,
-    CancellationToken ct = default)
+class Program
 {
-    await using var src  = new FileStream(source, FileMode.Open,   FileAccess.Read,  FileShare.Read,  65536, useAsync: true);
-    await using var dst  = new FileStream(dest,   FileMode.Create, FileAccess.Write, FileShare.None, 65536, useAsync: true);
-    var buffer = new byte[65536];
-    long total = 0;
-    int  read;
-    while ((read = await src.ReadAsync(buffer, ct)) > 0)
+    static void Main()
     {
-        await dst.WriteAsync(buffer.AsMemory(0, read), ct);
-        total += read;
-        progress?.Report(total);
+        string sourcePath = @"C:\files\source.txt";
+        string destinationPath = @"D:\backup\source.txt";
+
+        File.Copy(sourcePath, destinationPath);
+
+        Console.WriteLine("File copied successfully!");
     }
 }
+```
 
-// Usage
-await CopyFileAsync("big.iso", "backup.iso",
-    new Progress<long>(bytes => Console.Write($"\r{bytes / 1_048_576} MB")));
+By default, `File.Copy()` throws an `IOException` if the destination file already exists.
 
-// 3. FileInfo.CopyTo
-var fi = new FileInfo("source.txt");
-fi.CopyTo("destination.txt", overwrite: true);
+**2. Copy a File and Overwrite an Existing File**
 
-// 4. Copy a directory recursively (.NET 7+)
-// dotnet: Directory has no built-in recursive copy; use helper
-static void CopyDirectory(string src, string dst)
+If the destination file already exists, you can overwrite it by passing `true` as the third parameter.
+
+```cs
+string source = @"C:\Files\source.txt";
+string destination = @"C:\Backup\source.txt";
+
+File.Copy(source, destination, true);
+```
+
+Here,
+
+- `true`: Overwrites the destination file if exists.
+- `false`: Throws an exception if the destination file exists.
+
+**3. Copy a File with Exception Handling**
+
+```cs
+using System;
+using System.IO;
+
+class Program
 {
-    Directory.CreateDirectory(dst);
-    foreach (string file in Directory.GetFiles(src))
-        File.Copy(file, Path.Combine(dst, Path.GetFileName(file)), overwrite: true);
-    foreach (string dir in Directory.GetDirectories(src))
-        CopyDirectory(dir, Path.Combine(dst, Path.GetFileName(dir)));
+    static void Main()
+    {
+        string source = @"C:\Files\source.txt";
+        string destination = @"D:\Backup\source.txt";
+
+       try
+        {
+            if (File.Exists(source))
+            {
+                File.Copy(source, destination, true);
+                Console.WriteLine("File copied successfully!");
+            }
+            else 
+            {
+                Console.WriteLine("Source file does not exist.");
+            }
+        } 
+        catch (IOException ex)
+        {
+            Console.WriteLine($"File error: {ex.Message}");
+        }
+        catch (UnauthorizedAccessException ex)
+        {
+            Console.WriteLine($"Access denied: {ex.Message}");
+        }
+    }
 }
 ```
+
+**4. Copy a File Using FileStream**
+
+```cs
+using System.IO;
+
+string source = @"C:\Files\source.txt";
+string destination = @"D:\Backup\source.txt";
+
+using FileStream sourceStream = new FileStream(source, FileMode.Open, FileAccess.Read);
+using FileStream destinationStream = new FileStream(destination, FileMode.Create, FileAccess.Write);
+
+sourceStream.CopyTo(destinationStream);
+```
+
+**When to use FileStream?**
+
+- When you need control over the copying process.
+- When copying large files with customized buffering.
+- When you need to track copying progress.
+
+**Summary of Methods**
+
+|Method	                 |Best Used For	        |Overwrite Support	    |Async Support|
+|:-----------------------|:---------------------|:---------------------|:-----------------------|
+|`File.Copy()`	         |Quick, one-line file copies using file paths.|	Yes (`overwrite: true`)|	No|
+|`FileInfo.CopyTo()`       |Copying when you already hold a `FileInfo` instance.|	Yes (`overwrite: true`)|	No|
+|`FileStream.CopyToAsync()`|Large files in async applications to prevent thread blocking.|	Yes (`File.Create` overwrites)|	Yes|
 
 <div align="right">
     <b><a href="#table-of-contents">↥ back to top</a></b>
@@ -11122,99 +9198,45 @@ static void CopyDirectory(string src, string dst)
 
 ## Q. How do you move a file in C#?
 
-**Example:**
+The standard way to move or rename a file in C# is by using the `File.Move()` method from the `System.IO` namespace.
+
+**1. Basic Usage:**
 
 ```cs
-// 1. File.Move — rename or move; throws if destination exists (use overwrite param)
-File.Move("old.txt", "new.txt");                     // error if new.txt exists
-File.Move("old.txt", "new.txt", overwrite: true);    // overwrites if exists
+using System;
+using System.IO;
 
-// 2. Move to a different directory
-File.Move("C:/source/report.pdf", "D:/archive/report.pdf", overwrite: true);
-
-// 3. FileInfo.MoveTo
-var fi = new FileInfo("data.csv");
-fi.MoveTo("archive/data.csv", overwrite: true);
-
-// 4. Move directory
-Directory.Move("OldFolder", "NewFolder"); // must be on same volume
-
-// 5. Atomic move (same volume — rename is atomic on Windows/Linux)
-File.Move("config.json.tmp", "config.json", overwrite: true);
-// On same filesystem this is a rename — atomic, no partial-write window
-
-// 6. Cross-volume move (copy + delete)
-public static async Task MoveAcrossVolumesAsync(string src, string dst, CancellationToken ct = default)
+class Program
 {
-    await using var source = new FileStream(src, FileMode.Open, FileAccess.Read, FileShare.None, 65536, useAsync: true);
-    await using var dest   = new FileStream(dst, FileMode.Create, FileAccess.Write, FileShare.None, 65536, useAsync: true);
-    await source.CopyToAsync(dest, ct);
-    source.Close(); // close before deleting
-    File.Delete(src);
-}
+    static void Main()
+    {
+        string sourceFile = @"C:\folder\file.txt";
+        string destinationFile = @"C:\archive\file.txt";
 
-// 7. Rename all files in a folder
-foreach (string file in Directory.EnumerateFiles("reports", "*.txt"))
-{
-    string newName = Path.ChangeExtension(file, ".md");
-    File.Move(file, newName, overwrite: false);
+        // Moves the file (throws an IOException if destinationFile already exists)
+        File.Move(sourceFile, destinationFile);
+    }
 }
 ```
 
-<div align="right">
-    <b><a href="#table-of-contents">↥ back to top</a></b>
-</div>
-
-## Q. What is the `FileInfo` class and how is it used?
-
-`FileInfo` provides **instance-based** file operations and rich metadata about a single file. Unlike the static `File` class, it performs only one security check at construction time — useful when you need to perform multiple operations on the same file.
-
-**Example:**
+**2. Move a File and Overwrite an Existing File**
 
 ```cs
-var fi = new FileInfo("report.csv");
+string sourceFile = @"C:\folder\file.txt";
+string destinationFile = @"D:\Backup\file.txt";
 
-// Metadata — no security check on each property
-Console.WriteLine($"Name:       {fi.Name}");           // report.csv
-Console.WriteLine($"Full path:  {fi.FullName}");
-Console.WriteLine($"Directory:  {fi.DirectoryName}");
-Console.WriteLine($"Extension:  {fi.Extension}");      // .csv
-Console.WriteLine($"Size:       {fi.Length} bytes");
-Console.WriteLine($"Created:    {fi.CreationTimeUtc}");
-Console.WriteLine($"Modified:   {fi.LastWriteTimeUtc}");
-Console.WriteLine($"Read-only:  {fi.IsReadOnly}");
-Console.WriteLine($"Exists:     {fi.Exists}");
+File.Move(sourceFile, destinationFile, true);
+```
 
-// Operations
-if (fi.Exists)
-{
-    // Open for reading
-    await using StreamReader reader = fi.OpenText();
-    string content = await reader.ReadToEndAsync();
+**3. Rename a File using File.Move()**
 
-    // Copy
-    FileInfo copy = fi.CopyTo("report_backup.csv", overwrite: true);
-    Console.WriteLine($"Copy size: {copy.Length}");
+```cs
+string oldPath = @"C:\folder\oldname.txt";
+string newPath = @"C:\folder\newname.txt";
 
-    // Move / rename
-    fi.MoveTo("archive/report.csv", overwrite: true);
+File.Move(oldPath, newPath);
 
-    // Delete
-    fi.Delete();
-}
-
-// Create / open with specific FileStream options
-await using FileStream fs = fi.Open(FileMode.OpenOrCreate, FileAccess.ReadWrite);
-
-// Refresh metadata cache (if file changed externally)
-fi.Refresh();
-Console.WriteLine($"Updated size: {fi.Length}");
-
-// DirectoryInfo — same concept for directories
-var di = new DirectoryInfo("logs");
-di.Create(); // no-op if already exists
-foreach (FileInfo logFile in di.GetFiles("*.log"))
-    Console.WriteLine($"{logFile.Name}: {logFile.Length} bytes");
+Console.WriteLine("File renamed successfully!");
 ```
 
 <div align="right">
@@ -11223,59 +9245,111 @@ foreach (FileInfo logFile in di.GetFiles("*.log"))
 
 ## Q. How do you read and write binary files in C#?
 
-**Example:**
+To read and write binary files in C#, you have two main approaches in the `System.IO` namespace: **`File.WriteAllBytes()` / `File.ReadAllBytes()`** for quick operations on entire files, and **`BinaryWriter` / `BinaryReader`** (paired with `FileStream`) for structured data or large files.
 
-```cs
-//  Writing binary data ————————————————————————————————————————————
+**1. Quick Read & Write (`File.WriteAllBytes` / `File.ReadAllBytes`)**
 
-// 1. File.WriteAllBytes
-byte[] raw = [0x89, 0x50, 0x4E, 0x47]; // PNG magic bytes
-await File.WriteAllBytesAsync("header.bin", raw);
+Use these methods when you want to read or write an entire file as a `byte[]` array in a single line:
 
-// 2. BinaryWriter — write typed primitives
-await using var fs     = new FileStream("data.bin", FileMode.Create, FileAccess.Write, FileShare.None, 4096, true);
-await using var writer = new BinaryWriter(fs, System.Text.Encoding.UTF8, leaveOpen: true);
+```csharp
+using System;
+using System.IO;
 
-writer.Write(42);              // int   (4 bytes)
-writer.Write(3.14);            // double (8 bytes)
-writer.Write("Hello");         // length-prefixed string
-writer.Write(true);            // bool   (1 byte)
-writer.Write((byte)0xFF);      // byte
+class Program
+{
+    static void Main()
+    {
+        string filePath = @"C:\folder\data.bin";
+        byte[] dataToWrite = { 0x48, 0x65, 0x6C, 0x6C, 0x6F };
 
-// 3. Span<byte> with FileStream (best performance, .NET 5+)
-await using var write = File.OpenWrite("span.bin");
-Span<byte> span = stackalloc byte[8];
-System.Buffers.Binary.BinaryPrimitives.WriteInt64LittleEndian(span, 123456789L);
-await write.WriteAsync(span.ToArray());
+        // Write all bytes to the file (creates or overwrites)
+        File.WriteAllBytes(filePath, dataToWrite);
 
-//  Reading binary data ————————————————————————————————————————————
-
-// 1. File.ReadAllBytes
-byte[] bytes = await File.ReadAllBytesAsync("data.bin");
-
-// 2. BinaryReader — read matching typed data
-await using var rfs    = new FileStream("data.bin", FileMode.Open, FileAccess.Read, FileShare.Read, 4096, true);
-await using var reader = new BinaryReader(rfs, System.Text.Encoding.UTF8, leaveOpen: true);
-
-int    number = reader.ReadInt32();    // 42
-double pi     = reader.ReadDouble();   // 3.14
-string text   = reader.ReadString();   // Hello
-bool   flag   = reader.ReadBoolean();  // true
-byte   b      = reader.ReadByte();     // 0xFF
-
-Console.WriteLine($"{number}, {pi}, {text}, {flag}, {b:X2}");
-
-// 3. Struct serialisation via MemoryMarshal (zero-copy)
-[System.Runtime.InteropServices.StructLayout(
-    System.Runtime.InteropServices.LayoutKind.Sequential, Pack = 1)]
-struct Header { public int Magic; public short Version; public long Timestamp; }
-
-await using var hfs = File.OpenRead("header.bin");
-byte[] hbuf = new byte[System.Runtime.InteropServices.Marshal.SizeOf<Header>()];
-await hfs.ReadExactlyAsync(hbuf);
-Header header = System.Runtime.InteropServices.MemoryMarshal
-    .Read<Header>(hbuf);
+        // Read all bytes back into an array
+        byte[] readData = File.ReadAllBytes(filePath);
+        Console.WriteLine($"Bytes read: {readData.Length}");
+    }
+}
 ```
+
+> **Note:** For async code, use `File.WriteAllBytesAsync()` and `File.ReadAllBytesAsync()`.
+
+**2. Structured Data (`BinaryWriter` and `BinaryReader`)**
+
+Use `BinaryWriter` and `BinaryReader` when writing or reading specific primitive data types (`int`, `double`, `bool`, `string`) sequentially in binary format:
+
+```csharp
+using System;
+using System.IO;
+
+class Program
+{
+    static void Main()
+    {
+        string filePath = @"C:\folder\player.bin";
+
+        // Writing structured binary data
+        using (FileStream fs = new FileStream(filePath, FileMode.Create))
+        using (BinaryWriter writer = new BinaryWriter(fs))
+        {
+            writer.Write(42);            // int (4 bytes)
+            writer.Write(99.5);          // double (8 bytes)
+            writer.Write(true);          // bool (1 byte)
+            writer.Write("PlayerOne");   // length-prefixed string
+        }
+
+        // Reading structured binary data (must match the exact write order and types)
+        using (FileStream fs = new FileStream(filePath, FileMode.Open))
+        using (BinaryReader reader = new BinaryReader(fs))
+        {
+            int id = reader.ReadInt32();
+            double score = reader.ReadDouble();
+            bool isActive = reader.ReadBoolean();
+            string name = reader.ReadString();
+
+            Console.WriteLine($"{name} (ID: {id}) - Score: {score}, Active: {isActive}");
+        }
+    }
+}
+```
+
+**3. Streaming Large Files (`FileStream`)**
+
+For large binary files (such as videos or disk images) where loading the entire file into memory isn\'t practical, read and write in chunks using a `FileStream`:
+
+```csharp
+using System;
+using System.IO;
+
+class Program
+{
+    static void Main()
+    {
+        string sourcePath = @"C:\folder\largefile.bin";
+        string destPath = @"C:\folder\copy.bin";
+        byte[] buffer = new byte[8192]; // 8 KB buffer
+
+        using FileStream readStream = new FileStream(sourcePath, FileMode.Open, FileAccess.Read);
+        using FileStream writeStream = new FileStream(destPath, FileMode.Create, FileAccess.Write);
+
+        int bytesRead;
+        while ((bytesRead = readStream.Read(buffer, 0, buffer.Length)) > 0)
+        {
+            writeStream.Write(buffer, 0, bytesRead);
+        }
+    }
+}
+```
+
+**Which Approach Should You Choose?**
+
+| Approach | Best Used For | Memory Usage |
+| :--- | :--- | :--- |
+| **`File.ReadAllBytes` / `WriteAllBytes`** | Small-to-medium files (e.g., images, PDFs) handled as a single byte array. | High (loads whole file into RAM) |
+| **`BinaryReader` / `BinaryWriter`** | Custom binary formats containing mixed primitive types (`int`, `string`, `bool`). | Low (reads/writes sequentially) |
+| **`FileStream` with buffer** | Very large files processed in chunks. | Very Low (fixed buffer size) |
+
+**Note**: In C#, reading and writing binary files is used to store and retrieve raw bytes directly, bypassing text encoding and formatting overhead
 
 <div align="right">
     <b><a href="#table-of-contents">↥ back to top</a></b>
@@ -11283,59 +9357,66 @@ Header header = System.Runtime.InteropServices.MemoryMarshal
 
 ## Q. How do you work with directories in C#?
 
-**Example:**
+In C#, directories (folders) are managed using the `Directory`, `DirectoryInfo`, and `Path` classes available in the `System.IO` namespace. These classes allow you to create, delete, move, rename, search, and retrieve information about directories.
 
-```cs
-// 1. Create directory (and parents)
-Directory.CreateDirectory("logs/2026/april"); // creates entire path, no error if exists
+- **`Directory` (Static Class):** Best for one-off operations like checking if a folder exists or creating a single path.
+- **`DirectoryInfo` (Instance Class):** Best when performing multiple operations on the same folder or inspecting properties like creation time and parent directories.
 
-// 2. Check existence
-bool exists = Directory.Exists("logs");
+**Example: Common Directory Operations**
 
-// 3. Delete
-Directory.Delete("emptyFolder");                  // must be empty
-Directory.Delete("fullFolder", recursive: true);  // deletes all contents
+```csharp
+using System;
+using System.IO;
 
-// 4. List contents
-string[] files   = Directory.GetFiles("logs");               // non-recursive
-string[] allCsvs = Directory.GetFiles("data", "*.csv", SearchOption.AllDirectories);
+string folderPath = @"C:\Temp\MyProject";
 
-// Lazy enumeration (better for large directories)
-foreach (string file in Directory.EnumerateFiles("logs", "*.log", new EnumerationOptions
+// 1. Create a directory (does nothing if it already exists)
+Directory.CreateDirectory(folderPath);
+
+// 2. Check if a directory exists
+if (Directory.Exists(folderPath))
 {
-    RecurseSubdirectories = true,
-    IgnoreInaccessible    = true,
-    MatchCasing           = MatchCasing.CaseInsensitive,
-}))
-{
-    Console.WriteLine(file);
+    Console.WriteLine("Folder exists!");
 }
 
-// 5. Move / rename directory
-Directory.Move("OldName", "NewName");
+// 3. List files and subdirectories (Enumerating is faster for large folders)
+foreach (string file in Directory.EnumerateFiles(folderPath, "*.txt"))
+{
+    Console.WriteLine($"File: {file}");
+}
 
-// 6. Get directory info
-var di = new DirectoryInfo("logs");
-Console.WriteLine($"Created: {di.CreationTimeUtc}");
-Console.WriteLine($"Files:   {di.GetFiles().Length}");
-Console.WriteLine($"Parent:  {di.Parent?.FullName}");
+foreach (string subDir in Directory.EnumerateDirectories(folderPath))
+{
+    Console.WriteLine($"Subfolder: {subDir}");
+}
 
-// 7. Special folders
-string desktop  = Environment.GetFolderPath(Environment.SpecialFolder.Desktop);
-string appData  = Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData);
-string tempPath = Path.GetTempPath();
-string tempFile = Path.GetTempFileName(); // creates a 0-byte temp file
+// 4. Move or rename a directory
+string newPath = @"C:\Temp\RenamedProject";
+if (Directory.Exists(folderPath) && !Directory.Exists(newPath))
+{
+    Directory.Move(folderPath, newPath);
+}
 
-Console.WriteLine($"Temp:    {tempPath}");
-Console.WriteLine($"AppData: {appData}");
-
-// 8. Path utilities
-string full    = Path.GetFullPath("../relative/path");
-string combined = Path.Combine("C:/data", "reports", "2026.csv");
-string dir     = Path.GetDirectoryName(combined)!;
-string name    = Path.GetFileNameWithoutExtension(combined); // 2026
-string ext     = Path.GetExtension(combined);                // .csv
+// 5. Delete a directory (true = delete contents recursively)
+if (Directory.Exists(newPath))
+{
+    Directory.Delete(newPath, recursive: true);
+}
 ```
+
+**`Directory` vs. `DirectoryInfo`**
+
+| Feature | `Directory` (Static) | `DirectoryInfo` (Instance) |
+| :--- | :--- | :--- |
+| **Usage Style** | Direct method calls (`Directory.Exists(path)`) | Object instantiation (`new DirectoryInfo(path)`) |
+| **Security Checks** | Performs security/permission checks on every call | Checks permissions once upon instantiation |
+| **Metadata Access** | Requires separate method calls (`GetCreationTime`) | Exposed directly as properties (`.CreationTime`, `.Parent`) |
+| **Best Use Case** | Simple, single-step folder tasks | Repeated operations or inspecting folder attributes |
+
+**Key Best Practices**
+
+- **Use `EnumerateFiles` over `GetFiles`:** `GetFiles()` loads every file path into memory at once, whereas `EnumerateFiles()` streams them one by one, preventing memory spikes in large directories.
+- **Use `Path.Combine`:** Always build folder paths with `Path.Combine("C:", "Temp", "Folder")` instead of string concatenation to handle OS path separators (`\` vs `/`) safely across Windows, Linux, and macOS.
 
 <div align="right">
     <b><a href="#table-of-contents">↥ back to top</a></b>
@@ -11343,353 +9424,71 @@ string ext     = Path.GetExtension(combined);                // .csv
 
 ## Q. How do you get the size of a file in C#?
 
-**Example:**
+To get the size of a file in C#, use the **`FileInfo.Length`** property from the `System.IO` namespace, which returns the file size in bytes as a `long`.
 
-```cs
-// 1. FileInfo.Length — most common
-var fi = new FileInfo("video.mp4");
-Console.WriteLine($"Size: {fi.Length:N0} bytes");
-Console.WriteLine($"Size: {fi.Length / 1_048_576.0:F2} MB");
+**1. Using `FileInfo.Length`**
 
-// 2. File.OpenRead + Stream.Length
-await using var fs = File.OpenRead("video.mp4");
-Console.WriteLine($"Stream length: {fs.Length:N0} bytes");
+This is the standard and most efficient way to check a file\'s size because it queries the operating system\'s file metadata without opening or reading the file contents.
 
-// 3. Static helper that formats size
-static string FormatSize(long bytes) => bytes switch
+```csharp
+using System;
+using System.IO;
+
+string filePath = "file.txt";
+FileInfo fileInfo = new FileInfo(filePath);
+
+if (fileInfo.Exists)
 {
-    < 1_024                 => $"{bytes} B",
-    < 1_048_576             => $"{bytes / 1_024.0:F1} KB",
-    < 1_073_741_824         => $"{bytes / 1_048_576.0:F2} MB",
-    _                       => $"{bytes / 1_073_741_824.0:F2} GB",
-};
-Console.WriteLine(FormatSize(new FileInfo("video.mp4").Length));
-
-// 4. Total size of a directory (recursive)
-static long GetDirectorySize(string path) =>
-    Directory.EnumerateFiles(path, "*", SearchOption.AllDirectories)
-             .Sum(f => new FileInfo(f).Length);
-
-Console.WriteLine(FormatSize(GetDirectorySize("C:/Users/me/Documents")));
-
-// 5. Check before read (avoid loading huge files)
-const long MaxAllowedBytes = 10 * 1_048_576; // 10 MB
-var info = new FileInfo("upload.bin");
-if (!info.Exists)         throw new FileNotFoundException();
-if (info.Length > MaxAllowedBytes)
-    throw new InvalidOperationException($"File too large: {FormatSize(info.Length)}");
-string content = await File.ReadAllTextAsync(info.FullName);
-```
-
-<div align="right">
-    <b><a href="#table-of-contents">↥ back to top</a></b>
-</div>
-
-## Q. What are DLL files, and what are the advantages of using them?
-
-A **DLL (Dynamic Link Library)** is a compiled binary (`.dll`) containing reusable code — types, methods, resources — that can be loaded and used by multiple applications at runtime.
-
-In .NET, every class library project compiles to a DLL. The runtime loads assemblies on demand via the CLR.
-
-```cs
-// Create a class library (DLL)
-// dotnet new classlib -n MathLibrary
-namespace MathLibrary;
-
-public static class Calculator
-{
-    public static int Add(int a, int b)      => a + b;
-    public static double Sqrt(double value)  => Math.Sqrt(value);
+    long sizeInBytes = fileInfo.Length;
+    Console.WriteLine($"File size: {sizeInBytes} bytes");
 }
-
-// Reference it in another project
-// dotnet add reference ../MathLibrary/MathLibrary.csproj
-// Or via NuGet: dotnet add package MathLibrary
-
-using MathLibrary;
-Console.WriteLine(Calculator.Add(3, 4));  // 7
-Console.WriteLine(Calculator.Sqrt(16));   // 4
-
-// Load a DLL at runtime (plugin architecture)
-using System.Reflection;
-
-var assembly = Assembly.LoadFrom("plugins/MyPlugin.dll");
-var type     = assembly.GetType("MyPlugin.PluginEntry")!;
-var instance = Activator.CreateInstance(type)!;
-var method   = type.GetMethod("Run")!;
-method.Invoke(instance, null);
-```
-
-**Advantages of DLL files:**
-
-| Advantage | Detail |
-|-----------|--------|
-| **Code reuse** | Share library across multiple apps without copying source |
-| **Separation of concerns** | Isolate layers (data, business, UI) into separate assemblies |
-| **Versioning** | Update a DLL independently without rebuilding all consumers |
-| **Lazy loading** | CLR loads DLLs on first use — faster startup |
-| **Plugin architecture** | Load DLLs dynamically at runtime |
-| **Reduced memory** | OS can share pages of the same DLL across processes |
-| **Encapsulation** | `internal` types hidden from consumers |
-
-<div align="right">
-    <b><a href="#table-of-contents">↥ back to top</a></b>
-</div>
-
-## Q. What is a `MemoryStream` in C#?
-
-`MemoryStream` is a `Stream` implementation that stores data in **in-memory byte arrays** — no file system or network I/O. It is seekable, readable, and writable.
-
-**Example:**
-
-```cs
-// 1. Basic write and read
-await using var ms = new MemoryStream();
-
-// Write
-byte[] data = System.Text.Encoding.UTF8.GetBytes("Hello MemoryStream!");
-await ms.WriteAsync(data);
-
-// Reset position to read from beginning
-ms.Position = 0;
-using var reader = new StreamReader(ms, leaveOpen: true);
-Console.WriteLine(await reader.ReadToEndAsync()); // Hello MemoryStream!
-
-// 2. Pre-populated (wraps existing byte array — read-only)
-byte[] existing = [1, 2, 3, 4, 5];
-using var ro = new MemoryStream(existing);
-Console.WriteLine(ro.ReadByte()); // 1
-
-// 3. Serialise an object to bytes
-var product = new { Id = 1, Name = "Laptop" };
-await using var output = new MemoryStream();
-await System.Text.Json.JsonSerializer.SerializeAsync(output, product);
-byte[] json = output.ToArray(); // independent copy
-Console.WriteLine(System.Text.Encoding.UTF8.GetString(json));
-// {"Id":1,"Name":"Laptop"}
-
-// 4. Use as pipe between two operations (no temp file)
-await using var compressed = new MemoryStream();
-await using (var gzip = new System.IO.Compression.GZipStream(
-    compressed, System.IO.Compression.CompressionLevel.Fastest, leaveOpen: true))
+else
 {
-    await gzip.WriteAsync("large text data to compress..."u8.ToArray());
-}
-Console.WriteLine($"Compressed: {compressed.Length} bytes");
-
-// 5. ToArray vs GetBuffer
-// ToArray()  — allocates a new byte[] trimmed to Length
-// GetBuffer()— returns internal buffer (may have excess capacity, no copy)
-byte[] trimmed  = ms.ToArray();          // safe, trimmed
-byte[] raw      = ms.GetBuffer();        // fast, may be larger than ms.Length
-long   capacity = ms.Capacity;
-```
-
-<div align="right">
-    <b><a href="#table-of-contents">↥ back to top</a></b>
-</div>
-
-## Q. What is the purpose of the `FileStream` class in C#?
-
-`FileStream` provides **low-level, byte-oriented access** to files on disk. It is the foundation for all higher-level file classes (`StreamReader`, `StreamWriter`, `BinaryReader`, etc.) and offers fine-grained control over file mode, access, sharing, buffering, and async I/O.
-
-```cs
-// Constructor options
-var fs = new FileStream(
-    path:        "data.bin",
-    mode:        FileMode.OpenOrCreate,  // Create, Open, Append, Truncate, CreateNew
-    access:      FileAccess.ReadWrite,   // Read, Write, ReadWrite
-    share:       FileShare.None,         // None, Read, Write, ReadWrite, Delete
-    bufferSize:  4096,
-    useAsync:    true);                  // enable async I/O (important on Windows)
-await using var _ = fs;
-
-// Write bytes
-await fs.WriteAsync("Hello FileStream"u8.ToArray());
-
-// Seek to start
-fs.Seek(0, SeekOrigin.Begin);
-// or: fs.Position = 0;
-
-// Read bytes
-var buf = new byte[16];
-int read = await fs.ReadAsync(buf);
-Console.WriteLine(System.Text.Encoding.UTF8.GetString(buf, 0, read)); // Hello FileStream
-
-// Properties
-Console.WriteLine($"Length:   {fs.Length}");
-Console.WriteLine($"Position: {fs.Position}");
-Console.WriteLine($"CanRead:  {fs.CanRead}");
-Console.WriteLine($"CanWrite: {fs.CanWrite}");
-Console.WriteLine($"CanSeek:  {fs.CanSeek}");
-
-// Flush to disk — ensure OS buffers are written
-await fs.FlushAsync();
-
-// Practical: copy file with progress
-static async Task CopyWithProgressAsync(string src, string dst, IProgress<double>? p = null)
-{
-    await using var r = new FileStream(src, FileMode.Open, FileAccess.Read, FileShare.Read, 65536, true);
-    await using var w = new FileStream(dst, FileMode.Create, FileAccess.Write, FileShare.None, 65536, true);
-    var buf = new byte[65536];
-    long total = 0, len = r.Length;
-    int n;
-    while ((n = await r.ReadAsync(buf)) > 0)
-    {
-        await w.WriteAsync(buf.AsMemory(0, n));
-        total += n;
-        p?.Report((double)total / len * 100);
-    }
+    Console.WriteLine("File not found.");
 }
 ```
 
-<div align="right">
-    <b><a href="#table-of-contents">↥ back to top</a></b>
-</div>
+* **Cached metadata.** `FileInfo` caches file attributes when first accessed. If the file changes on disk while you hold the `FileInfo` instance, call `fileInfo.Refresh()` before reading `.Length` again.
+* **Exceptions.** Accessing `.Length` on a file that does not exist throws a `FileNotFoundException`. Always verify `.Exists` or wrap the call in a `try-catch` block.
 
-## Q. What is the difference between `StreamReader` and `StreamWriter`?
+**2. Using `FileStream.Length`**
 
-| | `StreamReader` | `StreamWriter` |
-|-|---------------|----------------|
-| **Direction** | Read text from a Stream | Write text to a Stream |
-| **Base class** | `TextReader` | `TextWriter` |
-| **Key methods** | `Read`, `ReadLine`, `ReadToEnd`, `ReadLineAsync` | `Write`, `WriteLine`, `WriteAsync`, `WriteLineAsync` |
-| **Encoding** | Detects BOM or uses specified encoding | Uses specified encoding (default UTF-8 with BOM) |
-| **AutoFlush** | N/A | `AutoFlush` property — flush on every write |
-| **EndOfStream** | `EndOfStream` property | N/A |
+If you already have an open `FileStream` for reading or writing, check its `Length` property directly instead of creating a separate `FileInfo` object.
 
-```cs
-// StreamReader — reading
-await using var reader = new StreamReader("data.txt", System.Text.Encoding.UTF8);
+```csharp
+using System;
+using System.IO;
 
-// Read one character
-int ch = reader.Read(); // returns -1 at end
+string filePath = @"C:\Data\data.bin";
 
-// Read one line
-string? line = await reader.ReadLineAsync();
-
-// Read entire file
-string all = await reader.ReadToEndAsync();
-
-// Iterate lines
-while (!reader.EndOfStream)
-    Console.WriteLine(await reader.ReadLineAsync());
-
-// StreamWriter — writing
-await using var writer = new StreamWriter("output.txt",
-    append: false, encoding: System.Text.Encoding.UTF8)
+using (FileStream fs = new FileStream(filePath, FileMode.Open, FileAccess.Read))
 {
-    AutoFlush = false, // batch writes for performance
-    NewLine   = "\n",  // Unix-style line endings
-};
-
-await writer.WriteAsync("no newline");
-await writer.WriteLineAsync("with newline"); // appends NewLine
-await writer.FlushAsync(); // explicit flush when AutoFlush = false
-
-// Both wrap the same FileStream
-await using var shared = new FileStream("rw.txt", FileMode.OpenOrCreate, FileAccess.ReadWrite);
-await using var sw = new StreamWriter(shared, leaveOpen: true);
-await sw.WriteLineAsync("written");
-await sw.FlushAsync();
-shared.Position = 0;
-using var sr = new StreamReader(shared, leaveOpen: true);
-Console.WriteLine(await sr.ReadToEndAsync()); // written
-```
-
-<div align="right">
-    <b><a href="#table-of-contents">↥ back to top</a></b>
-</div>
-
-## Q. What is a `BinaryReader` in C#?
-
-`BinaryReader` reads **primitive types** from a stream in binary format — the exact byte representation of `int`, `double`, `string`, `bool`, etc. It is the reading counterpart of `BinaryWriter`.
-
-```cs
-// Typical workflow: write with BinaryWriter, read with BinaryReader
-// Writing
-await using var writeFs = new FileStream("record.bin", FileMode.Create);
-using var bw = new BinaryWriter(writeFs, System.Text.Encoding.UTF8);
-
-bw.Write(1001);             // int   — 4 bytes
-bw.Write("Alice");          // string — length prefix + UTF-8 bytes
-bw.Write(95_000.50m);       // decimal — 16 bytes
-bw.Write(true);             // bool   — 1 byte
-bw.Write(new byte[] { 0xDE, 0xAD, 0xBE, 0xEF }); // raw bytes
-
-// Reading — must read in the SAME order as written
-await using var readFs = new FileStream("record.bin", FileMode.Open);
-using var br = new BinaryReader(readFs, System.Text.Encoding.UTF8);
-
-int     id      = br.ReadInt32();       // 1001
-string  name    = br.ReadString();      // Alice
-decimal salary  = br.ReadDecimal();     // 95000.50
-bool    active  = br.ReadBoolean();     // true
-byte[]  magic   = br.ReadBytes(4);      // { 0xDE, 0xAD, 0xBE, 0xEF }
-
-Console.WriteLine($"Id={id}, Name={name}, Salary={salary:C}, Active={active}");
-
-// Available Read methods:
-// ReadByte / ReadBytes(n)
-// ReadInt16 / ReadInt32 / ReadInt64
-// ReadUInt16 / ReadUInt32 / ReadUInt64
-// ReadSingle (float) / ReadDouble
-// ReadDecimal
-// ReadBoolean
-// ReadChar / ReadChars(n)
-// ReadString (length-prefixed)
-// PeekChar — look without advancing position
-
-// Safe read with bounds check
-try { int val = br.ReadInt32(); }
-catch (EndOfStreamException) { Console.WriteLine("Unexpected end of file"); }
-```
-
-<div align="right">
-    <b><a href="#table-of-contents">↥ back to top</a></b>
-</div>
-
-## Q. What is the purpose of the `BinaryWriter` class in C#?
-
-`BinaryWriter` writes **primitive types** to a stream as their raw binary representation — compact, fast, and order-dependent. Ideal for custom binary file formats and inter-process/network protocols.
-
-```cs
-await using var fs = new FileStream("data.bin", FileMode.Create, FileAccess.Write);
-using var bw = new BinaryWriter(fs, System.Text.Encoding.UTF8, leaveOpen: false);
-
-// Write different types
-bw.Write((byte)0xFF);          // 1 byte
-bw.Write((short)32767);        // 2 bytes
-bw.Write(42);                  // int — 4 bytes
-bw.Write(123456789L);          // long — 8 bytes
-bw.Write(3.14f);               // float — 4 bytes
-bw.Write(3.141592653589793);   // double — 8 bytes
-bw.Write(9999.99m);            // decimal — 16 bytes
-bw.Write(true);                // bool — 1 byte
-bw.Write('A');                 // char — 2 bytes (UTF-16)
-bw.Write("Hello");             // length-prefixed string
-bw.Write(new byte[] { 1, 2, 3 }); // raw byte array (no length prefix)
-bw.Write(new byte[] { 10, 20, 30 }, offset: 0, count: 2); // partial array
-
-// Flush and inspect size
-bw.Flush();
-Console.WriteLine($"File size: {fs.Length} bytes");
-
-// Endianness: BinaryWriter/Reader use little-endian by default
-// For big-endian, use BinaryPrimitives:
-Span<byte> buf = stackalloc byte[4];
-System.Buffers.Binary.BinaryPrimitives.WriteInt32BigEndian(buf, 42);
-fs.Write(buf);
-
-// Practical: write a custom binary file header
-public static void WriteFileHeader(BinaryWriter bw, int version, int recordCount)
-{
-    bw.Write("MYAPP"u8.ToArray());    // 5-byte magic
-    bw.Write((byte)version);           // format version
-    bw.Write(recordCount);             // number of records
-    bw.Write(DateTimeOffset.UtcNow.ToUnixTimeSeconds()); // timestamp
+    long sizeInBytes = fs.Length;
+    Console.WriteLine($"Stream size: {sizeInBytes} bytes");
 }
 ```
+
+**3. Converting Bytes to KB, MB, or GB**
+
+Since `.Length` always returns bytes, divide by `1024.0` (for binary units like MiB/MB in Windows) or `1000.0` (for decimal SI units) to display human-readable sizes:
+
+```csharp
+long bytes = new FileInfo("video.mp4").Length;
+
+double kilobytes = bytes / 1024.0;
+double megabytes = kilobytes / 1024.0;
+double gigabytes = megabytes / 1024.0;
+
+Console.WriteLine($"{megabytes:F2} MB");
+```
+
+**Summary Comparison**
+
+| Method | Opens File? | Return Type | Best Used When |
+| :--- | :--- | :--- | :--- |
+| **`FileInfo.Length`** | No | `long` (bytes) | Checking the size of a file by path without reading its contents. |
+| **`FileStream.Length`** | Yes | `long` (bytes) | You already have an active `FileStream` open for I/O operations. |
+| **`File.ReadAllBytes(path).Length`** | Yes (loads all into RAM) | `int` (bytes) | **Avoid for size checks**—wastes memory and fails on files over 2 GB. |
 
 <div align="right">
     <b><a href="#table-of-contents">↥ back to top</a></b>
@@ -11697,7 +9496,7 @@ public static void WriteFileHeader(BinaryWriter bw, int version, int recordCount
 
 ## Q. What is the difference between `TextReader` and `TextWriter`?
 
-`TextReader` and `TextWriter` are **abstract base classes** for reading/writing sequences of characters. They decouple code from the underlying I/O source.
+In C#, `TextReader` and `TextWriter` are abstract base classes in the `System.IO` namespace used for sequential character I/O. `TextReader` reads a sequential series of characters (input), while `TextWriter` writes a sequential series of characters (output).
 
 | | `TextReader` | `TextWriter` |
 |-|-------------|-------------|
@@ -11707,43 +9506,55 @@ public static void WriteFileHeader(BinaryWriter bw, int version, int recordCount
 | **Async** | `ReadAsync`, `ReadLineAsync`, `ReadToEndAsync` | `WriteAsync`, `WriteLineAsync`, `FlushAsync` |
 | **Null** | `TextReader.Null` (discards reads) | `TextWriter.Null` (discards writes) |
 
+**1. Reading a text file using `TextReader`**
+
+Because `StreamReader` and `StringReader` inherit from `TextReader`, you can write methods that accept TextReader to read from either a file or a string interchangeably:
+
 ```cs
-// TextReader — accept any source
-static async Task ProcessTextAsync(TextReader reader)
+using System;
+using System.IO;
+
+class Program
 {
-    string? line;
-    while ((line = await reader.ReadLineAsync()) is not null)
-        Console.WriteLine(line.ToUpper());
+    static void Main()
+    {
+        static TextReader reader = new StreamReader("Employee.txt");
+
+        string? line;
+        while((line = reader.ReadLine()) != null)
+        {
+            Console.WriteLine(line);
+        }
+    }
 }
 
-// Works with StreamReader (file)
-await using var fileReader = new StreamReader("data.txt");
-await ProcessTextAsync(fileReader);
+// Output
+// Employee Name: Pradeep
+// Department: IT
+// Location: Bengaluru
+```
 
-// Works with StringReader (in-memory string)
-using var stringReader = new StringReader("Hello\nWorld\n.NET 10");
-await ProcessTextAsync(stringReader);
+**2. TextWriter** 
 
-// TextWriter — accept any destination
-static async Task WriteOutputAsync(TextWriter writer, IEnumerable<string> lines)
+Similarly, accepting `TextWriter` allows your code to write to a file, a string buffer, or `Console.Out` using the exact same logic:
+
+```cs
+using System;
+using System.IO;
+
+class Program
 {
-    foreach (var line in lines)
-        await writer.WriteLineAsync(line);
-    await writer.FlushAsync();
+    static void Main()
+    {
+        using TextWriter writer = new StreamWriter("Employee.txt");
+
+        write.WriteLine("Employee Name: Pradeep");
+        write.WriteLine("Department: IT");
+        write.WriteLine("Location: Bengaluru");
+
+        Console.WriteLine("File written sucessfully.");
+    }
 }
-
-// Write to file
-await using var fileWriter = new StreamWriter("output.txt");
-await WriteOutputAsync(fileWriter, ["Line 1", "Line 2"]);
-
-// Write to string (in-memory)
-await using var stringWriter = new StringWriter();
-await WriteOutputAsync(stringWriter, ["Line 1", "Line 2"]);
-Console.WriteLine(stringWriter.ToString()); // Line 1\nLine 2\n
-
-// Console.Out and Console.In are TextWriter/TextReader
-await WriteOutputAsync(Console.Out, ["Hello console"]);
-await ProcessTextAsync(Console.In); // reads from stdin
 ```
 
 <div align="right">
@@ -11752,113 +9563,47 @@ await ProcessTextAsync(Console.In); // reads from stdin
 
 ## Q. What is a `StringReader` in C#?
 
-`StringReader` is a `TextReader` that reads from an **in-memory string** instead of a file or network stream. It\'s useful for parsing strings using reader-based APIs without temporary files.
+In C#, `StringReader` is a class in the `System.IO` namespace that reads character data sequentially from an **in-memory** string. It inherits from the abstract `TextReader` class, allowing you to treat a standard string just like a stream or a file.
+
+**Example:**
 
 ```cs
-// 1. Basic line-by-line reading
-string multiline = "Line 1\nLine 2\nLine 3";
-using var reader = new StringReader(multiline);
+using System;
+using System.IO;
 
-string? line;
-while ((line = reader.ReadLine()) is not null)
-    Console.WriteLine(line);
-// Line 1
-// Line 2
-// Line 3
-
-// 2. Use async API (StringReader.ReadLineAsync returns immediately — no I/O)
-using var asyncReader = new StringReader("Hello\nWorld");
-while ((line = await asyncReader.ReadLineAsync()) is not null)
-    Console.WriteLine(line);
-
-// 3. Read one character at a time
-using var cr = new StringReader("ABC");
-int ch;
-while ((ch = cr.Read()) != -1)
-    Console.Write((char)ch); // A B C
-
-// 4. PeekChar — look without advancing
-using var pr = new StringReader("XYZ");
-Console.WriteLine((char)pr.Peek()); // X — not consumed
-Console.WriteLine((char)pr.Read()); // X — consumed
-
-// 5. Parse CSV-like content without creating a temp file
-static IEnumerable<string[]> ParseCsv(string csv)
+class Program
 {
-    using var reader = new StringReader(csv);
-    string? line;
-    while ((line = reader.ReadLine()) is not null)
-        yield return line.Split(',');
+    static void Main()
+    {
+        string text = "Hello World! \n Welcome to C#.";
+
+        using (StringReader reader = new StringReader(text))
+        {
+            string? line;
+
+            while((line = reader.ReadLine()) != null)
+            {
+                Console.WriteLine(line);
+            }
+        }
+    }
 }
 
-string data = "Alice,30,Engineer\nBob,25,Designer\nCarol,35,Manager";
-foreach (var row in ParseCsv(data))
-    Console.WriteLine($"Name={row[0]}, Age={row[1]}, Role={row[2]}");
-
-// 6. Feed into XML/JSON parsers that accept TextReader
-using var xmlReader = System.Xml.XmlReader.Create(new StringReader("<root><item>1</item></root>"));
-while (xmlReader.Read())
-    if (xmlReader.NodeType == System.Xml.XmlNodeType.Text)
-        Console.WriteLine(xmlReader.Value); // 1
+// Output:
+// Hello World!
+// Welcome to C#.
 ```
 
-<div align="right">
-    <b><a href="#table-of-contents">↥ back to top</a></b>
-</div>
+**Common Methods of StringReader**
 
-## Q. What is the purpose of the `StringWriter` class in C#?
-
-`StringWriter` is a `TextWriter` that writes to an **in-memory `StringBuilder`**. It lets you build strings using writer-based APIs without creating temporary files.
-
-```cs
-// 1. Build a string line by line
-await using var sw = new StringWriter();
-await sw.WriteLineAsync("Dear Alice,");
-await sw.WriteLineAsync("Your order has shipped.");
-await sw.WriteLineAsync("Regards, Shop");
-string email = sw.ToString();
-Console.WriteLine(email);
-
-// 2. Use as a drop-in for any TextWriter parameter
-static void GenerateReport(TextWriter writer, IEnumerable<string> items)
-{
-    writer.WriteLine("=== Report ===");
-    int i = 1;
-    foreach (var item in items)
-        writer.WriteLine($"{i++}. {item}");
-}
-
-// Write to console
-GenerateReport(Console.Out, ["Apple", "Banana"]);
-
-// Write to string
-await using var capture = new StringWriter();
-GenerateReport(capture, ["Apple", "Banana"]);
-string report = capture.ToString();
-
-// Write to file
-await using var file = new StreamWriter("report.txt");
-GenerateReport(file, ["Apple", "Banana"]);
-
-// 3. Serialise XML to string
-await using var xmlSw = new StringWriter();
-using var xmlWriter = System.Xml.XmlWriter.Create(xmlSw,
-    new System.Xml.XmlWriterSettings { Indent = true, Async = true });
-await xmlWriter.WriteStartElementAsync(null, "root", null);
-await xmlWriter.WriteElementStringAsync(null, "name", null, "Alice");
-await xmlWriter.WriteEndElementAsync();
-await xmlWriter.FlushAsync();
-Console.WriteLine(xmlSw.ToString());
-// <root>
-//   <name>Alice</name>
-// </root>
-
-// 4. Access the underlying StringBuilder directly
-await using var sbw = new StringWriter();
-await sbw.WriteAsync("Hello");
-sbw.GetStringBuilder().Append(" World"); // direct access
-Console.WriteLine(sbw.ToString()); // Hello World
-```
+|Method         | Description |
+|:--------------|:----------------|
+|Read()         |Read the next character. |
+|ReadLine()     |Reads one line of text    |
+|ReadToEnd()    |Reads all remaining text  |
+|Peek()         |Returns the next character without consuming it.|
+|ReadAsync()    |Reads characters asynchronously.|
+|Dispose()      |Releases resources useed by the reader |
 
 <div align="right">
     <b><a href="#table-of-contents">↥ back to top</a></b>
@@ -11866,67 +9611,106 @@ Console.WriteLine(sbw.ToString()); // Hello World
 
 ## Q. What is the difference between `XmlReader` and `XmlWriter`?
 
-| | `XmlReader` | `XmlWriter` |
-|-|------------|-------------|
-| **Direction** | Forward-only read | Forward-only write |
-| **Model** | Pull-parser (streaming, low memory) | Streaming writer |
-| **Memory** | O(1) — reads one node at a time | O(1) — writes one node at a time |
-| **Random access** |  — forward only |  — forward only |
-| **Alternatives** | `XDocument.Load` (LINQ to XML, in-memory) | `XDocument.Save` (LINQ to XML) |
+In C#, `XmlReader` is an abstract class for reading XML data in a fast, forward-only, read-only manner, while `XmlWriter` is an abstract class for generating and writing XML data in a fast, forward-only, write-only manner. Both classes live in the `System.Xml` namespace and process XML as a continuous stream rather than loading the entire document into memory.
+
+**Example: XmlReader in C#**
+
+XmlReader is used to read XML elements and extract their values.
+
+```xml
+<Employees>
+    <Employee>
+        <Id>101</Id>
+        <Name>Pradeep</Name>
+    </Employee>
+    <Employee>
+        <Id>102</Id>
+        <Name>David</Name>
+    </Employee>
+</Employees>
+```
 
 ```cs
-// XmlWriter — generate XML
-var settings = new System.Xml.XmlWriterSettings
+using System;
+using System.Xml;
+
+class Program
 {
-    Indent     = true,
-    Async      = true,
-    Encoding   = System.Text.Encoding.UTF8,
-    OmitXmlDeclaration = false,
-};
-
-await using var sw = new StringWriter();
-await using (var xw = System.Xml.XmlWriter.Create(sw, settings))
-{
-    await xw.WriteStartDocumentAsync();
-    await xw.WriteStartElementAsync(null, "catalog", null);
-
-    await xw.WriteStartElementAsync(null, "product", null);
-    await xw.WriteAttributeStringAsync(null, "id", null, "1");
-    await xw.WriteElementStringAsync(null, "name",  null, "Laptop");
-    await xw.WriteElementStringAsync(null, "price", null, "1200");
-    await xw.WriteEndElementAsync(); // product
-
-    await xw.WriteEndElementAsync(); // catalog
-    await xw.WriteEndDocumentAsync();
-}
-Console.WriteLine(sw.ToString());
-
-// XmlReader — parse XML (streaming, low memory)
-string xml = """
-    <catalog>
-      <product id="1"><name>Laptop</name><price>1200</price></product>
-      <product id="2"><name>Phone</name><price>800</price></product>
-    </catalog>
-    """;
-
-using var xmlReader = System.Xml.XmlReader.Create(
-    new StringReader(xml),
-    new System.Xml.XmlReaderSettings { Async = true });
-
-while (await xmlReader.ReadAsync())
-{
-    if (xmlReader.NodeType == System.Xml.XmlNodeType.Element
-        && xmlReader.Name == "name")
+    static void Main()
     {
-        await xmlReader.ReadAsync(); // move to text node
-        Console.WriteLine(xmlReader.Value); // Laptop, Phone
+        using XmlReader reader = XmlReader.Create("employees.xml");
+
+        while(reader.Read())
+        {
+            if(reader.NodeType == XmlNodeType.Element && reader.Name == "Name")
+            {
+                string name = reader.ReadElementContentAsString();
+
+                Console.WriteLine(name);
+            }
+        }
     }
 }
 
-// For simple scenarios, LINQ to XML (XDocument) is easier
-var doc = System.Xml.Linq.XDocument.Parse(xml);
-var names = doc.Descendants("name").Select(e => e.Value);
-foreach (var n in names) Console.WriteLine(n); // Laptop, Phone
+// Output:
+// Pradeep
+// David
+```
+
+**Example: XmlWriter in C#**
+
+XmlWriter is used to create XML documents programmatically.
+
+```cs
+using System;
+using System.Xml;
+
+class Program
+{
+    static void Main()
+    {
+        XmlWriterSettings settings = new XmlWriterSettings
+        {
+            Indent = true
+        };
+        
+        using (XmlWriter writer = XmlWriter.Create("employees.xml", settings))
+        {
+            writer.WriteStartDocument();
+            writer.WriteStartElement("Employees");
+
+            writer.WriteStartElement("Employee");
+            writer.WriteElementString("Id", "101");
+            writer.WriteElementString("Name", "Pradeep");
+            writer.WriteEndElement(); // Closes first <Employee>
+
+            writer.WriteStartElement("Employee");
+            writer.WriteElementString("Id", "102");
+            writer.WriteElementString("Name", "David");
+            writer.WriteEndElement(); // Closes second <Employee>
+
+            writer.WriteEndElement(); // Closes <Employees>
+            writer.WriteEndDocument();
+        }
+
+        Console.WriteLine("Xml file created successfully.");
+    }
+}
+```
+Ouput
+
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<Employees>
+  <Employee>
+    <Id>101</Id>
+    <Name>Pradeep</Name>
+  </Employee>
+  <Employee>
+    <Id>102</Id>
+    <Name>David</Name>
+  </Employee>
+</Employees>
 ```
 
 <div align="right">
@@ -11935,119 +9719,68 @@ foreach (var n in names) Console.WriteLine(n); // Laptop, Phone
 
 ## Q. What is a `JsonReader` in C#?
 
-In modern .NET 10, the JSON reader is **`System.Text.Json.Utf8JsonReader`** — a high-performance, forward-only, ref struct that parses UTF-8 JSON without allocations. (`Newtonsoft.Json.JsonReader` is the legacy alternative.)
+`JsonReader` in C# is an abstract class provided by `Newtonsoft.Json` that reads JSON data sequentially, token by token. It supports forward-only parsing and is useful for processing large JSON documents efficiently without deserializing the entire JSON structure into objects.
+
+**Example:**
 
 ```cs
-using System.Text.Json;
+using System;
+using System.IO;
+using Newtonsoft.Json;
 
-// 1. Utf8JsonReader — low-level, zero-allocation streaming
-byte[] jsonBytes = """{"id":1,"name":"Alice","scores":[95,87,92]}"""u8.ToArray();
-var reader = new Utf8JsonReader(jsonBytes, isFinalBlock: true, state: default);
-
-while (reader.Read())
+class Program
 {
-    switch (reader.TokenType)
+    static void Main()
     {
-        case JsonTokenType.PropertyName:
-            Console.Write($"{reader.GetString()}: ");
-            break;
-        case JsonTokenType.String:
-            Console.WriteLine(reader.GetString());
-            break;
-        case JsonTokenType.Number:
-            Console.WriteLine(reader.GetInt32());
-            break;
-        case JsonTokenType.StartArray:
-        case JsonTokenType.EndArray:
-        case JsonTokenType.StartObject:
-        case JsonTokenType.EndObject:
-            Console.WriteLine(reader.TokenType);
-            break;
+        string json = @"{
+            ""Id"": 101,
+            ""Name"": ""Pradeep"",
+            ""Department"": ""IT""
+        }";
+
+        using StringReader stringReader = new StringReader(json);
+        using JsonReader reader = new JsonTextReader(stringReader);
+
+        while (reader.Read())
+        {
+            Console.WriteLine(\$"Token: {reader.TokenType}, Value: {reader.Value}");
+        }
     }
 }
-
-// 2. JsonSerializer.Deserialize — high-level (most common)
-string json = """{"id":1,"name":"Alice"}""";
-var person = JsonSerializer.Deserialize<Person>(json);
-Console.WriteLine($"{person!.Id}: {person.Name}"); // 1: Alice
-
-// 3. JsonDocument — DOM-style read without strong typing
-using var doc = JsonDocument.Parse(json);
-JsonElement root = doc.RootElement;
-Console.WriteLine(root.GetProperty("name").GetString()); // Alice
-
-// 4. Streaming deserialisation for large JSON arrays
-await using var stream = File.OpenRead("products.json");
-await foreach (var product in JsonSerializer.DeserializeAsyncEnumerable<Product>(stream))
-    Console.WriteLine(product!.Name);
-
-record Person(int Id, string Name);
-record Product(int Id, string Name, decimal Price);
+```
+**Output**
+```
+Token: StartObject, Value:
+Token: PropertyName, Value: Id
+Token: Integer, Value: 101
+Token: PropertyName, Value: Name
+Token: String, Value: Pradeep
+Token: PropertyName, Value: Department
+Token: String, Value: IT
+Token: EndObject, Value:
 ```
 
-<div align="right">
-    <b><a href="#table-of-contents">↥ back to top</a></b>
-</div>
+**Important Methods and Properties**
 
-## Q. What is the purpose of the `JsonWriter` class in C#?
+|Method/Property    | Description           |
+|:------------------|:----------------------|
+|Read()             |Reads the next JSON token |
+|TokenType          |Returns the current token type|
+|Value              |Returns the current token value|
+|Depth              |Returns the nesting depath|
+|Path               |Returns the current JSON path|
+|Close()            |Closes the JSON reader|
 
-In .NET 10, the JSON writer is **`System.Text.Json.Utf8JsonWriter`** — a high-performance, forward-only writer that produces UTF-8 JSON directly into a buffer or stream without intermediate string allocations.
+**Modern Built-in Equivalent in .NET**
 
-```cs
-using System.Text.Json;
+If you use built-in `System.Text.Json` instead of `Newtonsoft.Json`, there is no class named `JsonReader`. its low-level, forward-only counterpart is the `Utf8JsonReader` struct, while `JsonSerializer.Deserialize()` handles mapping JSON straight into C# objects.
 
-// 1. Utf8JsonWriter — low-level, high-performance
-await using var ms = new System.IO.MemoryStream();
-await using var writer = new Utf8JsonWriter(ms,
-    new JsonWriterOptions { Indented = true });
-
-writer.WriteStartObject();
-writer.WriteNumber("id", 42);
-writer.WriteString("name", "Alice");
-writer.WriteBoolean("active", true);
-writer.WriteNull("middleName");
-
-writer.WriteStartArray("scores");
-writer.WriteNumberValue(95);
-writer.WriteNumberValue(87);
-writer.WriteNumberValue(92);
-writer.WriteEndArray();
-
-writer.WriteStartObject("address");
-writer.WriteString("city",    "London");
-writer.WriteString("country", "UK");
-writer.WriteEndObject();
-
-writer.WriteEndObject();
-await writer.FlushAsync();
-
-string json = System.Text.Encoding.UTF8.GetString(ms.ToArray());
-Console.WriteLine(json);
-
-// 2. JsonSerializer.Serialize — high-level (most common)
-var person = new { Id = 42, Name = "Alice", Scores = new[] { 95, 87, 92 } };
-string json2 = JsonSerializer.Serialize(person,
-    new JsonSerializerOptions { WriteIndented = true });
-Console.WriteLine(json2);
-
-// 3. Source-generated serialiser (.NET 10) — best performance, trimming-safe
-[JsonSerializable(typeof(Product))]
-internal partial class ProductContext : JsonSerializerContext { }
-
-var product = new Product(1, "Laptop", 1200m);
-string json3 = JsonSerializer.Serialize(product, ProductContext.Default.Product);
-Console.WriteLine(json3); // {"Id":1,"Name":"Laptop","Price":1200}
-
-// 4. Write directly to a file stream
-await using var file = File.Create("output.json");
-await using var fw = new Utf8JsonWriter(file, new JsonWriterOptions { Indented = true });
-fw.WriteStartObject();
-fw.WriteString("generated", DateTime.UtcNow.ToString("O"));
-fw.WriteEndObject();
-await fw.FlushAsync();
-
-record Product(int Id, string Name, decimal Price);
-```
+| Feature | `Newtonsoft.Json.JsonReader` | `System.Text.Json.Utf8JsonReader` |
+| --- | --- | --- |
+| **Type kind** | Abstract class (`IDisposable`) | Built-in `ref struct` (no NuGet package needed) |
+| **Common usage** | Instantiated via `JsonTextReader` over a `TextReader` | Reads UTF-8 bytes directly |
+| **Access model** | Forward-only, non-cached token stream | Forward-only, low-allocation token stream |
+| **High-level alternative** | `JsonConvert.DeserializeObject` | `JsonSerializer.Deserialize()` |
 
 <div align="right">
     <b><a href="#table-of-contents">↥ back to top</a></b>
@@ -12055,180 +9788,123 @@ record Product(int Id, string Name, decimal Price);
 
 ## Q. What is the difference between `DataContractSerializer` and `XmlSerializer`?
 
-| | `XmlSerializer` | `DataContractSerializer` |
-|-|----------------|--------------------------|
+In C#, `DataContractSerializer` and `XmlSerializer` are used to convert C# objects into XML (serialization) and convert XML back into C# objects (deserialization). However, they differ in how they handle XML structure, attributes, performance, and object types.
+
+**Key Differences**
+
+| Feature | `XmlSerializer` | `DataContractSerializer` |
+| :--- | :--- | :--- |
 | **Namespace** | `System.Xml.Serialization` | `System.Runtime.Serialization` |
-| **Opt-in/out** | Opt-out (`[XmlIgnore]`) | Opt-in (`[DataMember]`) |
-| **Private members** |  Not serialised | … With `[DataMember]` |
-| **Inheritance** | Uses `[XmlInclude]` | Uses `[KnownType]` |
-| **XML output** | More customisable (element names, attributes) | Less customisable, more strict |
-| **Performance** | Slower (reflection-based) | Faster (generated code) |
-| **Null handling** | Omits null elements by default | Serialises null with `xsi:nil="true"` |
-| **Interfaces** |  Cannot serialise |  Cannot serialise |
-| **Modern recommendation** | Use `System.Text.Json` instead | Use `System.Text.Json` instead |
+| **Opt-in/out** | Opt-out (`[XmlIgnore]`) | Opt-in with `[DataContract]` / `[DataMember]` (opt-out on unmarked types) |
+| **Private members** | Not serialized | Supported with `[DataMember]` |
+| **Inheritance** | Uses `[XmlInclude]` | Uses `[KnownType]` / `KnownTypes` |
+| **XML output** | More customizable (element names, attributes) | Less customizable, strict element order |
+| **Performance** | Slightly slower (generates serialization assemblies; flexible schema mapping) | Faster (optimized, predictable contract model) |
+| **Null handling** | Omits null elements by default | Serializes null with `i:nil="true"` |
+| **Interfaces** | Cannot serialize directly | Cannot serialize directly |
+| **Modern recommendation** | Use `System.Text.Json` for JSON APIs | Use `System.Text.Json` for JSON APIs |
+
+**1. Example: XmlSerializer**
+
+`XmlSerializer` is commonly used when you need control over the XML structure.
 
 ```cs
+using System;
+using System.IO;
 using System.Xml.Serialization;
+
+[XmlRoot("Employee")]
+public class Employee
+{
+    [XmlElement("EmployeeId")]
+    public int Id { get; set; }
+
+    [XmlElement("EmployeeName")]
+    public string Name { get; set; }
+}
+
+class Program
+{
+    static void Main()
+    {
+        Employee emp = new Employee
+        {
+            Id = 101,
+            Name = "Pradeep"
+        };
+
+        XmlSerializer serializer = new XmlSerializer(typeof(Employee));
+
+        using (StringWriter writer = new StringWriter())
+        {
+            serializer.Serialize(writer, emp);
+
+            Console.WriteLine(writer.ToString());
+        }
+    }
+}
+```
+**Output**
+```xml
+<?xml version="1.0" encoding="utf-16"?>
+<Employee xmlns:xsi="http://w3.org" xmlns:xsd="http://w3.org">
+  <EmployeeId>101</EmployeeId>
+  <EmployeeName>Pradeep</EmployeeName>
+</Employee>
+```
+
+**Exmple: DataContractSerializer**
+
+`DataContractSerializer` is useful when you want to explicitly define which members are serialized.
+
+```cs
+using System;
+using System.IO;
 using System.Runtime.Serialization;
+using System.Text;
 
-// XmlSerializer — attribute-heavy, customisable output
-[Serializable]
-public class ProductXml
-{
-    [XmlAttribute("product-id")]   public int Id { get; set; }
-    [XmlElement("product-name")]   public string Name { get; set; } = "";
-    [XmlIgnore]                    public string InternalCode { get; set; } = "";
-}
-
-var xmlSer = new XmlSerializer(typeof(ProductXml));
-await using var sw = new StringWriter();
-xmlSer.Serialize(sw, new ProductXml { Id = 1, Name = "Laptop" });
-Console.WriteLine(sw.ToString());
-// <ProductXml product-id="1"><product-name>Laptop</product-name></ProductXml>
-
-// DataContractSerializer — WCF-style, opt-in
 [DataContract]
-public class ProductDcs
+public class Employee
 {
-    [DataMember(Order = 1)] public int    Id   { get; set; }
-    [DataMember(Order = 2)] public string Name { get; set; } = "";
-    /* Not decorated — NOT serialised */   public string Internal { get; set; } = "";
+    [DataMember]
+    public int Id { get; set; }
+
+    [DataMember]
+    public string Name { get; set; }
+
+    [DataMember]
+    public string Department { get; set; }
 }
 
-var dcSer = new DataContractSerializer(typeof(ProductDcs));
-await using var ms = new MemoryStream();
-dcSer.WriteObject(ms, new ProductDcs { Id = 1, Name = "Laptop" });
-ms.Position = 0;
-var restored = (ProductDcs)dcSer.ReadObject(ms)!;
-Console.WriteLine($"{restored.Id}: {restored.Name}");
-
-// … Modern recommendation: use System.Text.Json for new code
-var json = System.Text.Json.JsonSerializer.Serialize(new { Id = 1, Name = "Laptop" });
-Console.WriteLine(json); // {"Id":1,"Name":"Laptop"}
-```
-
-<div align="right">
-    <b><a href="#table-of-contents">↥ back to top</a></b>
-</div>
-
-## Q. What is a `BinaryFormatter` in C#?
-
->  **`BinaryFormatter` is obsolete and disabled by default since .NET 5, removed in .NET 9.** It had critical security vulnerabilities (arbitrary code execution via deserialization gadget chains). Do not use it in new or existing code.
-
-```cs
-//  BinaryFormatter — OBSOLETE, INSECURE, REMOVED in .NET 9
-// DO NOT USE:
-// var formatter = new System.Runtime.Serialization.Formatters.Binary.BinaryFormatter();
-// formatter.Serialize(stream, obj);   // throws NotSupportedException in .NET 9
-
-// … Modern replacements:
-
-// 1. System.Text.Json — JSON (recommended for most scenarios)
-var obj = new { Id = 1, Name = "Alice" };
-string json = System.Text.Json.JsonSerializer.Serialize(obj);
-byte[] jsonBytes = System.Text.Json.JsonSerializer.SerializeToUtf8Bytes(obj);
-
-// 2. MessagePack — binary, compact, fast
-// dotnet add package MessagePack
-// byte[] msgpack = MessagePackSerializer.Serialize(obj);
-
-// 3. System.Runtime.Serialization with DataContractSerializer (XML or JSON)
-// (still available but verbose — prefer System.Text.Json)
-
-// 4. MemoryPack — zero-encoding binary (.NET 10 friendly)
-// dotnet add package MemoryPack
-// byte[] packed = MemoryPackSerializer.Serialize(obj);
-
-// 5. Custom binary with BinaryWriter (controlled, secure)
-await using var ms = new MemoryStream();
-using var bw = new BinaryWriter(ms);
-bw.Write(1);       // Id
-bw.Write("Alice"); // Name
-
-ms.Position = 0;
-using var br = new BinaryReader(ms);
-Console.WriteLine($"{br.ReadInt32()}: {br.ReadString()}"); // 1: Alice
-```
-
-<div align="right">
-    <b><a href="#table-of-contents">↥ back to top</a></b>
-</div>
-
-## Q. What is the purpose of the `SoapFormatter` class in C#?
-
->  **`SoapFormatter` is obsolete and removed in .NET Core / .NET 5+.** It was a WCF/SOAP-era serialiser that formatted object graphs as SOAP XML. Like `BinaryFormatter`, it had security vulnerabilities.
-
-```cs
-//  SoapFormatter — .NET Framework only, OBSOLETE
-// System.Runtime.Serialization.Formatters.Soap.SoapFormatter
-// Not available in .NET 5+ / .NET Core at all
-
-// … Modern alternatives for SOAP/XML scenarios:
-
-// 1. XmlSerializer — clean XML output (see above)
-var ser = new System.Xml.Serialization.XmlSerializer(typeof(MyDto));
-await using var sw = new StringWriter();
-ser.Serialize(sw, new MyDto { Id = 1, Name = "Alice" });
-Console.WriteLine(sw.ToString());
-
-// 2. DataContractSerializer — WCF-compatible XML
-var dcSer = new System.Runtime.Serialization.DataContractSerializer(typeof(MyDto));
-await using var ms = new MemoryStream();
-dcSer.WriteObject(ms, new MyDto { Id = 1, Name = "Alice" });
-
-// 3. System.Text.Json — modern preferred serialiser
-string json = System.Text.Json.JsonSerializer.Serialize(new MyDto { Id = 1, Name = "Alice" });
-
-// 4. gRPC (Protobuf) — for service-to-service communication replacing SOAP
-// dotnet add package Google.Protobuf Grpc.AspNetCore
-
-public class MyDto
+class Program
 {
-    public int    Id   { get; set; }
-    public string Name { get; set; } = "";
+    static void Main()
+    {
+        Employee emp = new Employee
+        {
+            Id = 101,
+            Name = "Pradeep",
+            Department = "IT"
+        };
+
+        DataContractSerializer serializer = new DataContractSerializer(typeof(Employee));
+
+        using (MemoryStream stream = new MemoryStream())
+        {
+            serializer.WriteObject(stream, emp);
+
+            Console.WriteLine(Encoding.UTF8.GetString(stream.ToArray()));
+        }
+    }
 }
 ```
-
-<div align="right">
-    <b><a href="#table-of-contents">↥ back to top</a></b>
-</div>
-
-## Q. What is the difference between `BinaryFormatter` and `SoapFormatter`?
-
-| | `BinaryFormatter` | `SoapFormatter` |
-|-|-------------------|-----------------|
-| **Format** | Compact binary (proprietary) | SOAP XML (verbose) |
-| **Interop** | .NET only | Somewhat interoperable via SOAP |
-| **Performance** | Faster, smaller payload | Slower, larger payload |
-| **Security** |  Critical vulnerabilities |  Critical vulnerabilities |
-| **Status in .NET 9+** | Removed | Removed (never in .NET Core) |
-| **Replacement** | `System.Text.Json`, `BinaryWriter`, MessagePack | `XmlSerializer`, `DataContractSerializer`, gRPC |
-
-```cs
-//  Both are obsolete — DO NOT USE in new code.
-
-// … Choose the right modern serialiser based on needs:
-
-// Scenario ’ Recommended serialiser
-// REST API payloads         ’ System.Text.Json
-// Configuration files       ’ System.Text.Json / YAML
-// Compact binary IPC        ’ MessagePack / MemoryPack
-// Custom binary protocol    ’ BinaryWriter + BinaryReader
-// XML interop / SOAP legacy ’ XmlSerializer / DataContractSerializer
-// Service-to-service RPC    ’ gRPC (Protobuf)
-
-// Example: MessagePack (compact binary, fast, secure)
-// dotnet add package MessagePack
-
-// [MessagePackObject]
-// public class Person
-// {
-//     [Key(0)] public int    Id   { get; set; }
-//     [Key(1)] public string Name { get; set; } = "";
-// }
-// byte[] bytes   = MessagePackSerializer.Serialize(new Person { Id = 1, Name = "Alice" });
-// Person person  = MessagePackSerializer.Deserialize<Person>(bytes);
-// Console.WriteLine($"{person.Id}: {person.Name}"); // 1: Alice
+**Output**
+```xml
+<Employee xmlns="http://schemas.datacontract.org/2004/07/" xmlns:i="http://w3.org">
+    <Id>101</Id>
+    <Name>Pradeep</Name>
+    <Department>IT</Department>
+</Employee>
 ```
 
 <div align="right">
@@ -12237,79 +9913,94 @@ public class MyDto
 
 ## Q. What is Serialization?
 
-**Serialization** is the process of converting an object\'s state into a format (bytes, JSON, XML, binary) that can be stored or transmitted. **Deserialization** is the reverse — reconstructing the object from that format.
+**Serialization in C#** is the process of converting an in-memory object into a stream of bytes or text so you can store it (in a file, database, or cache) or send it across a network. **Deserialization** is the reverse process: reading that stored or transmitted data back into a live object in memory.
 
-```cs
-//  JSON Serialization (recommended in .NET 10) ——————————————————
-using System.Text.Json;
+**Why It Is Used**
 
-record Person(int Id, string Name, DateTime BirthDate, List<string> Hobbies);
+- **Persistence:** Saves application state, user settings, or records to disk or a database so they survive after the program closes.
+- **Network communication:** Turns C# objects into payloads that web APIs, message queues, and microservices can send over HTTP or sockets.
+- **Caching:** Stores precomputed objects in distributed caches (such as Redis) as JSON or binary bytes for fast retrieval.
+- **Deep copying:** Serializing and deserializing an object graph creates an independent copy without shared references, though manual cloning is usually faster.
 
-var person = new Person(1, "Alice", new DateTime(1995, 6, 15), ["Hiking", "Reading"]);
+**Common Formats and Built-in Options**
 
-// Serialise to JSON string
-string json = JsonSerializer.Serialize(person,
-    new JsonSerializerOptions { WriteIndented = true });
-Console.WriteLine(json);
-// {
-//   "Id": 1,
-//   "Name": "Alice",
-//   "BirthDate": "1995-06-15T00:00:00",
-//   "Hobbies": ["Hiking","Reading"]
-// }
+- **JSON (`System.Text.Json`):** The default choice in modern .NET for web APIs, config files, and cross-platform data exchange. It produces compact, human-readable text.
+- **XML (`XmlSerializer` and `DataContractSerializer`):** Used when integrating with legacy enterprise systems, SOAP services, or schemas that require strict XML structure.
+- **Binary (`protobuf-net` or `MessagePack`):** Used when payload size and speed matter more than human readability. Legacy runtime formatters like `BinaryFormatter` and `SoapFormatter` are unsafe for untrusted input and deprecated.
 
-// Deserialise from JSON string
-Person restored = JsonSerializer.Deserialize<Person>(json)!;
-Console.WriteLine($"{restored.Id}: {restored.Name}");
+**Example: JSON Serialization**
 
-// Serialise to bytes (more efficient — no intermediate string)
-byte[] bytes = JsonSerializer.SerializeToUtf8Bytes(person);
-Person fromBytes = JsonSerializer.Deserialize<Person>(bytes)!;
+C# provides the `System.Text.Json` namespace for JSON serialization and deserialization.
 
-// Async serialisation to file
-await using var file = File.Create("person.json");
-await JsonSerializer.SerializeAsync(file, person);
+**Step 1: Create an Employee Class**
 
-// Async deserialisation from file
-await using var readFile = File.OpenRead("person.json");
-Person fromFile = (await JsonSerializer.DeserializeAsync<Person>(readFile))!;
-
-//  XML Serialization —————————————————————————————————————————————
-[Serializable]
-public class ProductXml { public int Id; public string Name = ""; }
-
-var xmlSer = new System.Xml.Serialization.XmlSerializer(typeof(ProductXml));
-await using var sw = new StringWriter();
-xmlSer.Serialize(sw, new ProductXml { Id = 1, Name = "Laptop" });
-Console.WriteLine(sw.ToString());
-
-//  Custom binary (no third-party, no security risk) ——————————————
-await using var ms = new MemoryStream();
-using var bw = new BinaryWriter(ms);
-bw.Write(person.Id);
-bw.Write(person.Name);
-bw.Write(person.BirthDate.ToBinary());
-bw.Write(person.Hobbies.Count);
-foreach (var h in person.Hobbies) bw.Write(h);
-
-ms.Position = 0;
-using var br = new BinaryReader(ms);
-int      id      = br.ReadInt32();
-string   name    = br.ReadString();
-DateTime birth   = DateTime.FromBinary(br.ReadInt64());
-var hobbies      = Enumerable.Range(0, br.ReadInt32()).Select(_ => br.ReadString()).ToList();
-Console.WriteLine($"Restored: {id} {name} [{string.Join(", ", hobbies)}]");
+```csharp
+public class Employee
+{
+    public int Id { get; set; }
+    public string Name { get; set; } = "";
+    public double Salary { get; set; }
+}
 ```
 
-**Serialization types:**
+**Step 2: Serialization (Object --> JSON)**
 
-| Type | Format | Use case |
-|------|--------|---------|
-| JSON (`System.Text.Json`) | Text — human readable | REST APIs, config, storage |
-| XML (`XmlSerializer`) | Text — human readable | Interop, legacy SOAP |
-| Binary (`BinaryWriter`) | Binary — compact | Custom protocols, file formats |
-| MessagePack | Binary — compact | High-performance IPC, game data |
-| Protobuf (gRPC) | Binary — compact | Service-to-service communication |
+```cs
+using System;
+using System.Text.Json;
+
+Employee emp = new Employee
+{
+    Id = 101,
+    Name = "Pradeep",
+    Salary = 50000
+};
+
+string json = JsonSerializer.Serialize(emp, new JsonSerializerOptions
+{
+    WriteIndented = true
+});
+
+Console.WriteLine(json);
+```
+**Output**
+```json
+{
+    "Id": 101,
+    "Name": "Pradeep",
+    "Salary": 50000
+}
+```
+**Step 3: Deserialization (JSON --> Object)**
+
+```cs
+using System;
+using System.Text.Json;
+
+string json = """
+{ 
+    "Id": 101,
+    "Name": "Pradeep",
+    "Salary": 50000
+}
+""";
+
+// Convert JSON to Employee object
+Employee? emp = JsonSerializer.Deserialize<Employee>(json);
+
+if(emp != null)
+{
+    Console.WriteLine(emp.Id);
+    Console.WriteLine(emp.Name);
+    Console.WriteLine(emp.Salary);
+}
+```
+**output**
+```
+101
+Pradeep
+50000
+```
 
 <div align="right">
     <b><a href="#table-of-contents">↥ back to top</a></b>
@@ -12317,75 +10008,80 @@ Console.WriteLine($"Restored: {id} {name} [{string.Join(", ", hobbies)}]");
 
 ## Q. How do you use the `Path` class in C# to work with file paths?
 
-The static `System.IO.Path` class provides platform-independent methods for manipulating file and directory path strings without performing any I/O.
+The `Path` class in C# is part of the `System.IO` namespace. It provides methods for working with file and directory paths.
+
+It can be use to:
+
+- Combine directory and file paths
+- Extract file names and extensions
+- Get directory names
+- Change file extensions
+- Generate temporary file paths
+- Work with relative and absolute paths
+
+**Example 1: Combine file paths**
 
 ```cs
+using System;
 using System.IO;
 
-//  1. Combine path segments (handles separators automatically) —
-string full = Path.Combine("C:\\Users", "Alice", "Documents", "report.pdf");
-Console.WriteLine(full);
-// Windows: C:\Users\Alice\Documents\report.pdf
+class Program
+{
+    static void Main()
+    {
+        string folder = @"C:\Users\Pradeep\Documents";
+        string fileName = "report.txt";
 
-//  2. Get parts of a path ——————————————————————————————————————
-string path = @"C:\Projects\MyApp\src\Program.cs";
+        string fullPath = Path.Combine(folder, fileName);
+        Console.WriteLine(fullPath);
+    }
+}
 
-Console.WriteLine(Path.GetFileName(path));           // Program.cs
-Console.WriteLine(Path.GetFileNameWithoutExtension(path)); // Program
-Console.WriteLine(Path.GetExtension(path));          // .cs
-Console.WriteLine(Path.GetDirectoryName(path));      // C:\Projects\MyApp\src
-Console.WriteLine(Path.GetPathRoot(path));           // C:\
-
-//  3. Change or check extension ————————————————————————————————
-string newPath = Path.ChangeExtension(path, ".bak");
-Console.WriteLine(newPath);   // C:\Projects\MyApp\src\Program.bak
-
-Console.WriteLine(Path.HasExtension("readme.txt"));  // True
-Console.WriteLine(Path.HasExtension("Makefile"));    // False
-
-//  4. Rooted / absolute paths ——————————————————————————————————
-Console.WriteLine(Path.IsPathRooted(@"C:\temp"));    // True
-Console.WriteLine(Path.IsPathRooted(@"relative\path")); // False
-
-string absolute = Path.GetFullPath(@".\logs\app.log");
-Console.WriteLine(absolute);  // expands relative to current directory
-
-//  5. Temporary files and random names —————————————————————————
-string tempFile = Path.GetTempFileName();   // creates empty file in %TEMP%
-string tempDir  = Path.GetTempPath();       // e.g. C:\Users\Alice\AppData\Local\Temp\
-string random   = Path.GetRandomFileName(); // e.g. 3j4knw32.tmp (no file created)
-
-//  6. Path separator constants —————————————————————————————————
-Console.WriteLine(Path.DirectorySeparatorChar); // \ on Windows, / on Linux
-Console.WriteLine(Path.PathSeparator);          // ; on Windows, : on Linux
-Console.WriteLine(Path.AltDirectorySeparatorChar); // /
-
-//  7. Relative paths (net5.0+) —————————————————————————————————
-string relative = Path.GetRelativePath(@"C:\Projects\MyApp", @"C:\Projects\MyApp\src\Program.cs");
-Console.WriteLine(relative);  // src\Program.cs
-
-//  8. Safe file naming —————————————————————————————————————————
-char[] invalid = Path.GetInvalidFileNameChars();
-string safeName = string.Concat("my:file*name".Select(c => invalid.Contains(c) ? '_' : c));
-Console.WriteLine(safeName);  // my_file_name
-
-// Always clean up temp files
-File.Delete(tempFile);
+// Output (on Windows)
+// C:\Users\Pradeep\Documents\report.txt
 ```
 
-**Key `Path` methods at a glance:**
+**Example 2: Get the file name**
 
-| Method | Returns |
-|--------|---------|
-| `Combine()` | Joined path string |
-| `GetFileName(path)` | `"Program.cs"` |
-| `GetFileNameWithoutExtension(path)` | `"Program"` |
-| `GetExtension(path)` | `".cs"` |
-| `GetDirectoryName(path)` | Parent folder string |
-| `GetFullPath(path)` | Absolute path |
-| `GetRelativePath(base, path)` | Relative string |
-| `GetTempPath()` | System temp directory |
-| `GetTempFileName()` | Creates and returns a temp file path |
+```cs
+string path = @"C:\Users\Pradeep\Documents\report.txt";
+
+string fileName = Path.GetFileName(path);
+
+Console.WriteLine(fileName);
+
+// Output
+// report.txt
+```
+
+**Example: 3: Get the file extension**
+
+```cs
+string path = @"C:\Users\Pradeep\Documents\report.txt";
+
+string extension = Path.GetExtension(path);
+
+Console.WriteLine(extension);
+
+// Output
+// .txt
+```
+
+**Commonly used `Path` methods**
+
+| Method | Description |
+| :--- | :--- |
+| `Path.Combine()` | Combines multiple path segments |
+| `Path.GetFileName()` | Gets the file name with extension |
+| `Path.GetFileNameWithoutExtension()` | Gets the file name without extension |
+| `Path.GetExtension()` | Gets the file extension (including the leading `.`) |
+| `Path.GetDirectoryName()` | Gets the directory portion of a path |
+| `Path.GetFullPath()` | Converts a relative path to an absolute path |
+| `Path.GetRelativePath(relativeTo, path)` | Gets a relative path from `relativeTo` to `path` |
+| `Path.GetTempPath()` | Gets the temporary directory path |
+| `Path.GetTempFileName()` | Creates a zero-byte temp file on disk and returns its path |
+| `Path.ChangeExtension()` | Returns a path string with a changed extension (does not rename files on disk) |
+| `Path.GetRandomFileName()` | Generates a random file or folder name string |
 
 <div align="right">
     <b><a href="#table-of-contents">↥ back to top</a></b>
@@ -12395,60 +10091,102 @@ File.Delete(tempFile);
 
 Both classes operate on files, but `File` provides **static methods** for one-off operations while `FileInfo` is an **instance class** that caches file metadata and is more efficient for multiple operations on the same file.
 
+**Example 1: Using the File Class**
+
 ```cs
+using System;
 using System.IO;
 
-// ••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••
-// File (static) — convenient for single operations
-// ••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••
-string path = @"C:\Temp\example.txt";
+class Program
+{
+    static void Main()
+    {
+        // Assumes C:\Files already exists
+        string path = @"C:\Files\sample.txt";
 
-// Create / write
-File.WriteAllText(path, "Hello, World!");
-File.AppendAllText(path, "\nAppended line.");
-File.WriteAllLines(path, ["Line 1", "Line 2", "Line 3"]);
+        // Create and write to file
+        File.WriteAllText(path, "Hello C#");
 
-// Read
-string content  = File.ReadAllText(path);
-string[] lines  = File.ReadAllLines(path);
-byte[] bytes    = File.ReadAllBytes(path);
+        // Read file content
+        string content = File.ReadAllText(path);
+        Console.WriteLine(content);
 
-// Check and manage
-Console.WriteLine(File.Exists(path));            // True
-File.Copy(path, @"C:\Temp\backup.txt", overwrite: true);
-File.Move(path, @"C:\Temp\moved.txt");
-File.Delete(@"C:\Temp\moved.txt");
+        // Check whether file exists
+        if (File.Exists(path))
+        {
+            Console.WriteLine("File exists");
+        }
 
-// Get basic attributes
-DateTime created  = File.GetCreationTime(path);
-DateTime modified = File.GetLastWriteTime(path);
-FileAttributes attrs = File.GetAttributes(path);
+        // Copy file
+        File.Copy(path, @"C:\Files\backup.txt", true);
 
-// ••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••
-// FileInfo (instance) — better for multiple operations on one file
-// ••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••
-var fi = new FileInfo(@"C:\Temp\backup.txt");
+        // Delete file
+        File.Delete(path);
+    }
+}
 
-// Cached metadata — no extra syscall for each property
-Console.WriteLine(fi.Name);              // backup.txt
-Console.WriteLine(fi.Extension);        // .txt
-Console.WriteLine(fi.Length);           // file size in bytes
-Console.WriteLine(fi.DirectoryName);    // C:\Temp
-Console.WriteLine(fi.FullName);         // C:\Temp\backup.txt
-Console.WriteLine(fi.CreationTime);
-Console.WriteLine(fi.IsReadOnly);
-
-// Operations via instance
-fi.CopyTo(@"C:\Temp\copy.txt", overwrite: true);
-fi.MoveTo(@"C:\Temp\renamed.txt");
-
-using StreamReader sr = fi.OpenText();
-Console.WriteLine(sr.ReadToEnd());
-
-// Refresh after external changes
-fi.Refresh();
-Console.WriteLine(fi.Length);           // up-to-date size
+// Output:
+// Hello C#
+// File exists
 ```
+
+**Example 2: Using FileInfo Class**
+
+```cs
+using System;
+using System.IO;
+
+class Program
+{
+    static void Main()
+    {
+        // Assumes C:\Files already exists
+        string path = @"C:\Files\sample.txt";
+
+        // Create FileInfo object
+        FileInfo fileInfo = new FileInfo(path);
+
+        // Create and write to file
+        using (StreamWriter writer = fileInfo.CreateText())
+        {
+            writer.WriteLine("Hello C#");
+        }
+
+        // Check file existence
+        if (fileInfo.Exists)
+        {
+            Console.WriteLine("File Name: " + fileInfo.Name);
+            Console.WriteLine("File Size: " + fileInfo.Length);
+            Console.WriteLine("Extension: " + fileInfo.Extension);
+            Console.WriteLine("Created On: " + fileInfo.CreationTime);
+        }
+
+        // Copy file
+        fileInfo.CopyTo(@"C:\Files\backup.txt", true);
+
+        // Delete file
+        fileInfo.Delete();
+    }
+}
+
+// Output:
+// File Name: sample.txt
+// File Size: 10
+// Extension: .txt
+// Created On: 12/12/2026 10:10:00 AM
+```
+
+**Common File and FileInfo Operations**
+
+| **Operation** | **`File` (static)** | **`FileInfo` (instance)** |
+| :--- | :--- | :--- |
+| Check existence | `File.Exists(path)` | `fileInfo.Exists` (property) |
+| Create file  | `File.Create(path)` | `fileInfo.Create()` |
+| Copy file | `File.Copy(src, dest, overwrite)` | `fileInfo.CopyTo(dest, overwrite)` |
+| Move / rename file | `File.Move(src, dest, overwrite)` | `fileInfo.MoveTo(dest, overwrite)` |
+| Delete | `File.Delete(path)` | `fileInfo.Delete()` |
+| Size in bytes | Not built in (use `FileInfo`) | `fileInfo.Length` (property) |
+| Get file creation time | `File.GetCreationTime(path)`  | `fileInfo.CreationTime` (get/set property) |
 
 **File vs FileInfo:**
 
@@ -12466,79 +10204,117 @@ Console.WriteLine(fi.Length);           // up-to-date size
 
 ## Q. How do you perform asynchronous file I/O in C#?
 
-Async file I/O prevents blocking the calling thread during disk operations, which is critical in web servers and UI applications.
+In C#, asynchronous file I/O allows you to read, write, and process files without blocking the calling thread while the I/O operation is in progress.
+
+It is implemented using:
+
+- `async` and `await` keywords
+- `Task` and `Task<T>`
+- `System.IO` asynchronous methods
+- `FileStream` with asynchronous operations
+
+**Example 1: Reading a file asynchronously**
 
 ```cs
+using System;
 using System.IO;
-using System.Text;
+using System.Threading.Tasks;
 
-//  1. Read all text asynchronously ————————————————————————————
-string path = @"C:\Temp\data.txt";
-string content = await File.ReadAllTextAsync(path);
-Console.WriteLine(content);
-
-//  2. Write all text asynchronously ———————————————————————————
-await File.WriteAllTextAsync(path, "Async content written.");
-
-//  3. Read / write lines asynchronously ————————————————————————
-await File.WriteAllLinesAsync(path, ["Line A", "Line B", "Line C"]);
-string[] lines = await File.ReadAllLinesAsync(path);
-
-//  4. StreamReader / StreamWriter (streaming large files) ——————
-// Read large file line by line without loading all into memory
-await using var reader = new StreamReader(path, Encoding.UTF8);
-string? line;
-while ((line = await reader.ReadLineAsync()) is not null)
-    Console.WriteLine(line);
-
-// Write using StreamWriter
-await using var writer = new StreamWriter(path, append: false, Encoding.UTF8);
-await writer.WriteLineAsync("Header");
-for (int i = 1; i <= 5; i++)
-    await writer.WriteLineAsync($"Row {i}");
-// FlushAsync called automatically on DisposeAsync
-
-//  5. FileStream with explicit async I/O ———————————————————————
-await using var fs = new FileStream(
-    path,
-    FileMode.Create,
-    FileAccess.Write,
-    FileShare.None,
-    bufferSize: 4096,
-    useAsync: true);          //  enables true OS-level async
-
-byte[] data = Encoding.UTF8.GetBytes("Binary async write");
-await fs.WriteAsync(data);
-
-//  6. CancellationToken support ————————————————————————————————
-using var cts = new CancellationTokenSource(TimeSpan.FromSeconds(5));
-try
+class Program
 {
-    string text = await File.ReadAllTextAsync(path, cts.Token);
-    Console.WriteLine(text);
-}
-catch (OperationCanceledException)
-{
-    Console.WriteLine("File read cancelled.");
+    static async Task Main()
+    {
+        // Assumes sample.txt exists and contains the text below
+        string path = "sample.txt";
+        string content = await File.ReadAllTextAsync(path);
+
+        Console.WriteLine(content);
+    }
 }
 
-//  7. Process multiple files concurrently ——————————————————————
-string[] files = Directory.GetFiles(@"C:\Temp\Logs", "*.log");
+// Output
+// Welcome to C# Asynchronous Programming
+```
 
-IEnumerable<Task<string>> readTasks = files.Select(f => File.ReadAllTextAsync(f));
-string[] contents = await Task.WhenAll(readTasks);
-Console.WriteLine($"Read {contents.Length} log files.");
+**Example 2: Writing to a file asynchronously**
+
+```cs
+using System;
+using System.IO;
+using System.Threading.Tasks;
+
+class Program
+{
+    static async Task Main()
+    {
+        string path = "sample.txt";
+        string content = "Hello from Async File I/O";
+
+        await File.WriteAllTextAsync(path, content);
+
+        Console.WriteLine("File written successfully");
+    }
+}
+
+// Output
+// File written successfully
+```
+
+**Example 3: Read a File Asynchronously**
+
+```cs
+using System;
+using System.IO;
+using System.Threading.Tasks;
+
+class Program
+{
+    static async Task Main()
+    {
+        // Assumes sample.txt already exists
+        string path = "sample.txt";
+
+        await using FileStream fs = new FileStream(
+            path,
+            FileMode.Open,
+            FileAccess.Read,
+            FileShare.Read,
+            bufferSize: 4096,
+            useAsync: true
+        );
+
+        byte[] buffer = new byte[4096];
+        int bytesRead;
+
+        while ((bytesRead = await fs.ReadAsync(buffer, 0, buffer.Length)) > 0)
+        {
+            Console.WriteLine(\$"Read {bytesRead} bytes");
+        }
+    }
+}
+
+// Output (for a 25-byte file, such as "Hello from Async File I/O" from Example 2)
+// Read 25 bytes
 ```
 
 **Sync vs async file I/O:**
 
 | Aspect | Synchronous | Asynchronous |
-|--------|-------------|--------------|
+| :--- | :--- | :--- |
 | Thread blocking | Blocks caller | Frees caller thread |
-| Throughput | Lower (1 thread per op) | Higher (thread pool) |
+| Scalability | Lower (1 thread held per op) | Higher (frees thread-pool threads) |
 | Code complexity | Simple | Requires `async`/`await` |
-| Use in ASP.NET Core |  Avoid | Always prefer |
+| Use in ASP.NET Core | Avoid | Prefer for I/O-bound requests |
 | Use in Console/scripts | Acceptable | Optional |
+
+**Async file I/O approaches:**
+
+| **Approach** | **API** | **Memory profile** | **True async OS flag** | **Best fit** |
+| :--- | :--- | :--- | :--- | :--- |
+| Whole-file helper | `File.ReadAllTextAsync` / `WriteAllBytesAsync` | Loads full file | Built in | Small config, JSON, or text files |
+| Streaming lines | `File.ReadLinesAsync` | One line at a time | Built in | Large logs or CSV files |
+| Async stream | `FileStream` + `FileStreamOptions` | Fixed buffer (e.g., 64 KB) | `FileOptions.Asynchronous` | Large binary copies or custom chunking |
+| Text reader/writer | `StreamReader` / `StreamWriter` on `FileStream` | Buffered text | Inherited from `FileStream` | Formatted text streaming with custom encoding |
 
 <div align="right">
     <b><a href="#table-of-contents">↥ back to top</a></b>
@@ -12550,7 +10326,7 @@ Console.WriteLine($"Read {contents.Length} log files.");
 
 ## Q. What is a regular expression in C# and what is it used for?
 
-A **regular expression (regex)** is a sequence of characters that defines a search pattern. In C#, regexes are provided by the `System.Text.RegularExpressions` namespace.
+A **regular expression (regex)** in C# is a pattern of characters used to search, match, extract, or replace specific sequences of text within a string, handled primarily through the **Regex class** in the `System.Text.RegularExpressions` namespace.
 
 **Common use cases:**
 
@@ -12564,64 +10340,111 @@ A **regular expression (regex)** is a sequence of characters that defines a sear
 | Split on patterns | `Regex.Split` |
 | Scrape HTML/JSON | (use with caution) |
 
-```cs
-using System.Text.RegularExpressions;
-
-string text = "Order #1234 placed on 2026-04-19 for $99.99";
-
-// Check if a date exists
-bool hasDate = Regex.IsMatch(text, @"\d{4}-\d{2}-\d{2}");
-Console.WriteLine(hasDate); // True
-
-// Extract the date
-Match m = Regex.Match(text, @"\d{4}-\d{2}-\d{2}");
-Console.WriteLine(m.Value);  // 2026-04-19
-
-// Extract the order number
-Match order = Regex.Match(text, @"#(\d+)");
-Console.WriteLine(order.Groups[1].Value); // 1234
-
-// Replace price format
-string cleaned = Regex.Replace(text, @"\$[\d.]+", "[PRICE]");
-Console.WriteLine(cleaned); // Order #1234 placed on 2026-04-19 for [PRICE]
-```
-
-<div align="right">
-    <b><a href="#table-of-contents">↥ back to top</a></b>
-</div>
-
-## Q. What is the purpose of the `Regex` class in C#? How do you create and use a regular expression?
-
-The `Regex` class in `System.Text.RegularExpressions` is the primary API for working with regular expressions in .NET. It supports matching, replacing, splitting, and extracting.
+**Example 1: Validate an Email Address**
 
 ```cs
+using System;
 using System.Text.RegularExpressions;
 
-// 1. Static methods — convenient for one-off patterns
-bool isMatch   = Regex.IsMatch("hello123", @"\d+");          // true — contains digits
-Match match    = Regex.Match("hello123", @"\d+");             // first match
-MatchCollection all = Regex.Matches("a1 b2 c3", @"\d");      // all matches
-string replaced = Regex.Replace("foo bar", @"\s+", "_");      // foo_bar
-string[] parts  = Regex.Split("one,two,,three", @",+");       // ["one","two","three"]
+class Program
+{
+    static void Main()
+    {
+        string email = "pradeep@gmail.com";
+        string pattern = @"^[\w.-]+@[\w.-]+\.[a-zA-Z]{2,}\$";
+        bool isValid = Regex.IsMatch(email, pattern);
 
-// 2. Instance Regex — reuse compiled pattern (faster for repeated use)
-var re = new Regex(@"\d{4}-\d{2}-\d{2}", RegexOptions.Compiled);
-Console.WriteLine(re.IsMatch("Today is 2026-04-19")); // true
+        Console.WriteLine(isValid);
+    }
+}
 
-// 3. Source-generated Regex — best performance (.NET 7+, AOT-safe)
-// Place in a partial class:
-Console.WriteLine(DatePattern().IsMatch("2026-04-19")); // true
-
-// Key methods summary:
-// IsMatch(input)       ’ bool — does pattern occur?
-// Match(input)         ’ Match — first occurrence
-// Matches(input)       ’ MatchCollection — all occurrences
-// Replace(input, repl) ’ string — replace matches
-// Split(input)         ’ string[] — split on pattern
-
-[GeneratedRegex(@"\d{4}-\d{2}-\d{2}", RegexOptions.None)]
-static partial Regex DatePattern();
+// Output
+// True
 ```
+
+**Explanation**
+
+- `^`: Start of the string
+- `[\w.-]+`: One or more word characters, dots, or hyphens (username)
+- `@`: Matches the `@` symbol
+- `[\w.-]+`: One or more word characters, dots, or hyphens (domain name)
+- `\.`: Matches a literal dot
+- `[a-zA-Z]{2,}`: Matches at least two letters
+- `$`: End of the string
+
+**Example 2: Extract Numbers from a String**
+
+```cs
+using System;
+using System.Text.RegularExpressions;
+
+class Program
+{
+    static void Main()
+    {
+        string input = "Order123 Product456";
+
+        MatchCollection matches = Regex.Matches(input, @"\d+");
+
+        foreach (Match match in matches)
+        {
+            Console.WriteLine(match.Value);
+        }
+    }
+}
+
+// Output
+// 123
+// 456
+```
+
+**Example 3: Replace Text Using Regex**
+
+```cs
+using System;
+using System.Text.RegularExpressions;
+
+class Program
+{
+    static void Main()
+    {
+        string input = "Hello123World456";
+        string result = Regex.Replace(input, @"\d+", "");
+        
+        Console.WriteLine(result);
+    }
+}
+
+// Output
+// HelloWorld
+```
+
+**Important Regex Methods in C#**
+
+| Method | Purpose |
+|:-------|:--------|
+| `Regex.IsMatch()` | Checks whether a pattern exists |
+| `Regex.Match()` | Returns the first matching occurrence |
+| `Regex.Matches()` | Returns all matching occurrences |
+| `Regex.Replace()` | Replaces matching text |
+| `Regex.Split()` | Splits a string based on a pattern |
+
+**Common Regular Expression Patterns**
+
+| Pattern | Meaning | Example |
+|:--------|:--------|:--------|
+| `\d` | Any digit | `5` |
+| `\d+` | One or more digits | `123` |
+| `\w` | Word character | `A`, `5`, `_` |
+| `\s` | Whitespace character | Space, tab |
+| `[a-z]` | Lowercase letter | `a` |
+| `[A-Z]` | Uppercase letter | `B` |
+| `^` | Start of string | |
+| `$` | End of string | |
+| `.` | Any character except newline by default | |
+| `*` | Zero or more occurrences | |
+| `+` | One or more occurrences | |
+| `{3}` | Exactly three occurrences | |
 
 <div align="right">
     <b><a href="#table-of-contents">↥ back to top</a></b>
@@ -12629,47 +10452,79 @@ static partial Regex DatePattern();
 
 ## Q. How do you match a pattern in a string using regular expressions in C#?
 
+To match a pattern in a string in C#, use the static methods of the `Regex` class (`System.Text.RegularExpressions`), specifically `Regex.IsMatch()` to check if a match exists, `Regex.Match()` to get the first match, or `Regex.Matches()` to get all matches.
+
+**Example 1: Using `Regex.IsMatch()`**
+
+The `Regex.IsMatch()` method checks whether a string matches a specified pattern.
+
 ```cs
+using System;
 using System.Text.RegularExpressions;
 
-string input = "Phone: +44-20-7946-0958, Alt: 01632-960-500";
-
-// 1. IsMatch — check if pattern exists anywhere
-bool found = Regex.IsMatch(input, @"\d{4}");
-Console.WriteLine(found); // true
-
-// 2. Match — get the FIRST match
-Match first = Regex.Match(input, @"\d[\d\-]+\d");
-if (first.Success)
-    Console.WriteLine($"First: {first.Value}"); // 44-20-7946-0958
-
-// 3. Matches — get ALL matches (lazy enumeration)
-foreach (Match m in Regex.Matches(input, @"\d[\d\-]+\d"))
-    Console.WriteLine(m.Value);
-// 44-20-7946-0958
-// 01632-960-500
-
-// 4. NextMatch — iterate manually
-Match m2 = Regex.Match(input, @"\+?\d[\d\-]+\d");
-while (m2.Success)
+class Program
 {
-    Console.WriteLine(m2.Value);
-    m2 = m2.NextMatch();
+    static void Main()
+    {
+        string input = "Hello123";
+        string pattern = @"\d+";
+
+        bool result = Regex.IsMatch(input, pattern);
+
+        Console.WriteLine(result); // True
+    }
+}
+```
+
+**Example 2: Using `Regex.Match()`**
+
+The `Regex.Match()` method finds the first occurrence of a pattern in a string.
+
+```cs
+using System;
+using System.Text.RegularExpressions;
+
+class Program
+{
+    static void Main()
+    {
+        string input = "My age is 30 and salary is 50000";
+        Match match = Regex.Match(input, @"\d+");
+
+        if (match.Success)
+        {
+            Console.WriteLine(match.Value); // 30
+        }
+    }
+}
+```
+
+**Example 3: Using `Regex.Matches()`**
+
+The `Regex.Matches()` method finds all occurrences of a pattern in a string.
+
+```cs
+using System;
+using System.Text.RegularExpressions;
+
+class Program
+{
+    static void Main()
+    {
+        string input = "My age is 30 and salary is 50000";
+
+        MatchCollection matches = Regex.Matches(input, @"\d+");
+
+        foreach (Match match in matches)
+        {
+            Console.WriteLine(match.Value);
+        }
+    }
 }
 
-// 5. Match position and length
-Match pos = Regex.Match(input, @"\d{4,}");
-Console.WriteLine($"Value='{pos.Value}' at index {pos.Index}, length {pos.Length}");
-// Value='7946' at index ...
-
-// 6. Anchors — ^ (start), $ (end), \b (word boundary)
-Console.WriteLine(Regex.IsMatch("hello", @"^\w+$")); // true — entire string is word chars
-Console.WriteLine(Regex.IsMatch("hello world", @"^\w+$")); // false — contains space
-
-// 7. Multiline matching
-string multiline = "line1\nline2\nline3";
-var lines = Regex.Matches(multiline, @"^\w+$", RegexOptions.Multiline);
-foreach (Match l in lines) Console.WriteLine(l.Value); // line1, line2, line3
+// Output
+// 30
+// 50000
 ```
 
 <div align="right">
@@ -12678,44 +10533,84 @@ foreach (Match l in lines) Console.WriteLine(l.Value); // line1, line2, line3
 
 ## Q. How do you replace text in a string using regular expressions in C#?
 
+To replace text in a string using regular expressions in C#, use the `Regex.Replace()` method from the `System.Text.RegularExpressions` namespace. It searches an input string for all occurrences that match a pattern and returns a new string with those matches replaced (since strings in C# are immutable).
+
+**Syntax**
+
 ```cs
+Regex.Replace(input, pattern, replacement);
+```
+
+**Example 1: Replace Digits in a String**
+
+```cs
+using System;
 using System.Text.RegularExpressions;
 
-// 1. Simple replacement
-string text = "The price is $12.50 and $7.99";
-string result = Regex.Replace(text, @"\$[\d.]+", "[PRICE]");
-Console.WriteLine(result); // The price is [PRICE] and [PRICE]
+class Program
+{
+    static void Main()
+    {
+        string input = "Hello123World456";
+        string result = Regex.Replace(input, @"\d+", "XXX");
 
-// 2. Back-references — reuse matched groups in replacement
-string csv = "Smith, John; Doe, Jane";
-// Reorder "Last, First" ’ "First Last"
-string reordered = Regex.Replace(csv, @"(\w+),\s*(\w+)", "$2 $1");
-Console.WriteLine(reordered); // John Smith; Jane Doe
+        Console.WriteLine(result); // HelloXXXWorldXXX
+    }
+}
+```
 
-// 3. Named groups in replacement
-string log = "2026-04-19 ERROR something failed";
-string reformatted = Regex.Replace(log,
-    @"(?<year>\d{4})-(?<month>\d{2})-(?<day>\d{2})",
-    "${day}/${month}/${year}");
-Console.WriteLine(reformatted); // 19/04/2026 ERROR something failed
+**Example 2: Remove Special Characters**
 
-// 4. MatchEvaluator — dynamic replacement via delegate
-string sentence = "hello world foo bar";
-string titleCase = Regex.Replace(sentence, @"\b\w+\b", m =>
-    char.ToUpper(m.Value[0]) + m.Value[1..]);
-Console.WriteLine(titleCase); // Hello World Foo Bar
+```cs
+using System;
+using System.Text.RegularExpressions;
 
-// 5. Replace with count limit
-string repeated = "aaa bbb ccc";
-string limited = Regex.Replace(repeated, @"\b\w+\b", "X", count: 2);
-Console.WriteLine(limited); // X X ccc
+class Program
+{
+    static void Main()
+    {
+        string input = "Hello@World#2026!";
+        string result = Regex.Replace(input, @"[^a-zA-Z0-9]", "");
 
-// 6. Source-generated replace (best performance)
-string masked = MaskDigits().Replace("Card: 4111-1111-1111-1111", "*");
-Console.WriteLine(masked); // Card: ****-****-****-****
+        Console.WriteLine(result); // HelloWorld2026
+    }
+}
+```
 
-[GeneratedRegex(@"\d")]
-static partial Regex MaskDigits();
+**Example 3: Case-Insensitive Replacement**
+
+```cs
+using System;
+using System.Text.RegularExpressions;
+
+class Program
+{
+    static void Main()
+    {
+        string input = "Hello hello HELLO";
+        string result = Regex.Replace(input, "hello", "Hi", RegexOptions.IgnoreCase);
+
+        Console.WriteLine(result); // Hi Hi Hi
+    }
+}
+```
+
+**Example 4: Replace Using Capture Groups**
+
+```cs
+using System;
+using System.Text.RegularExpressions;
+
+class Program
+{
+    static void Main()
+    {
+        string input = "2026-12-25";
+        string result = Regex.Replace(input, @"(\d{4})-(\d{2})-(\d{2})", "\$3/\$2/\$1");
+
+        Console.WriteLine(result); // 25/12/2026
+    }
+}
 ```
 
 <div align="right">
@@ -12724,55 +10619,171 @@ static partial Regex MaskDigits();
 
 ## Q. What are some common use cases for regular expressions in C#?
 
+In C#, regular expressions are primarily used for **validating input formats, extracting structured data from text, cleaning or masking strings, and splitting text on complex delimiters** using the `Regex` class in the `System.Text.RegularExpressions` namespace.
+
+**1. Input Format Validation**
+
+Verify that user-submitted data follows strict structural rules before saving or processing it (such as email addresses, phone numbers, postal/PIN codes, URLs, and strong password rules).
+
+**Example: Validate a 6-Digit PIN Code**
+
 ```cs
+using System;
 using System.Text.RegularExpressions;
 
-// 1. Email validation
-bool IsValidEmail(string email) =>
-    Regex.IsMatch(email, @"^[a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,}$");
+class Program
+{
+    static void Main()
+    {
+        string pin = "560001";
+        bool isValidPin = Regex.IsMatch(pin, @"^[1-9]\d{5}$");
 
-Console.WriteLine(IsValidEmail("user@example.com")); // true
-Console.WriteLine(IsValidEmail("bad@.com"));          // false
-
-// 2. Phone number extraction
-string text = "Call us: +1-800-555-0100 or 020 7946 0958";
-foreach (Match m in Regex.Matches(text, @"\+?[\d][\d\s\-]{6,}\d"))
-    Console.WriteLine(m.Value); // +1-800-555-0100, 020 7946 0958
-
-// 3. URL extraction
-string html = "<a href='https://example.com'>link</a> <a href='http://foo.org/path'>other</a>";
-foreach (Match m in Regex.Matches(html, @"https?://[^\s'""]+"))
-    Console.WriteLine(m.Value);
-
-// 4. Password strength validation
-bool IsStrongPassword(string pwd) =>
-    Regex.IsMatch(pwd, @"^(?=.*[A-Z])(?=.*[a-z])(?=.*\d)(?=.*[\W_]).{8,}$");
-
-Console.WriteLine(IsStrongPassword("Passw0rd!"));  // true
-Console.WriteLine(IsStrongPassword("password"));   // false
-
-// 5. Log file parsing with named groups
-string log = "2026-04-19 14:30:55 ERROR [App] NullReferenceException";
-Match logMatch = Regex.Match(log,
-    @"(?<date>\d{4}-\d{2}-\d{2}) (?<time>[\d:]+) (?<level>\w+) \[(?<source>[^\]]+)\] (?<message>.+)");
-
-Console.WriteLine($"Date:    {logMatch.Groups["date"].Value}");
-Console.WriteLine($"Level:   {logMatch.Groups["level"].Value}");
-Console.WriteLine($"Message: {logMatch.Groups["message"].Value}");
-
-// 6. Sanitise / strip HTML tags
-string stripped = Regex.Replace("<p>Hello <b>World</b></p>", @"<[^>]+>", "");
-Console.WriteLine(stripped); // Hello World
-
-// 7. Split on multiple delimiters
-string[] tokens = Regex.Split("one,two;three|four", @"[,;|]");
-Console.WriteLine(string.Join(" | ", tokens)); // one | two | three | four
-
-// 8. Find duplicate words
-string dupes = "the the cat sat on on the mat";
-foreach (Match m in Regex.Matches(dupes, @"\b(\w+)\s+\1\b", RegexOptions.IgnoreCase))
-    Console.WriteLine($"Duplicate: '{m.Value}'");
+        Console.WriteLine(isValidPin); // True
+    }
+}
 ```
+
+**2. Data Extraction & Scraping**
+
+Pull specific values such as dates, invoice numbers, currency amounts, or hyperlinks out of unstructured text or documents without manually slicing strings.
+
+**Example: Extract Dates from Text**
+
+```cs
+using System;
+using System.Text.RegularExpressions;
+
+class Program
+{
+    static void Main()
+    {
+        string text = "Due: 2026-12-25 and 2027-01-15";
+        MatchCollection dates = Regex.Matches(text, @"\d{4}-\d{2}-\d{2}");
+
+        foreach (Match date in dates)
+        {
+            Console.WriteLine(date.Value);
+        }
+    }
+}
+
+// Output
+// 2026-12-25
+// 2027-01-15
+```
+
+**3. Log File & Text Parsing**
+
+Break down structured or semi-structured lines such as server logs or stack traces into readable fields using **named capture groups** (`(?<name>...)`).
+
+**Example: Parse a Log Entry**
+
+```cs
+using System;
+using System.Text.RegularExpressions;
+
+class Program
+{
+    static void Main()
+    {
+        string log = "[ERROR] 2026-12-25: Connection timeout";
+        Match match = Regex.Match(log, @"\[(?<level>\w+)\]\s+(?<date>\d{4}-\d{2}-\d{2}):\s+(?<msg>.+)");
+
+        if (match.Success)
+        {
+            Console.WriteLine($"Level: {match.Groups["level"].Value}"); // ERROR
+            Console.WriteLine($"Date: {match.Groups["date"].Value}");   // 2026-12-25
+            Console.WriteLine($"Msg: {match.Groups["msg"].Value}");     // Connection timeout
+        }
+    }
+}
+```
+
+**4. Data Cleaning, Sanitization & Masking**
+
+Normalize messy strings or hide sensitive information before displaying or logging it such as collapsing multiple spaces into one, stripping special characters, or masking digits.
+
+**Example: Collapse Extra Whitespace**
+
+```cs
+using System;
+using System.Text.RegularExpressions;
+
+class Program
+{
+    static void Main()
+    {
+        string messy = "Too    many   spaces";
+        string clean = Regex.Replace(messy, @"\s+", " ");
+
+        Console.WriteLine(clean); // Too many spaces
+    }
+}
+```
+
+**5. Splitting Strings on Complex Delimiters**
+
+Split a string into an array when separators vary (such as commas, semicolons, or mixed whitespace) where `string.Split()` falls short.
+
+**Example: Split on Commas or Semicolons with Optional Spaces**
+
+```cs
+using System;
+using System.Text.RegularExpressions;
+
+class Program
+{
+    static void Main()
+    {
+        string input = "apple, banana; orange , grape";
+        string[] items = Regex.Split(input, @"\s*[,;]\s*");
+
+        foreach (string item in items)
+        {
+            Console.WriteLine(item);
+        }
+    }
+}
+
+// Output
+// apple
+// banana
+// orange
+// grape
+```
+
+**6. Search-and-Replace Transformations**
+
+Reformat text patterns such as converting date formats (`YYYY-MM-DD` to `DD/MM/YYYY`), converting `camelCase` to `snake_case`, or auto-linking URLs in plain text.
+
+**Example: Reformat Date from YYYY-MM-DD to DD/MM/YYYY**
+
+```cs
+using System;
+using System.Text.RegularExpressions;
+
+class Program
+{
+    static void Main()
+    {
+        string input = "2026-12-25";
+        string formatted = Regex.Replace(input, @"(\d{4})-(\d{2})-(\d{2})", "$3/$2/$1");
+
+        Console.WriteLine(formatted); // 25/12/2026
+    }
+}
+```
+
+**Summary of Common Use Cases**
+
+| Use Case | Primary C# Method | Example Scenario |
+| :--- | :--- | :--- |
+| **Input Validation** | `Regex.IsMatch()` | Checking email, password, or PIN format |
+| **Data Extraction** | `Regex.Matches()` | Pulling all order IDs or dates from text |
+| **Log Parsing** | `Regex.Match()` | Extracting timestamp, level, and message |
+| **Sanitization / Masking** | `Regex.Replace()` | Collapsing whitespace or removing special characters |
+| **Complex Splitting** | `Regex.Split()` | Splitting text separated by mixed punctuation |
+| **Text Transformation** | `Regex.Replace()` | Reformatting dates or text patterns with capture groups |
 
 <div align="right">
     <b><a href="#table-of-contents">↥ back to top</a></b>
@@ -12780,107 +10791,89 @@ foreach (Match m in Regex.Matches(dupes, @"\b(\w+)\s+\1\b", RegexOptions.IgnoreC
 
 ## Q. How do you validate an email address using regular expressions in C#?
 
+In C#, you can validate an email address using Regular Expressions (`Regex`) from the `System.Text.RegularExpressions` namespace. The `Regex.IsMatch()` method checks whether an email address matches a specified pattern.
+
+**Example 1: Email Validation using Regex**
+
 ```cs
+using System;
 using System.Text.RegularExpressions;
 
-// 1. Source-generated (best — .NET 7+, AOT-safe, zero overhead)
-public static partial class EmailValidator
+class Program
 {
-    // RFC 5322 simplified — covers >99% of real-world addresses
-    [GeneratedRegex(
-        @"^[a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,}$",
-        RegexOptions.IgnoreCase | RegexOptions.ExplicitCapture)]
-    private static partial Regex EmailRegex();
+    static void Main()
+    {
+        string email = "test@gmail.com";
+        string pattern = @"^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}\$";
 
-    public static bool IsValid(string email) =>
-        !string.IsNullOrWhiteSpace(email) && EmailRegex().IsMatch(email);
+        bool isValid = Regex.IsMatch(
+            email,
+            pattern,
+            RegexOptions.None,
+            TimeSpan.FromMilliseconds(250));
+
+        if (isValid)
+        {
+            Console.WriteLine("Valid Email Address");
+        }
+        else
+        {
+            Console.WriteLine("Invalid Email Address");
+        }
+    }
 }
 
-// Test
-string[] emails =
-[
-    "user@example.com",        // …
-    "user.name+tag@domain.co", // …
-    "user@sub.domain.org",     // …
-    "bad@.com",                // 
-    "@nodomain",               // 
-    "noDomainExtension@abc",   // 
-    "spaces in@email.com",     // 
-];
+// Output
+// Valid Email Address
+```
 
-foreach (string email in emails)
-    Console.WriteLine($"{email,-35} ’ {(EmailValidator.IsValid(email) ? "…" : "")}");
+**Explanation of the Regex Pattern**
 
-// 2. Static Regex (cached instance — fine for most code)
-var emailRegex = new Regex(
-    @"^[a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,}$",
-    RegexOptions.Compiled | RegexOptions.IgnoreCase);
+| Regex Component | Description |
+|:----------------|:------------|
+| `^` | Beginning of the string |
+| `[a-zA-Z0-9._%+-]+` | Allows letters, numbers, and certain special characters |
+| `@` | Requires the `@` symbol |
+| `[a-zA-Z0-9.-]+` | Matches the domain name |
+| `\.` | Matches the literal dot (`.`) |
+| `[a-zA-Z]{2,}` | Requires at least two letters for the domain extension |
+| `$` | End of string |
 
-bool valid = emailRegex.IsMatch("user@example.com");
+**Example 2: Using MailAddress in C#**
 
-// 3. MailAddress parse — .NET built-in alternative (handles more edge cases)
-static bool IsValidEmail2(string email)
+```cs
+using System;
+using System.Net.Mail;
+
+public static bool IsValidEmail(string email)
 {
+    if (string.IsNullOrWhiteSpace(email))
+    {
+        return false;
+    }
+
+    string trimmed = email.Trim();
+
     try
     {
-        var addr = new System.Net.Mail.MailAddress(email);
-        return addr.Address == email.Trim();
+        var address = new MailAddress(trimmed);
+        return address.Address == trimmed;
     }
-    catch { return false; }
+    catch (FormatException)
+    {
+        return false;
+    }
 }
-Console.WriteLine(IsValidEmail2("user@example.com")); // true
-Console.WriteLine(IsValidEmail2("notanemail"));        // false
 ```
 
-<div align="right">
-    <b><a href="#table-of-contents">↥ back to top</a></b>
-</div>
+**Regex vs MailAddress**
 
-## Q. What is the difference between `Regex.Match` and `Regex.IsMatch` in C#?
-
-| | `Regex.IsMatch` | `Regex.Match` |
-|-|----------------|--------------|
-| **Returns** | `bool` — does pattern exist? | `Match` object — first occurrence |
-| **Performance** | Slightly faster (stops at first match, no object) | Allocates a `Match` object |
-| **Use when** | You only need yes/no | You need position, value, or groups |
-| **No match** | Returns `false` | Returns `Match` with `Success = false` |
-
-```cs
-using System.Text.RegularExpressions;
-
-string input = "Order #4271 shipped on 2026-04-19";
-
-// IsMatch — fastest, just need to know if pattern exists
-bool hasOrder = Regex.IsMatch(input, @"#\d+");
-Console.WriteLine(hasOrder); // true
-
-// Match — need the actual value or position
-Match m = Regex.Match(input, @"#(\d+)");
-if (m.Success)
-{
-    Console.WriteLine($"Full match:  {m.Value}");          // #4271
-    Console.WriteLine($"Group 1:     {m.Groups[1].Value}"); // 4271
-    Console.WriteLine($"Index:       {m.Index}");           // position in string
-    Console.WriteLine($"Length:      {m.Length}");
-}
-
-// Match with no match — always check Success before accessing Value
-Match noMatch = Regex.Match(input, @"\d{8}");
-Console.WriteLine(noMatch.Success); // false
-// Console.WriteLine(noMatch.Value); // "" — safe to call but meaningless
-
-// Matches — all occurrences
-MatchCollection all = Regex.Matches(input, @"\d+");
-foreach (Match each in all)
-    Console.Write($"{each.Value} "); // 4271 2026 04 19
-Console.WriteLine();
-
-// Rule of thumb:
-// Just validating?        ’ IsMatch
-// Need value/groups?      ’ Match
-// Need all occurrences?   ’ Matches
-// Need replace/transform? ’ Replace + MatchEvaluator
-```
+| Aspect | Regex | MailAddress |
+|:-------|:------|:------------|
+| Approach | Uses pattern matching | Uses .NET email address parsing |
+| Flexibility | Allows custom validation rules | Handles more email address formats |
+| Best fit | Good for simple format checks | Better for general email syntax parsing |
+| Maintenance | Requires maintaining the pattern | Built into .NET |
 
 <div align="right">
     <b><a href="#table-of-contents">↥ back to top</a></b>
@@ -12888,51 +10881,100 @@ Console.WriteLine();
 
 ## Q. How do you extract groups from a match using regular expressions in C#?
 
-```cs
+In C#, you can extract groups from a regular expression match using the **`Groups` property of the `Match` class**. Groups allow you to extract specific parts of a matched string using parentheses `()` in a regular expression.
+
+**Example 1: Extract Groups using `Regex.Match()`**
+
+```csharp
+using System;
 using System.Text.RegularExpressions;
 
-// 1. Numbered capture groups — ()
-string log = "2026-04-19 14:32:05 ERROR NullReferenceException";
-Match m = Regex.Match(log, @"(\d{4}-\d{2}-\d{2}) (\d{2}:\d{2}:\d{2}) (\w+) (.+)");
-
-if (m.Success)
+class Program
 {
-    Console.WriteLine($"Date:    {m.Groups[1].Value}"); // 2026-04-19
-    Console.WriteLine($"Time:    {m.Groups[2].Value}"); // 14:32:05
-    Console.WriteLine($"Level:   {m.Groups[3].Value}"); // ERROR
-    Console.WriteLine($"Message: {m.Groups[4].Value}"); // NullReferenceException
+    static void Main()
+    {
+        string input = "25-12-2026";
+        string pattern = @"(\d{2})-(\d{2})-(\d{4})";
+        Match match = Regex.Match(input, pattern);
+
+        if (match.Success)
+        {
+            Console.WriteLine("Full Match: " + match.Value);
+            Console.WriteLine("Day: " + match.Groups[1].Value);
+            Console.WriteLine("Month: " + match.Groups[2].Value);
+            Console.WriteLine("Year: " + match.Groups[3].Value);
+        }
+    }
 }
 
-// 2. Named capture groups — (?<name>...)   recommended
-Match named = Regex.Match(log,
-    @"(?<date>\d{4}-\d{2}-\d{2}) (?<time>[\d:]+) (?<level>\w+) (?<msg>.+)");
+// Output:
+// Full Match: 25-12-2026
+// Day: 25
+// Month: 12
+// Year: 2026
+```
 
-Console.WriteLine($"Date:  {named.Groups["date"].Value}");
-Console.WriteLine($"Level: {named.Groups["level"].Value}");
-Console.WriteLine($"Msg:   {named.Groups["msg"].Value}");
+**Example 2: Extract Groups using Named Groups**
 
-// 3. Multiple matches with groups
-string data = "Alice:30, Bob:25, Carol:35";
-foreach (Match person in Regex.Matches(data, @"(?<name>[A-Z]\w+):(?<age>\d+)"))
+```csharp
+using System;
+using System.Text.RegularExpressions;
+
+class Program
 {
-    Console.WriteLine($"{person.Groups["name"].Value} is {person.Groups["age"].Value}");
+    static void Main()
+    {
+        string input = "25-12-2026";
+        string pattern = @"(?<Day>\d{2})-(?<Month>\d{2})-(?<Year>\d{4})";
+        Match match = Regex.Match(input, pattern);
+
+        if (match.Success)
+        {
+            Console.WriteLine("Day: " + match.Groups["Day"].Value);
+            Console.WriteLine("Month: " + match.Groups["Month"].Value);
+            Console.WriteLine("Year: " + match.Groups["Year"].Value);
+        }
+    }
 }
-// Alice is 30
-// Bob is 25
-// Carol is 35
 
-// 4. Optional groups — check Success on the group
-Match optional = Regex.Match("+44 20 7946 0958",
-    @"(?<country>\+\d{1,3})?\s?(?<number>[\d\s]{7,})");
-Console.WriteLine(optional.Groups["country"].Success
-    ? optional.Groups["country"].Value
-    : "(no country code)");
+// Output:
+// Day: 25
+// Month: 12
+// Year: 2026
+```
 
-// 5. Non-capturing group — (?:...) — group without capturing
-// Used for alternation or quantifiers without a group slot
-Match nc = Regex.Match("colour or color",
-    @"colo(?:u)?r"); // (?:u)? — optional 'u', not captured
-Console.WriteLine(nc.Value); // colour
+**Example 3: Extract Multiple Matches using `Regex.Matches()`**
+
+```csharp
+using System;
+using System.Text.RegularExpressions;
+
+class Program
+{
+    static void Main()
+    {
+        string input = "John:25, David:30, Robert:35";
+        string pattern = @"(\w+):(\d+)";
+        MatchCollection matches = Regex.Matches(input, pattern);
+
+        foreach (Match match in matches)
+        {
+            Console.WriteLine("Name: " + match.Groups[1].Value);
+            Console.WriteLine("Age: " + match.Groups[2].Value);
+            Console.WriteLine();
+        }
+    }
+}
+
+// Output:
+// Name: John
+// Age: 25
+//
+// Name: David
+// Age: 30
+//
+// Name: Robert
+// Age: 35
 ```
 
 <div align="right">
@@ -12941,45 +10983,63 @@ Console.WriteLine(nc.Value); // colour
 
 ## Q. How do you handle case sensitivity in regular expressions in C#?
 
+By default, regular expressions in C# are case-sensitive. You can perform case-insensitive matching using `RegexOptions.IgnoreCase` or the inline modifier `(?i)`. You can also use `(?-i)` to disable case-insensitive matching for specific portions of a pattern.
+
+**Example 1: Default Behavior (Case-Sensitive Matching)**
+
 ```cs
+using System;
 using System.Text.RegularExpressions;
 
-string input = "Hello WORLD hello world";
+class Program
+{
+    static void Main()
+    {
+        string input = "Hello World";
+        string pattern = "hello";
+        bool result = Regex.IsMatch(input, pattern);
 
-// 1. Case-sensitive by default
-MatchCollection sensitive = Regex.Matches(input, @"hello");
-Console.WriteLine(sensitive.Count); // 1 — only lowercase "hello"
+        Console.WriteLine(result); // False
+    }
+}
+```
 
-// 2. Case-insensitive via RegexOptions.IgnoreCase
-MatchCollection insensitive = Regex.Matches(input, @"hello", RegexOptions.IgnoreCase);
-Console.WriteLine(insensitive.Count); // 2 — "Hello" and "hello" (lowercase only, HELLO matches too)
+**Example 2: Case-Insensitive Matching using `RegexOptions.IgnoreCase`**
 
-// Wait — actually "Hello" and "hello" and "HELLO" would all match
-MatchCollection all = Regex.Matches(input, @"hello", RegexOptions.IgnoreCase);
-foreach (Match m in all)
-    Console.WriteLine($"'{m.Value}' at {m.Index}"); // Hello, hello
+```cs
+using System;
+using System.Text.RegularExpressions;
 
-// 3. Inline flag (?i) — embed in pattern (useful for partial case-insensitivity)
-Match m1 = Regex.Match("HTTP/1.1 200 OK", @"(?i)http");
-Console.WriteLine(m1.Success); // true
+class Program
+{
+    static void Main()
+    {
+        string input = "Hello World";
+        string pattern = "hello";
+        bool result = Regex.IsMatch(input, pattern, RegexOptions.IgnoreCase);
 
-// Disable case-insensitive for part of pattern with (?-i)
-Match m2 = Regex.Match("fooBAR", @"(?i)foo(?-i)BAR"); // foo case-insensitive, BAR must be exact
-Console.WriteLine(m2.Success); // true
-Match m3 = Regex.Match("foobar", @"(?i)foo(?-i)BAR");
-Console.WriteLine(m3.Success); // false — "bar" doesn\'t match "BAR"
+        Console.WriteLine(result); // True
+    }
+}
+```
 
-// 4. Source-generated with IgnoreCase
-string email = "User@Example.COM";
-Console.WriteLine(ValidEmail().IsMatch(email)); // true
+**Example 3: Using the Inline Modifier `(?i)`**
 
-[GeneratedRegex(@"^[\w.%+\-]+@[\w.\-]+\.[a-z]{2,}$", RegexOptions.IgnoreCase)]
-static partial Regex ValidEmail();
+```cs
+using System;
+using System.Text.RegularExpressions;
 
-// 5. Combined options
-var re = new Regex(@"hello\s+world",
-    RegexOptions.IgnoreCase | RegexOptions.Compiled | RegexOptions.Singleline);
-Console.WriteLine(re.IsMatch("HELLO\nWORLD")); // true (Singleline: . matches \n)
+class Program
+{
+    static void Main()
+    {
+        string input = "WELCOME to C#";
+        string pattern = "(?i)welcome";
+        bool result = Regex.IsMatch(input, pattern);
+
+        Console.WriteLine(result); // True
+    }
+}
 ```
 
 <div align="right">
@@ -12988,57 +11048,76 @@ Console.WriteLine(re.IsMatch("HELLO\nWORLD")); // true (Singleline: . matches \n
 
 ## Q. How do you create a precompiled Regex object in .NET?
 
-There are three levels of "precompiled" regex in modern .NET:
+In .NET, you create a precompiled regular expression either at build time using the `[GeneratedRegex]` attribute (recommended for .NET 7+) or at runtime by passing `RegexOptions.Compiled` to the `Regex` constructor.
 
-| Approach | Compilation | Performance | AOT-safe |
-|----------|------------|-------------|----------|
-| `new Regex(pattern)` | Interpreted (default) | Baseline | … |
-| `new Regex(pattern, RegexOptions.Compiled)` | JIT-compiled to IL | ~2–3— faster | … |
-| `[GeneratedRegex]` source generator (.NET 7+) | Compiled at build time | Fastest, no startup cost | … |
+**Example 1: Creating a Compiled Regex Object**
 
 ```cs
+using System;
 using System.Text.RegularExpressions;
 
-// 1. RegexOptions.Compiled — JIT-compiles to IL on first use
-// Best for patterns used many times in a hot path
-private static readonly Regex _emailRegex = new Regex(
-    @"^[a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,}$",
-    RegexOptions.Compiled | RegexOptions.IgnoreCase);
-
-// Store as static readonly so compilation happens once per AppDomain
-Console.WriteLine(_emailRegex.IsMatch("user@example.com")); // true
-
-// 2. Source-generated Regex — [GeneratedRegex] (.NET 7+)
-// Generates optimised C# code at BUILD TIME — no runtime compilation
-// AOT-compatible, trim-safe, zero startup cost
-public static partial class Patterns
+class Program
 {
-    [GeneratedRegex(
-        @"^[a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,}$",
-        RegexOptions.IgnoreCase | RegexOptions.ExplicitCapture,
-        matchTimeoutMilliseconds: 1000)]
-    public static partial Regex Email();
+    static void Main()
+    {
+        // Create a compiled Regex object
+        Regex regex = new Regex(@"\d+", RegexOptions.Compiled);
+        string input = "Order123";
 
-    [GeneratedRegex(@"\d{4}-\d{2}-\d{2}")]
-    public static partial Regex IsoDate();
+        // Check whether the string contains digits
+        bool isMatch = regex.IsMatch(input);
 
-    [GeneratedRegex(@"(?<scheme>https?)://(?<host>[^/\s]+)(?<path>/[^\s]*)?")]
-    public static partial Regex Url();
+        Console.WriteLine(isMatch); // True
+    }
 }
-
-// Usage
-Console.WriteLine(Patterns.Email().IsMatch("user@example.com")); // true
-Console.WriteLine(Patterns.IsoDate().IsMatch("2026-04-19"));     // true
-
-Match url = Patterns.Url().Match("https://example.com/path?q=1");
-Console.WriteLine(url.Groups["scheme"].Value); // https
-Console.WriteLine(url.Groups["host"].Value);   // example.com
-Console.WriteLine(url.Groups["path"].Value);   // /path?q=1
-
-// 3. Performance comparison
-// Interpreted (~1—) ’ Compiled (~3—) ’ GeneratedRegex (~5—+)
-// Use GeneratedRegex for new code targeting .NET 7+
 ```
+
+**Example 2: Reusing a Compiled Regex Object**
+
+```cs
+using System;
+using System.Text.RegularExpressions;
+
+class Program
+{
+    // Compile once and reuse
+    private static readonly Regex regex = new Regex(@"^\d{10}\$", RegexOptions.Compiled);
+
+    static void Main()
+    {
+        Console.WriteLine(regex.IsMatch("9876543210")); // True
+        Console.WriteLine(regex.IsMatch("987654321A")); // False
+    }
+}
+```
+
+**Example 3: Using `GeneratedRegex` (.NET 7+)**
+
+Starting with .NET 7, Microsoft introduced `GeneratedRegexAttribute`, which generates regex implementation code at compile time.
+
+```cs
+using System;
+using System.Text.RegularExpressions;
+
+partial class Program
+{
+    [GeneratedRegex(@"^\d{10}\$")]
+    private static partial Regex MobileNumberRegex();
+
+    static void Main()
+    {
+        Console.WriteLine(MobileNumberRegex().IsMatch("9876543210")); // True
+    }
+}
+```
+
+**Advantages of `[GeneratedRegex]`:**
+
+- Regex implementation is generated during compilation
+- Avoids runtime regex compilation overhead
+- Improves startup performance
+- Supports compile-time diagnostics
+- Ideal for frequently executed regex patterns
 
 <div align="right">
     <b><a href="#table-of-contents">↥ back to top</a></b>
@@ -13046,87 +11125,79 @@ Console.WriteLine(url.Groups["path"].Value);   // /path?q=1
 
 ## Q. What are regex quantifiers and character classes in C#?
 
-**Quantifiers** control how many times a pattern element must match. **Character classes** define sets of characters to match at a position.
+In C# regular expressions, **character classes** define *which* characters can match at a single position, while **quantifiers** specify *how many times* that character or group must repeat.
+
+**1. Character Classes**
+
+A character class matches a single character from a defined set or category.
+
+**Custom Character Classes (`[...]`)**
+
+| Syntax | Meaning | Example Match |
+| :--- | :--- | :--- |
+| `[abc]` | Matches `a`, `b`, or `c` | `"b"` |
+| `[^abc]` | Negated: matches any character *except* `a`, `b`, or `c` | `"z"` |
+| `[a-z]` | Character range: matches any lowercase letter `a` through `z` | `"m"` |
+| `[A-Za-z0-9]` | Matches any alphanumeric ASCII character | `"7"` |
+
+**Shorthand Character Classes**
+
+| Syntax | Meaning | Equivalent To |
+| :--- | :--- | :--- |
+| `\d` | Any decimal digit | `[0-9]` (plus Unicode digits by default) |
+| `\D` | Any non-digit character | `[^0-9]` |
+| `\w` | Any word character (letters, digits, underscore) | `[a-zA-Z0-9_]` (plus Unicode letters) |
+| `\W` | Any non-word character | `[^a-zA-Z0-9_]` |
+| `\s` | Any whitespace character (space, tab, newline) | `[ \t\r\n\f\v]` |
+| `\S` | Any non-whitespace character | `[^ \t\r\n\f\v]` |
+| `.` | Any character except newline (`\n`) | — |
+
+**2. Quantifiers**
+
+Quantifiers apply to the immediately preceding character, character class, or group `(...)`.
+
+| Quantifier | Meaning | Example (`a` repeated) |
+| :--- | :--- | :--- |
+| `*` | **0 or more** times | `""`, `"a"`, `"aaa"` |
+| `+` | **1 or more** times | `"a"`, `"aaa"` |
+| `?` | **0 or 1** time (optional) | `""`, `"a"` |
+| `{n}` | **Exactly** `n` times | `a{3}` matches `"aaa"` |
+| `{n,}` | **At least** `n` times | `a{2,}` matches `"aa"`, `"aaaa"` |
+| `{n,m}` | **Between** `n` and `m` times | `a{2,4}` matches `"aa"`, `"aaa"`, `"aaaa"` |
+
+**Greedy vs. Lazy Quantifiers**
+
+- **Greedy (Default):** Matches as *much* text as possible (e.g., `.*`).
+- **Lazy (`?` suffix):** Matches as *little* text as possible (e.g., `.*?`).
+
+**Example**
 
 ```cs
+using System;
 using System.Text.RegularExpressions;
 
-// ••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••
-// Character Classes
-// ••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••
-// \d  — digit [0-9]
-// \D  — non-digit
-// \w  — word char [a-zA-Z0-9_]
-// \W  — non-word char
-// \s  — whitespace (\t, \n, \r, space)
-// \S  — non-whitespace
-// .   — any char except \n (use RegexOptions.Singleline to include \n)
-// [abc]     — any of a, b, c
-// [^abc]    — any EXCEPT a, b, c
-// [a-z]     — range a to z
-// [A-Za-z0-9] — letters and digits
+class Program
+{
+    static void Main()
+    {
+        string mobileNumber = "9876543210";
+        string pattern = @"^[6-9][0-9]{9}$";
+        bool isValid = Regex.IsMatch(mobileNumber, pattern);
 
-var digits  = Regex.Matches("abc123def456", @"\d+");
-foreach (Match m in digits) Console.WriteLine(m.Value);  // 123   456
-
-var words   = Regex.Matches("Hello, World! 42", @"\w+");
-foreach (Match m in words) Console.WriteLine(m.Value);   // Hello  World  42
-
-// Hex colour
-bool isHex = Regex.IsMatch("#1aF9b3", @"^#[0-9A-Fa-f]{6}$");  // True
-
-// ••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••
-// Quantifiers
-// ••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••
-// *    — 0 or more (greedy)
-// +    — 1 or more (greedy)
-// ?    — 0 or 1
-// {n}  — exactly n
-// {n,} — at least n
-// {n,m}— between n and m
-// *?   — 0 or more (lazy)
-// +?   — 1 or more (lazy)
-
-string text = "<b>bold</b> and <i>italic</i>";
-
-// Greedy — matches as much as possible
-var greedy = Regex.Match(text, @"<.+>");
-Console.WriteLine(greedy.Value);   // <b>bold</b> and <i>italic</i>
-
-// Lazy — matches as little as possible
-var lazy = Regex.Match(text, @"<.+?>");
-Console.WriteLine(lazy.Value);     // <b>
-
-// All tags (lazy)
-var tags = Regex.Matches(text, @"<.+?>");
-foreach (Match m in tags) Console.WriteLine(m.Value);
-// <b>  </b>  <i>  </i>
-
-// Phone number: exactly 10 digits
-bool validPhone = Regex.IsMatch("5551234567", @"^\d{10}$");  // True
-
-// Postal code: 5 or 9 digits (US ZIP)
-bool zip = Regex.IsMatch("12345-6789", @"^\d{5}(-\d{4})?$");  // True
-
-// Password: at least 8 chars, one upper, one lower, one digit
-bool strongPwd = Regex.IsMatch("MyPass1!", @"^(?=.*[A-Z])(?=.*[a-z])(?=.*\d).{8,}$"); // True
-
-//  Split on multiple delimiters ———————————————————————————————
-string csv = "one, two;three|four";
-string[] parts = Regex.Split(csv, @"[,;|]\s*");
-Console.WriteLine(string.Join(" | ", parts));  // one | two | three | four
+        Console.WriteLine(isValid); // True
+    }
+}
 ```
 
-**Quantifier quick reference:**
+**Pattern Explanation**
 
-| Quantifier | Meaning | Example | Matches |
-|-----------|---------|---------|---------|
-| `*` | 0 or more | `a*` | `""`, `"a"`, `"aaa"` |
-| `+` | 1 or more | `a+` | `"a"`, `"aaa"` |
-| `?` | 0 or 1 | `colou?r` | `"color"`, `"colour"` |
-| `{3}` | Exactly 3 | `\d{3}` | `"123"` |
-| `{2,4}` | 2 to 4 | `\w{2,4}` | `"ab"`, `"abcd"` |
-| `*?` | Lazy 0+ | `<.*?>` | Shortest match |
+| Pattern | Meaning |
+| :--- | :--- |
+| `^` | Beginning of the string |
+| `[6-9]` | First digit must be between 6 and 9 |
+| `[0-9]` | Matches a digit between 0 and 9 |
+| `{9}` | Exactly nine occurrences |
+| `\$` | End of the string |
 
 <div align="right">
     <b><a href="#table-of-contents">↥ back to top</a></b>
@@ -13136,68 +11207,57 @@ Console.WriteLine(string.Join(" | ", parts));  // one | two | three | four
 
 **Named groups** (`(?<name>pattern)`) allow you to refer to captured substrings by name instead of index, making patterns more readable and maintainable. **`Regex.Split`** divides a string at each match of a pattern.
 
+**Example 1: Named Capturing Groups**
+
 ```cs
+using System;
 using System.Text.RegularExpressions;
 
-//  1. Named groups —————————————————————————————————————————————
-// Parse a date in the format  YYYY-MM-DD
-var datePattern = new Regex(@"(?<year>\d{4})-(?<month>\d{2})-(?<day>\d{2})");
-
-Match m = datePattern.Match("Event on 2026-04-19 at noon");
-if (m.Success)
+class Program
 {
-    Console.WriteLine(m.Groups["year"].Value);   // 2026
-    Console.WriteLine(m.Groups["month"].Value);  // 04
-    Console.WriteLine(m.Groups["day"].Value);    // 19
-    Console.WriteLine($"{m.Groups["day"].Value}/{m.Groups["month"].Value}/{m.Groups["year"].Value}");
-    // 19/04/2026
+    static void Main()
+    {
+        string input = "Name: Alice, Age: 25";
+        string pattern = @"Name: (?<Name>\w+), Age: (?<Age>\d+)";
+
+        Match match = Regex.Match(input, pattern);
+
+        if (match.Success)
+        {
+            Console.WriteLine(match.Groups["Name"].Value); // Alice
+            Console.WriteLine(match.Groups["Age"].Value);  // 25
+        }
+    }
+}
+```
+
+**Example 2: Regex.Split()**
+
+```cs
+using System;
+using System.Text.RegularExpressions;
+
+class Program
+{
+    static void Main()
+    {
+        string input = "one, two; three four";
+
+        // Split by comma, semicolon, or space
+        string[] words = Regex.Split(input, @"[,;\s]+");
+
+        foreach (string word in words)
+        {
+            Console.WriteLine(word);
+        }
+    }
 }
 
-//  2. Multiple matches with named groups ———————————————————————
-string log = "ERROR 2026-01-10 | INFO 2026-01-11 | WARN 2026-01-12";
-var logPattern = new Regex(@"(?<level>\w+) (?<date>\d{4}-\d{2}-\d{2})");
-
-foreach (Match entry in logPattern.Matches(log))
-    Console.WriteLine($"{entry.Groups["level"].Value} on {entry.Groups["date"].Value}");
-// ERROR on 2026-01-10
-// INFO  on 2026-01-11
-// WARN  on 2026-01-12
-
-//  3. Backreference with named group ———————————————————————————
-// Match doubled words: "the the", "is is"
-var doubled = new Regex(@"\b(?<word>\w+)\s+\k<word>\b", RegexOptions.IgnoreCase);
-Console.WriteLine(doubled.IsMatch("The the quick fox"));  // True
-string cleaned = doubled.Replace("This is is a test test.", "${word}");
-Console.WriteLine(cleaned);  // This is a test.
-
-//  4. Replace using named group references —————————————————————
-string dates = "Born: 1990-06-15, Hired: 2015-03-22";
-// Reformat YYYY-MM-DD ’ DD/MM/YYYY
-string reformatted = Regex.Replace(dates,
-    @"(?<y>\d{4})-(?<m>\d{2})-(?<d>\d{2})",
-    "${d}/${m}/${y}");
-Console.WriteLine(reformatted);  // Born: 15/06/1990, Hired: 22/03/2015
-
-//  5. Regex.Split ——————————————————————————————————————————————
-// Basic split on whitespace
-string sentence = "Split   this\tsentence\nnow";
-string[] words = Regex.Split(sentence, @"\s+");
-Console.WriteLine(string.Join("|", words));  // Split|this|sentence|now
-
-// Split on multiple delimiters
-string data = "one,two;three|four::five";
-string[] items = Regex.Split(data, @"[,;|:]+");
-Console.WriteLine(string.Join(" ", items));  // one two three four five
-
-// Split and keep the delimiter (place pattern in capture group)
-string csv = "a,b,c";
-string[] withSeps = Regex.Split(csv, @"(,)");
-Console.WriteLine(string.Join(" ", withSeps));  // a , b , c
-
-// Split into fixed-width chunks
-string hex = "DEADBEEFCAFE";
-string[] bytes2 = Regex.Split(hex, @"(?<=\G.{2})(?=.)");  // every 2 chars
-Console.WriteLine(string.Join("-", bytes2));  // DE-AD-BE-EF-CA-FE
+// Output:
+// one
+// two
+// three
+// four
 ```
 
 <div align="right">
@@ -13206,71 +11266,74 @@ Console.WriteLine(string.Join("-", bytes2));  // DE-AD-BE-EF-CA-FE
 
 ## Q. What are lookahead and lookbehind assertions in regular expressions?
 
-**Lookahead** (`(?=...)`, `(?!...)`) and **lookbehind** (`(?<=...)`, `(?<!...)`) are **zero-width assertions** — they check what\'s ahead/behind the current position without consuming characters.
+In C#, Lookahead and Lookbehind are special regular expression constructs called **lookaround assertions**. They allow you to check whether a specific pattern exists before or after a particular position without including that pattern in the match. These are also called **zero-width assertions** because they check conditions without consuming characters.
+
+**1. The 4 Types of Lookarounds**
+
+| Type | Syntax | Meaning |
+| :--- | :--- | :--- |
+| **Positive Lookahead** | `(?=...)` | Succeeds if the subpattern matches **immediately after** the current position |
+| **Negative Lookahead** | `(?!...)` | Succeeds if the subpattern **does not** match immediately after |
+| **Positive Lookbehind** | `(?<=...)` | Succeeds if the subpattern matches **immediately before** the current position |
+| **Negative Lookbehind** | `(?<!...)` | Succeeds if the subpattern **does not** match immediately before |
+
+**Example 1: Lookahead (`(?=...)` and `(?!...)`)**
+
+Useful when you want to extract a value based on what follows it, without capturing the suffix.
 
 ```cs
+using System;
 using System.Text.RegularExpressions;
 
-// ••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••
-// Positive lookahead  (?=pattern)  — position is followed by pattern
-// ••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••
-// Find all numbers followed by "px"
-var pixelValues = Regex.Matches("width:100px height:200px margin:5em", @"\d+(?=px)");
-foreach (Match m in pixelValues) Console.Write($"{m.Value} "); // 100 200
+class Program
+{
+    static void Main()
+    {
+        string text = "100USD 200EUR 300USD";
 
-// ••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••
-// Negative lookahead  (?!pattern)  — NOT followed by pattern
-// ••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••
-// Match numbers NOT followed by "px"
-var nonPx = Regex.Matches("width:100px margin:5em font:16px zoom:2", @"\d+(?!px)");
-foreach (Match m in nonPx) Console.Write($"{m.Value} "); // 5 2
+        // Positive lookahead: match digits ONLY if followed by "USD"
+        foreach (Match m in Regex.Matches(text, @"\d+(?=USD)"))
+        {
+            Console.WriteLine(m.Value); // Output: 100, 300
+        }
 
-// ••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••
-// Positive lookbehind  (?<=pattern)  — preceded by pattern
-// ••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••
-// Extract prices (number preceded by "$")
-var prices = Regex.Matches("Items: $9.99, $24.50, £5.00", @"(?<=\$)\d+\.\d{2}");
-foreach (Match m in prices) Console.Write($"{m.Value} "); // 9.99 24.50
-
-// ••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••
-// Negative lookbehind  (?<!pattern)  — NOT preceded by pattern
-// ••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••
-// Find digits NOT preceded by "$"
-var nonDollar = Regex.Matches("tax:$10 qty:5 price:$99", @"(?<!\$)\b\d+\b");
-foreach (Match m in nonDollar) Console.Write($"{m.Value} "); // 5
-
-//  Password strength — lookaheads for multiple requirements ———
-// At least 8 chars, one uppercase, one lowercase, one digit, one special char
-string passwordPattern = @"^(?=.*[A-Z])(?=.*[a-z])(?=.*\d)(?=.*[!@#$%^&*]).{8,}$";
-Console.WriteLine(Regex.IsMatch("MyP@ss1!", passwordPattern));    // True
-Console.WriteLine(Regex.IsMatch("weakpass", passwordPattern));    // False
-
-//  Insert separator before each uppercase in camelCase ————————
-// Lookbehind to find position after lowercase, lookahead for uppercase
-string camel = "getFirstNameById";
-string snake = Regex.Replace(camel, @"(?<=[a-z])(?=[A-Z])", "_").ToLower();
-Console.WriteLine(snake);  // get_first_name_by_id
-
-//  Remove trailing whitespace per line (multiline mode) ———————
-string multiline = "Hello   \nWorld  \nDone";
-string trimmed = Regex.Replace(multiline, @"[ \t]+(?=\r?\n|$)", "",
-    RegexOptions.Multiline);
-Console.WriteLine(trimmed);
-// Hello
-// World
-// Done
+        // Negative lookahead: match digits NOT followed by "USD"
+        foreach (Match m in Regex.Matches(text, @"\b\d+\b(?!USD)"))
+        {
+            Console.WriteLine(m.Value); // Output: 200
+        }
+    }
+}
 ```
 
-**Lookaround summary:**
+**Example 2: Lookbehind (`(?<=...)` and `(?<!...)`)**
 
-| Syntax | Name | Description |
-|--------|------|-------------|
-| `(?=abc)` | Positive lookahead | Followed by `abc` |
-| `(?!abc)` | Negative lookahead | NOT followed by `abc` |
-| `(?<=abc)` | Positive lookbehind | Preceded by `abc` |
-| `(?<!abc)` | Negative lookbehind | NOT preceded by `abc` |
+Useful when you want to extract a value based on a prefix (like a currency symbol or label), without including the prefix in the match.
 
-**Key property:** Lookarounds are **zero-width** — they assert a condition but do not consume any characters, so the matched text does not include the lookaround content.
+```cs
+using System;
+using System.Text.RegularExpressions;
+
+class Program
+{
+    static void Main()
+    {
+        string prices = "Price: ₹500, Discount: 50";
+
+        // Positive lookbehind: match digits preceded by "₹"
+        Match price = Regex.Match(prices, @"(?<=₹)\d+");
+        Console.WriteLine(price.Value); // Output: 500
+
+        // Negative lookbehind: match standalone numbers NOT preceded by "₹"
+        Match discount = Regex.Match(prices, @"(?<!₹)\b\d+\b");
+        Console.WriteLine(discount.Value); // Output: 50
+    }
+}
+```
+
+**Key Advantage of .NET Lookbehinds**
+
+Unlike many regex engines that restrict lookbehinds to fixed-length strings, **.NET supports variable-length lookbehinds** (including `*`, `+`, and alternations of different lengths like `(?<=Mr\.|Mrs\.)\s+\w+`).
 
 <div align="right">
     <b><a href="#table-of-contents">↥ back to top</a></b>
@@ -13282,7 +11345,7 @@ Console.WriteLine(trimmed);
 
 ## Q. What is exception handling in C# and why is it important?
 
-**Exception handling** is the mechanism for responding to runtime errors in a controlled way, preventing application crashes and allowing graceful recovery or meaningful error reporting.
+**Exception handling** in C# is a structured mechanism for catching and responding to runtime errors (objects derived from `System.Exception`) so a program can recover, clean up resources, or fail safely instead of crashing abruptly.
 
 **Why it matters:**
 - Prevents unhandled crashes from terminating the application
@@ -13290,84 +11353,65 @@ Console.WriteLine(trimmed);
 - Provides structured information (stack trace, message, inner exception) for debugging
 - Enables resource cleanup via `finally` / `using`
 
-```cs
-// Without exception handling — crash on bad input
-int.Parse("abc"); // FormatException — app crashes
+**Exception Handling Keywords in C#**
 
-// With exception handling — graceful degradation
-try
-{
-    int value = int.Parse("abc");
-    Console.WriteLine(value);
-}
-catch (FormatException ex)
-{
-    Console.WriteLine($"Invalid number format: {ex.Message}");
-}
-finally
-{
-    Console.WriteLine("Always runs — clean up resources here");
-}
-```
+| Keyword | Description |
+| :--- | :--- |
+| `try` | Contains code that might generate an exception |
+| `catch` | Handles exceptions thrown inside the `try` block |
+| `finally` | Executes cleanup code whether an exception occurs or not |
+| `throw` | Explicitly throws or rethrows an exception |
 
-<div align="right">
-    <b><a href="#table-of-contents">↥ back to top</a></b>
-</div>
-
-## Q. How do you handle exceptions in C#? What is the difference between `try`, `catch`, and `finally` blocks?
+**Example: Handling Division by Zero**
 
 ```cs
-// try   — code that might throw
-// catch — handles a specific exception type
-// finally — always runs (cleanup), whether or not an exception occurred
+using System;
 
-try
+class Program
 {
-    string[] lines = await File.ReadAllLinesAsync("data.csv"); // may throw
-    int count = lines.Length;
-    Console.WriteLine($"Lines: {count}");
-}
-catch (FileNotFoundException ex)
-{
-    Console.WriteLine($"File not found: {ex.FileName}");
-}
-catch (UnauthorizedAccessException ex)
-{
-    Console.WriteLine($"No permission: {ex.Message}");
-}
-catch (IOException ex)
-{
-    Console.WriteLine($"I/O error: {ex.Message}");
-}
-catch (Exception ex) // catch-all — least specific last
-{
-    Console.WriteLine($"Unexpected: {ex.GetType().Name} — {ex.Message}");
-}
-finally
-{
-    // always executed — even if return or exception in catch
-    Console.WriteLine("Cleanup complete");
-}
+    static void Main()
+    {
+        try
+        {
+            int a = 10;
+            int b = 0;
+            int result = a / b;
 
-// Exception filters — when clause (.NET 6+ idiomatic)
-try
-{
-    using var client = new HttpClient();
-    string data = await client.GetStringAsync("https://api.example.com/data");
-}
-catch (HttpRequestException ex) when (ex.StatusCode == System.Net.HttpStatusCode.NotFound)
-{
-    Console.WriteLine("Resource not found (404)");
-}
-catch (HttpRequestException ex) when (ex.StatusCode == System.Net.HttpStatusCode.Unauthorized)
-{
-    Console.WriteLine("Unauthorized (401)");
-}
-catch (TaskCanceledException)
-{
-    Console.WriteLine("Request timed out");
+            Console.WriteLine(result);
+        }
+        catch (DivideByZeroException ex)
+        {
+            Console.WriteLine("Cannot divide by zero");
+            Console.WriteLine(ex.Message);
+        }
+        finally
+        {
+            Console.WriteLine("Execution completed.");
+        }
+
+        Console.WriteLine("Program continues...");
+    }
 }
 ```
+**Output**:
+```text
+Cannot divide by zero
+Attempted to divide by zero.
+Execution completed.
+Program continues...
+```
+
+**Types of Exceptions in C#**
+
+| Exception | Description |
+| :--- | :--- |
+| `DivideByZeroException` | Occurs when dividing an integer or `decimal` value by zero |
+| `NullReferenceException` | Occurs when accessing a member through a `null` reference |
+| `IndexOutOfRangeException` | Occurs when accessing an invalid array index |
+| `FileNotFoundException` | Occurs when a specified file cannot be found |
+| `FormatException` | Occurs when data has an invalid format |
+| `InvalidOperationException` | Occurs when an operation is invalid for the object\'s current state |
+| `UnauthorizedAccessException` | Occurs when access to a resource is denied |
 
 <div align="right">
     <b><a href="#table-of-contents">↥ back to top</a></b>
@@ -13375,54 +11419,84 @@ catch (TaskCanceledException)
 
 ## Q. What is the `Exception` class, its key properties, and which class is the base for all exceptions?
 
-`System.Exception` is the **base class for all exceptions** in .NET. Every exception ultimately derives from it.
+The `System.Exception` class is the base class for all exceptions in C# and .NET. It represents errors that occur during application execution and provides information about those errors.
 
-```
-System.Exception
- System.SystemException          (CLR/runtime exceptions)
-    NullReferenceException
-    IndexOutOfRangeException
-    InvalidOperationException
-    ArgumentException
-       ArgumentNullException
-       ArgumentOutOfRangeException
-    IOException
-       FileNotFoundException
-    OverflowException
-    FormatException
-    StackOverflowException
-    OutOfMemoryException
- System.ApplicationException     (user/app exceptions — rarely used directly)
+**Exception Class Hierarchy**
+
+```text
+System.Object
+    |
+    |---System.Exception
+                |
+                |---System.SystemException          (CLR/runtime exceptions)
+                |        |
+                |        |---NullReferenceException
+                |        |---IndexOutOfRangeException
+                |        |---InvalidOperationException
+                |        |---ArgumentException
+                |        |        |---ArgumentNullException
+                |        |        |---ArgumentOutOfRangeException
+                |        |---IOException
+                |        |        |---FileNotFoundException
+                |        |---OverflowException
+                |        |---FormatException
+                |        |---StackOverflowException
+                |        |---OutOfMemoryException
+                |
+                |---System.ApplicationException     (user/app exceptions — rarely used directly)
 ```
 
-**Key properties:**
+**Key Properties of the `Exception` Class:**
+
+| Property | Description |
+| :--- | :--- |
+| `Message` | Gets a message describing the exception |
+| `StackTrace` | Provides details about where the exception occurred, including the method call sequence |
+| `InnerException` | Gets the original exception that caused the current exception, if available |
+| `Source` | Gets or sets the name of the application or object that caused the error |
+| `HelpLink` | Gets or sets a link to documentation about the exception |
+| `HResult` | Gets or sets the numerical error code associated with the exception |
+| `TargetSite` | Gets the method where the exception was thrown |
+| `Data` | Stores additional key-value information about the exception |
+
+**Example: Using `Exception` Class Properties**
 
 ```cs
-try
-{
-    throw new InvalidOperationException("Cannot process empty order",
-        innerException: new ArgumentNullException("orderId"));
-}
-catch (Exception ex)
-{
-    Console.WriteLine(ex.Message);           // Cannot process empty order
-    Console.WriteLine(ex.GetType().Name);    // InvalidOperationException
-    Console.WriteLine(ex.StackTrace);        // full call stack
-    Console.WriteLine(ex.Source);            // assembly where exception originated
-    Console.WriteLine(ex.HResult);           // HRESULT error code (interop)
-    Console.WriteLine(ex.HelpLink);          // optional URL for more info
-    Console.WriteLine(ex.Data["key"]);       // custom key-value pairs
-    Console.WriteLine(ex.InnerException?.Message); // ArgumentNullException message
-    Console.WriteLine(ex.ToString());        // full exception string (type + message + stack)
-}
+using System;
 
-// Adding custom data to an exception
-var ex2 = new InvalidOperationException("Order failed");
-ex2.Data["OrderId"]  = 1234;
-ex2.Data["UserId"]   = "alice";
-ex2.Data["Timestamp"] = DateTime.UtcNow;
-throw ex2;
+class Program
+{
+    static void Main()
+    {
+        try
+        {
+            int a = 10;
+            int b = 0;
+
+            int result = a / b;
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine("Message: " + ex.Message);
+            Console.WriteLine("StackTrace: " + ex.StackTrace);
+            Console.WriteLine("Source: " + ex.Source);
+            Console.WriteLine("TargetSite: " + ex.TargetSite);
+            Console.WriteLine("HResult: " + ex.HResult);
+        }
+    }
+}
 ```
+
+**Output**
+```text
+Message: Attempted to divide by zero.
+StackTrace:    at Program.Main() ...
+Source: MyApplication
+TargetSite: Void Main()
+HResult: -2147352558
+```
+
+**Note**: The stack trace and source depend on the application and runtime environment.
 
 <div align="right">
     <b><a href="#table-of-contents">↥ back to top</a></b>
@@ -13430,52 +11504,53 @@ throw ex2;
 
 ## Q. What is the `InnerException` property in C#?
 
-`InnerException` preserves the **original cause** of an exception when it is caught and re-thrown inside a higher-level exception. This allows you to inspect the full exception chain.
+The `InnerException` property in C# is a read-only property of the `Exception` class that returns the previous exception responsible for the current exception (or `null` if none was supplied).
+
+It is mainly used for:
+
+- Identifying the root cause of an exception
+- Debugging nested exceptions
+- Preserving original exception details
+- Improving exception logging and troubleshooting
+
+**Example: Using `InnerException` in C#**
 
 ```cs
-// Wrapping a low-level exception with a high-level one
-public async Task<Order> LoadOrderAsync(int id)
+using System;
+
+class Program
 {
-    try
+    static void Main()
     {
-        return await _repository.GetByIdAsync(id);
-    }
-    catch (SqlException ex) // low-level DB exception
-    {
-        // Wrap with domain-level exception, preserving original as InnerException
-        throw new OrderNotFoundException($"Order {id} could not be loaded.", innerException: ex);
+        try
+        {
+            try
+            {
+                int a = 10;
+                int b = 0;
+
+                int result = a / b;
+            }
+            catch (DivideByZeroException ex)
+            {
+                throw new Exception("Error occurred during calculation.", ex);
+            }
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine("Outer Exception: " + ex.Message);
+
+            if (ex.InnerException != null)
+            {
+                Console.WriteLine("Inner Exception: " + ex.InnerException.Message);
+            }
+        }
     }
 }
 
-// Inspecting the chain
-try
-{
-    await LoadOrderAsync(999);
-}
-catch (Exception ex)
-{
-    Console.WriteLine($"Top-level: {ex.Message}");
-
-    Exception? inner = ex.InnerException;
-    while (inner is not null)
-    {
-        Console.WriteLine($"  Caused by: [{inner.GetType().Name}] {inner.Message}");
-        inner = inner.InnerException;
-    }
-}
-
-// Flatten AggregateException inner exceptions
-try
-{
-    await Task.WhenAll(
-        Task.Run(() => throw new Exception("Task 1 failed")),
-        Task.Run(() => throw new Exception("Task 2 failed")));
-}
-catch (AggregateException ae)
-{
-    foreach (var inner in ae.Flatten().InnerExceptions)
-        Console.WriteLine($"  Inner: {inner.Message}");
-}
+// Output
+// Outer Exception: Error occurred during calculation.
+// Inner Exception: Attempted to divide by zero.
 ```
 
 <div align="right">
@@ -13484,63 +11559,104 @@ catch (AggregateException ae)
 
 ## Q. What is the purpose of the `throw` keyword? What is the difference between `throw`, `throw ex`, and `throw new`?
 
-| | `throw` | `throw ex` | `throw new ExType(...)` |
-|-|---------|-----------|------------------------|
-| **Stack trace** | Preserved … | Reset to current line  | New exception, new trace |
-| **Use when** | Re-throwing the same exception |  Avoid — loses origin | Wrapping with context |
-| **InnerException** | N/A | N/A | Preserve original as inner |
+In C#, the `throw` keyword is used to explicitly raise an exception when an error or unexpected condition occurs. It is commonly used to:
+
+- Raise exceptions manually
+- Re-throw exceptions caught in a `catch` block
+- Raise custom exceptions
+- Propagate exceptions to higher-level methods
+- Preserve exception details for debugging
+
+**Example: Using `throw`**
 
 ```cs
-// throw — re-throw preserving original stack trace (ALWAYS prefer this)
-try
-{
-    await File.ReadAllTextAsync("missing.txt");
-}
-catch (FileNotFoundException)
-{
-    // log, then re-throw — stack trace points to the original throw site
-    Console.WriteLine("Logged the error");
-    throw; // … preserves full stack trace
-}
+using System;
 
-// throw ex — resets stack trace (AVOID)
-// catch (FileNotFoundException ex)
-// {
-//     throw ex; //  stack trace now starts HERE, original location lost
-// }
+class Program
+{
+    static void Main()
+    {
+        try
+        {
+            int age = 15;
 
-// throw new — wrap with context (preserve original as InnerException)
-try
-{
-    await LoadConfigAsync("appsettings.json");
-}
-catch (IOException ex)
-{
-    // Add domain context while preserving original exception
-    throw new ApplicationException("Failed to start: config unavailable.", innerException: ex); // …
+            if (age < 18)
+            {
+                throw new ArgumentException("Age must be 18 or above.");
+            }
+        }
+        catch (Exception)
+        {
+            throw;
+        }
+    }
 }
 
-// throw new without inner — only use when starting a fresh exception
-static void ValidateAge(int age)
-{
-    if (age < 0) throw new ArgumentOutOfRangeException(nameof(age), "Age cannot be negative.");
-    if (age > 150) throw new ArgumentOutOfRangeException(nameof(age), "Age is unrealistically large.");
-}
-
-// ExceptionDispatchInfo — re-throw from a different context preserving stack trace
-using System.Runtime.ExceptionServices;
-
-Exception? captured = null;
-var t = new Thread(() =>
-{
-    try { throw new InvalidOperationException("From thread"); }
-    catch (Exception ex) { captured = ex; }
-});
-t.Start(); t.Join();
-
-if (captured is not null)
-    ExceptionDispatchInfo.Capture(captured).Throw(); // re-throws with original stack trace
+// Output
+// Unhandled exception. System.ArgumentException: Age must be 18 or above.
 ```
+
+**Example: Using `throw ex;`**
+
+```cs
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        try
+        {
+            int age = 15;
+
+            if (age < 18)
+            {
+                throw new ArgumentException("Age must be 18 or above.");
+            }
+        }
+        catch (Exception ex)
+        {
+            throw ex;
+        }
+    }
+}
+
+// Output
+// Unhandled exception. System.ArgumentException: Age must be 18 or above.
+``` 
+
+**Example: Using `throw new`**
+
+```cs
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        int age = 15;
+
+        if (age < 18)
+        {
+            throw new ArgumentException("Age must be 18 or above.");
+        }
+
+        Console.WriteLine("Eligible");
+    }
+}
+
+// Output
+// Unhandled exception. System.ArgumentException: Age must be 18 or above.
+```
+
+**Difference between `throw`, `throw ex`, and `throw new`**
+
+| Feature | `throw` | `throw ex` | `throw new Exception()` |
+|:---|:---|:---|:---|
+| **Purpose** | Re-throws the current exception | Re-throws an existing exception object | Creates and throws a new exception |
+| **Stack trace** | Preserves original stack trace | Resets stack trace at the re-throw point | Starts a new stack trace |
+| **Original error details** | Preserved | Exception details remain, but original stack trace is lost | Not preserved unless explicitly passed as an inner exception |
+| **Use when** | Re-throwing the same exception | Avoid — loses origin | Wrapping with context |
 
 <div align="right">
     <b><a href="#table-of-contents">↥ back to top</a></b>
@@ -13548,136 +11664,65 @@ if (captured is not null)
 
 ## Q. How do you create a custom exception in C#?
 
-```cs
-// Best practice custom exception — sealed, with standard constructors
-[Serializable]
-public sealed class OrderNotFoundException : Exception
-{
-    public int OrderId { get; }
+A custom exception in C# is a user-defined exception class created to handle specific application errors or business-rule violations.
 
-    // Standard constructors (required for full compatibility)
-    public OrderNotFoundException()
-        : base("Order was not found.") { }
+Custom exceptions are needed:
 
-    public OrderNotFoundException(string message)
-        : base(message) { }
+- To handle application-specific errors
+- To provide meaningful error messages
+- To distinguish business exceptions from system exceptions
+- To improve debugging and exception handling
+- To handle different exceptions using separate `catch` blocks
 
-    public OrderNotFoundException(string message, Exception innerException)
-        : base(message, innerException) { }
-
-    // Domain-specific constructor
-    public OrderNotFoundException(int orderId)
-        : base($"Order {orderId} was not found.")
-    {
-        OrderId = orderId;
-    }
-
-    public OrderNotFoundException(int orderId, Exception innerException)
-        : base($"Order {orderId} was not found.", innerException)
-    {
-        OrderId = orderId;
-    }
-}
-
-// Exception hierarchy for a domain
-public abstract class DomainException(string message, Exception? inner = null)
-    : Exception(message, inner);
-
-public sealed class InsufficientInventoryException(string sku, int requested, int available)
-    : DomainException($"Not enough stock for '{sku}': requested {requested}, available {available}")
-{
-    public string Sku       { get; } = sku;
-    public int Requested    { get; } = requested;
-    public int Available    { get; } = available;
-}
-
-// Usage
-try
-{
-    throw new InsufficientInventoryException("LAPTOP-001", requested: 5, available: 2);
-}
-catch (InsufficientInventoryException ex)
-{
-    Console.WriteLine(ex.Message);   // Not enough stock for 'LAPTOP-001': requested 5, available 2
-    Console.WriteLine(ex.Sku);       // LAPTOP-001
-    Console.WriteLine(ex.Requested); // 5
-    Console.WriteLine(ex.Available); // 2
-}
-catch (DomainException ex)
-{
-    Console.WriteLine($"Domain error: {ex.Message}");
-}
-```
-
-<div align="right">
-    <b><a href="#table-of-contents">↥ back to top</a></b>
-</div>
-
-## Q. How do you handle multiple exceptions in a single `catch` block in C#?
+**Example: Creating a Custom Exception**
 
 ```cs
-// 1. Multiple catch blocks — most specific first
-try
+using System;
+
+class InvalidAgeException : Exception
 {
-    ProcessData();
-}
-catch (ArgumentNullException ex)
-{
-    Console.WriteLine($"Null argument: {ex.ParamName}");
-}
-catch (ArgumentOutOfRangeException ex)
-{
-    Console.WriteLine($"Out of range: {ex.ParamName} = {ex.ActualValue}");
-}
-catch (ArgumentException ex) // catches both above if not already caught
-{
-    Console.WriteLine($"Bad argument: {ex.Message}");
-}
-catch (IOException ex)
-{
-    Console.WriteLine($"I/O error: {ex.Message}");
+    public InvalidAgeException()
+    {
+    }
+
+    public InvalidAgeException(string message)
+        : base(message)
+    {
+    }
+
+    public InvalidAgeException(string message, Exception innerException)
+        : base(message, innerException)
+    {
+    }
 }
 
-// 2. Multi-catch (C# 6+) — handle multiple types with the same logic
-try
+class Program
 {
-    ProcessData();
-}
-catch (FormatException ex) when (true) // pattern: always matches
-{
-    Console.WriteLine(ex.Message);
-}
-// Actually the idiomatic multi-type catch:
-catch (Exception ex) when (ex is FormatException or OverflowException or InvalidCastException)
-{
-    Console.WriteLine($"Conversion error: {ex.Message}");
+    static void Main()
+    {
+        try
+        {
+            ValidateAge(15);
+        }
+        catch (InvalidAgeException ex)
+        {
+            Console.WriteLine("Custom Exception: " + ex.Message);
+        }
+    }
+
+    static void ValidateAge(int age)
+    {
+        if (age < 18)
+        {
+            throw new InvalidAgeException("Age must be 18 or above.");
+        }
+
+        Console.WriteLine("Age is valid");
+    }
 }
 
-// 3. Exception filter with when — handle subset of one type
-try
-{
-    using var client = new HttpClient();
-    string result = await client.GetStringAsync("https://api.example.com");
-}
-catch (HttpRequestException ex) when ((int?)ex.StatusCode >= 500)
-{
-    Console.WriteLine("Server error — retry later");
-}
-catch (HttpRequestException ex) when ((int?)ex.StatusCode is 400 or 404)
-{
-    Console.WriteLine("Client error — check the request");
-}
-
-// 4. Catch-all (use sparingly)
-try { ProcessData(); }
-catch (Exception ex)
-{
-    Console.WriteLine($"Unhandled: {ex.GetType().Name} — {ex.Message}");
-    // log and possibly rethrow
-    throw;
-}
-
-void ProcessData() => throw new FormatException("Bad data format");
+// Output
+// Custom Exception: Age must be 18 or above.
 ```
 
 <div align="right">
@@ -13686,69 +11731,119 @@ void ProcessData() => throw new FormatException("Bad data format");
 
 ## Q. How do you log exceptions in C#?
 
+In C#, **exception logging** is the process of recording errors that occur during application execution. It helps developers identify, troubleshoot, and fix issues without interrupting the entire application.
+
+You can log exceptions using:
+
+- `Console.WriteLine()`
+- `System.Diagnostics.Debug.WriteLine()`
+- `System.IO.File.AppendAllText()`
+- `ILogger<T>`
+- Third-party logging frameworks such as `Serilog`, `NLog`, and `log4net`
+
+**Example 1: Using `Console.WriteLine()`**
+
 ```cs
-// 1. Microsoft.Extensions.Logging (recommended — built into ASP.NET Core)
-public class OrderService(ILogger<OrderService> logger)
-{
-    public async Task<Order?> GetOrderAsync(int id, CancellationToken ct = default)
-    {
-        try
-        {
-            return await _repository.GetByIdAsync(id, ct);
-        }
-        catch (OperationCanceledException)
-        {
-            logger.LogWarning("GetOrder {OrderId} was cancelled", id);
-            throw;
-        }
-        catch (Exception ex)
-        {
-            // LogError overload with exception automatically captures type + stack trace
-            logger.LogError(ex, "Failed to retrieve order {OrderId}", id);
-            return null;
-        }
-    }
-}
-
-// 2. Serilog (popular structured logging library)
-// dotnet add package Serilog.Sinks.Console Serilog.Sinks.File
-using Serilog;
-
-Log.Logger = new LoggerConfiguration()
-    .WriteTo.Console()
-    .WriteTo.File("logs/app-.log", rollingInterval: RollingInterval.Day)
-    .CreateLogger();
+using System;
 
 try
 {
-    throw new InvalidOperationException("Something went wrong");
+    int a = 10;
+    int b = 0;
+
+    int result = a / b;
 }
 catch (Exception ex)
 {
-    Log.Error(ex, "Processing failed for {Context}", "OrderService");
-}
-finally
-{
-    await Log.CloseAndFlushAsync();
+    Console.WriteLine(\$"Error: {ex.Message}");
+    Console.WriteLine(\$"Stack Trace: {ex.StackTrace}");
 }
 
-// 3. Global exception handlers (ASP.NET Core)
-// In Program.cs:
-// app.UseExceptionHandler(errorApp => errorApp.Run(async context => { ... }));
+// Output
+// Error: Attempted to divide by zero.
+// Stack Trace:    at Program.Main(...)
+```
 
-// 4. AppDomain / TaskScheduler unhandled handlers (console/worker apps)
-AppDomain.CurrentDomain.UnhandledException += (_, e) =>
-{
-    var ex = e.ExceptionObject as Exception;
-    Console.Error.WriteLine($"Fatal: {ex?.Message}");
-    // log to file, flush sinks, etc.
-};
+**Example 2: Logging Exceptions to a File**
 
-TaskScheduler.UnobservedTaskException += (_, e) =>
+```cs
+using System;
+using System.IO;
+
+try
 {
-    Console.Error.WriteLine($"Unobserved task exception: {e.Exception.Message}");
-    e.SetObserved(); // prevent crash
-};
+    int[] numbers = { 10, 20, 30 };
+
+    Console.WriteLine(numbers[5]);
+}
+catch (Exception ex)
+{
+    string logMessage = \$"{DateTime.Now}: {ex}{Environment.NewLine}";
+
+    File.AppendAllText("Error.log", logMessage);
+    Console.WriteLine("Exception logged successfully.");
+}
+
+// Console output:
+// Exception logged successfully.
+//
+// Error.log content:
+// 12/21/2026 10:10:00 AM: System.IndexOutOfRangeException: Index was outside the bounds of the array.
+//    at Program.Main(...)
+```
+
+**Example 3: Using `ILogger` in ASP.NET Core**
+
+```cs
+using System;
+using Microsoft.Extensions.Logging;
+
+public class EmployeeService
+{
+    private readonly ILogger<EmployeeService> _logger;
+
+    public EmployeeService(ILogger<EmployeeService> logger)
+    {
+        _logger = logger;
+    }
+
+    public void GetEmployee()
+    {
+        try
+        {
+            int a = 10;
+            int b = 0;
+
+            int result = a / b;
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "Error occurred while fetching employee");
+        }
+    }
+}
+```
+
+**Different Logging Levels in C#**
+
+`ILogger` supports these logging levels:
+
+| Logging Level | Purpose |
+| :------------ | :------ |
+| `Trace`       | Very detailed diagnostic information |
+| `Debug`       | Information useful during debugging |
+| `Information` | Normal application activities |
+| `Warning`     | Potential problems |
+| `Error`       | Application errors and exceptions |
+| `Critical`    | Serious failures requiring immediate attention |
+
+**Example:**
+
+```cs
+_logger.LogInformation("Application started");
+_logger.LogWarning("Invalid input received");
+_logger.LogError(ex, "Database operation failed");
+_logger.LogCritical(ex, "Critical system failure");
 ```
 
 <div align="right">
@@ -13757,65 +11852,74 @@ TaskScheduler.UnobservedTaskException += (_, e) =>
 
 ## Q. How do you use the `using` statement to handle exceptions in C#?
 
-The `using` statement ensures `IDisposable.Dispose()` is called even if an exception is thrown — equivalent to a `try/finally` block.
+The **`using` statement does not catch or handle exceptions** in C#; instead, it guarantees that disposable resources (objects implementing `IDisposable`) are properly cleaned up even if an exception occurs.
 
-```cs
-// 1. Classic using block
-using (var stream = new FileStream("data.bin", FileMode.Open))
-using (var reader = new BinaryReader(stream))
+Under the hood, the C# compiler translates a `using` statement into a `try-finally` block. It calls `Dispose()` inside the `finally` block so unmanaged resources (like file handles or database connections) are released, while allowing the exception to propagate up the call stack.
+
+**How `using` Works Under the Hood**
+
+When you write a `using` statement, you still need a separate `try-catch` block if you want to catch and handle the exception.
+
+```csharp
+using System;
+using System.IO;
+
+class Program
 {
-    int value = reader.ReadInt32();
-    Console.WriteLine(value);
-} // Dispose called here, even if ReadInt32 throws
+    static void Main()
+    {
+        try
+        {
+            // The 'using' statement ensures 'reader' is disposed even if an error occurs
+            using (StreamReader reader = new StreamReader("nonexistent.txt"))
+            {
+                Console.WriteLine(reader.ReadToEnd());
+            }
+        }
+        catch (FileNotFoundException ex)
+        {
+            // The 'catch' block actually handles the exception
+            Console.WriteLine($"Error: {ex.Message}");
+        }
+    }
+}
+// Output:
+// Error: Could not find file '...nonexistent.txt'.
+```
 
-// 2. Using declaration (C# 8+) — disposed at end of enclosing scope
-await using var writer = new StreamWriter("output.txt");
-await writer.WriteLineAsync("Hello");
-// writer.Dispose() called when scope exits (exception or normal)
+**What the Compiler Generates**
 
-// 3. Using + try/catch — handle exception AND ensure disposal
-StreamReader? reader2 = null;
+The `using` block above is functionally identical to writing this `try-finally` structure manually:
+
+```csharp
+StreamReader reader = new StreamReader("nonexistent.txt");
 try
 {
-    reader2 = new StreamReader("data.txt");
-    string content = await reader2.ReadToEndAsync();
-    ProcessContent(content);
-}
-catch (FileNotFoundException ex)
-{
-    Console.WriteLine($"File not found: {ex.FileName}");
+    Console.WriteLine(reader.ReadToEnd());
 }
 finally
 {
-    reader2?.Dispose(); // manual disposal if not using 'using'
-}
-
-// Preferred: using + catch via nesting
-try
-{
-    await using var fs = File.OpenRead("data.txt");
-    // process...
-}
-catch (FileNotFoundException ex)
-{
-    Console.WriteLine($"Missing: {ex.Message}");
-}
-
-// 4. IAsyncDisposable — await using
-public class AsyncResource : IAsyncDisposable
-{
-    public async ValueTask DisposeAsync()
+    if (reader != null)
     {
-        await Task.Delay(10); // flush async
-        Console.WriteLine("AsyncResource disposed");
+        ((IDisposable)reader).Dispose();
     }
 }
+```
 
-await using var res = new AsyncResource();
-// ... use res
-// DisposeAsync called at scope end
+**Note: `using` Declaration (C# 8.0+)**
 
-void ProcessContent(string s) { }
+In modern C#, you can omit the curly braces. The resource is disposed automatically at the end of the enclosing scope (such as the `try` block or the method):
+
+```csharp
+try
+{
+    using var reader = new StreamReader("nonexistent.txt");
+    Console.WriteLine(reader.ReadToEnd());
+} // reader.Dispose() is called here automatically
+catch (Exception ex)
+{
+    Console.WriteLine($"Error: {ex.Message}");
+}
 ```
 
 <div align="right">
@@ -13824,47 +11928,42 @@ void ProcessContent(string s) { }
 
 ## Q. What is the difference between checked and unchecked exceptions in C#?
 
-**Note:** C# does not have checked/unchecked exceptions in the Java sense (forced `throws` declarations). Instead, `checked`/`unchecked` in C# refer to **arithmetic overflow behaviour**.
+In C#, there is no concept of `checked` and `unchecked` exceptions like in Java. All exceptions are **unchecked**, so the compiler does not force developers to handle them.
+
+However, C# provides `checked` and `unchecked` keywords to control arithmetic overflow behavior. The `checked` keyword throws an `OverflowException` when an integral arithmetic operation overflows, whereas `unchecked` allows the result to wrap around without throwing an overflow exception.
+
+**Example:**
 
 ```cs
-int max = int.MaxValue; // 2,147,483,647
+using System;
 
-// checked — throws OverflowException on arithmetic overflow
-try
+class Program
 {
-    checked
+    static void Main()
     {
-        int result = max + 1; // throws OverflowException
-        Console.WriteLine(result);
+        int max = int.MaxValue; // 2,147,483,647
+
+        // 1. unchecked: Wraps around to negative without throwing an exception
+        unchecked
+        {
+            int wrapped = max + 1;
+            Console.WriteLine($"Unchecked result: {wrapped}"); // -2147483648
+        }
+
+        // 2. checked: Throws an OverflowException
+        try
+        {
+            checked
+            {
+                int overflow = max + 1;
+            }
+        }
+        catch (OverflowException ex)
+        {
+            Console.WriteLine($"Checked caught: {ex.Message}");
+        }
     }
 }
-catch (OverflowException ex)
-{
-    Console.WriteLine($"Overflow caught: {ex.Message}");
-}
-
-// checked expression
-int safe = checked(max + 1); // also throws OverflowException
-
-// unchecked — wraps around silently (default behaviour)
-unchecked
-{
-    int wrapped = max + 1;
-    Console.WriteLine(wrapped); // -2,147,483,648 (wraps around)
-}
-
-int wrapped2 = unchecked(max + 1); // expression form
-
-// Default is unchecked for performance
-int x = int.MaxValue + 1; // silently wraps to int.MinValue — no exception
-
-// Enable checked globally via project setting:
-// <CheckForOverflowUnderflow>true</CheckForOverflowUnderflow> in .csproj
-
-// For floating point — overflow produces Infinity, not an exception
-double bigDouble = double.MaxValue * 2;
-Console.WriteLine(bigDouble);          // Infinity (no exception)
-Console.WriteLine(double.IsInfinity(bigDouble)); // true
 ```
 
 <div align="right">
@@ -13873,79 +11972,81 @@ Console.WriteLine(double.IsInfinity(bigDouble)); // true
 
 ## Q. How do you handle exceptions in asynchronous methods and in methods that return a Task?
 
-```cs
-// 1. async/await — exceptions propagate naturally via await
-async Task<string> LoadDataAsync(string url, CancellationToken ct = default)
+In C#, you handle exceptions in asynchronous methods by **wrapping the `await` call in a standard `try-catch` block**, because awaiting a `Task` automatically unwraps and rethrows the stored exception on the calling context.
+
+When a `Task`-returning method throws an exception, the exception is captured and placed inside the returned `Task` object rather than crashing immediately. How you catch it depends on whether you use `await`, `Task.WhenAll`, or synchronous blocking.
+
+**1. Standard `async` / `await` (Single Task)**
+
+For methods returning `Task` or `Task<T>`, put `try-catch` around the `await` expression—not just around the method call that creates the task.
+
+```csharp
+using System;
+using System.Threading.Tasks;
+
+class Program
 {
-    try
+    static async Task Main()
     {
-        using var client = new HttpClient();
-        return await client.GetStringAsync(url, ct);
+        try
+        {
+            await DoWorkAsync();
+        }
+        catch (InvalidOperationException ex)
+        {
+            // 'await' unwraps the exception directly into the catch block
+            Console.WriteLine($"Caught: {ex.Message}");
+        }
     }
-    catch (HttpRequestException ex)
+
+    static async Task DoWorkAsync()
     {
-        Console.WriteLine($"HTTP error {ex.StatusCode}: {ex.Message}");
-        return string.Empty;
-    }
-    catch (OperationCanceledException)
-    {
-        Console.WriteLine("Request cancelled");
-        return string.Empty;
+        await Task.Delay(100);
+        throw new InvalidOperationException("Something went wrong asynchronously.");
     }
 }
+```
 
-// Caller catches like synchronous code
+**2. Multiple Tasks (`Task.WhenAll`)**
+
+When awaiting `Task.WhenAll`, `await` only rethrows the **first** exception encountered. To inspect **all** exceptions thrown by multiple concurrent tasks, inspect the `Exception` property (`AggregateException`) on the task returned by `Task.WhenAll`.
+
+```csharp
+Task allTasks = Task.WhenAll(Task1Async(), Task2Async());
+
 try
 {
-    string data = await LoadDataAsync("https://api.example.com");
+    await allTasks;
 }
-catch (Exception ex)
+catch
 {
-    Console.WriteLine($"Outer catch: {ex.Message}");
-}
-
-// 2. Task.WhenAll — AggregateException wraps all failures
-Task[] tasks =
-[
-    Task.Run(() => throw new Exception("T1 failed")),
-    Task.Run(() => throw new Exception("T2 failed")),
-    Task.Run(() => Console.WriteLine("T3 OK")),
-];
-
-try
-{
-    await Task.WhenAll(tasks); // await re-throws first exception
-}
-catch (Exception ex)
-{
-    Console.WriteLine($"First error: {ex.Message}");
-    // Inspect all faulted tasks
-    foreach (var t in tasks.Where(t => t.IsFaulted))
-        Console.WriteLine($"  {t.Exception!.InnerException!.Message}");
-}
-
-// 3. Task returning method — exception stored in Task, thrown on await
-Task<int> ComputeAsync()
-{
-    return Task.Run(() =>
+    // Inspect all exceptions via allTasks.Exception.InnerExceptions
+    if (allTasks.Exception != null)
     {
-        if (true) throw new InvalidOperationException("Compute failed");
-        return 42;
-    });
+        foreach (var ex in allTasks.Exception.InnerExceptions)
+        {
+            Console.WriteLine($"Task failed: {ex.Message}");
+        }
+    }
 }
+```
 
-var task = ComputeAsync(); // exception not thrown yet — stored in task
-try { int r = await task; } // exception thrown here
-catch (InvalidOperationException ex) { Console.WriteLine(ex.Message); }
+**3. Methods Returning `Task` Without `async`**
 
-// 4. Fire-and-forget — must handle internally (no await = no propagation)
-_ = Task.Run(async () =>
+If a method returns a `Task` directly without the `async` keyword, synchronous exceptions thrown *before* returning the `Task` happen immediately at call time, whereas exceptions placed inside `Task.FromException(...)` happen when awaited.
+
+```csharp
+// Best practice: Wrap synchronous failures in Task.FromException so callers
+// only need a single try-catch around 'await'
+static Task ValidateAndRunAsync(string input)
 {
-    try { await SomeBackgroundWorkAsync(); }
-    catch (Exception ex) { Console.WriteLine($"Background error: {ex.Message}"); }
-});
+    if (string.IsNullOrEmpty(input))
+    {
+        return Task.FromException(new ArgumentException("Input cannot be empty."));
+    }
 
-async Task SomeBackgroundWorkAsync() => await Task.Delay(100);
+    return Task.Delay(100);
+}
 ```
 
 <div align="right">
@@ -13954,135 +12055,52 @@ async Task SomeBackgroundWorkAsync() => await Task.Delay(100);
 
 ## Q. What is the `AggregateException` class and when is it used?
 
-`AggregateException` wraps one or more exceptions that occur during parallel or multi-task operations. It is thrown by `Task.WaitAll`, `Task.WhenAll` (when not awaited), and `Parallel.For` / `Parallel.ForEach`.
+`AggregateException` is a built-in exception class in C# that represents one or more exceptions grouped into a single exception. It is primarily used in parallel and task-based programming, where multiple tasks may fail independently. It provides the `InnerExceptions` property to access individual exceptions and methods such as `Handle()` and `Flatten()` to process them.
+
+It is commonly used in:
+
+- Asynchronous programming
+- Parallel programming
+- Task Parallel Library (TPL)
+- Handling multiple exceptions from concurrent tasks
+
+**Example: `AggregateException` with `Task.WaitAll()`**
 
 ```cs
-// 1. Task.WhenAll — use await to get individual exceptions via faulted tasks
-Task[] tasks = [
-    Task.Run(() => throw new ArgumentException("Bad arg")),
-    Task.Run(() => throw new IOException("Disk error")),
-    Task.Run(() => Console.WriteLine("OK")),
-];
+using System;
+using System.Threading.Tasks;
 
-try
+class Program
 {
-    await Task.WhenAll(tasks);
-}
-catch // await re-throws first exception — check all tasks for the rest
-{
-    var allErrors = tasks
-        .Where(t => t.IsFaulted)
-        .SelectMany(t => t.Exception!.InnerExceptions)
-        .ToList();
-
-    foreach (var ex in allErrors)
-        Console.WriteLine($"{ex.GetType().Name}: {ex.Message}");
-}
-
-// 2. Task.WaitAll (synchronous) — throws AggregateException directly
-try
-{
-    Task.WaitAll(tasks);
-}
-catch (AggregateException ae)
-{
-    ae.Handle(ex =>
+    static void Main()
     {
-        if (ex is IOException ioEx)
+        Task task1 = Task.Run(() =>
         {
-            Console.WriteLine($"I/O handled: {ioEx.Message}");
-            return true; // handled
+            throw new InvalidOperationException("Task 1 failed");
+        });
+
+        Task task2 = Task.Run(() =>
+        {
+            throw new ArgumentException("Task 2 failed");
+        });
+
+        try
+        {
+            Task.WaitAll(task1, task2);
         }
-        return false; // rethrow unhandled
-    });
+        catch (AggregateException ex)
+        {
+            foreach (Exception innerEx in ex.InnerExceptions)
+            {
+                Console.WriteLine(innerEx.Message);
+            }
+        }
+    }
 }
 
-// 3. Flatten — collapse nested AggregateExceptions
-try { Task.WaitAll(tasks); }
-catch (AggregateException ae)
-{
-    foreach (var inner in ae.Flatten().InnerExceptions)
-        Console.WriteLine($"  {inner.GetType().Name}: {inner.Message}");
-}
-
-// 4. Parallel.For — wraps iteration exceptions in AggregateException
-try
-{
-    Parallel.For(0, 5, i =>
-    {
-        if (i == 2) throw new Exception($"Error at {i}");
-    });
-}
-catch (AggregateException ae)
-{
-    foreach (var ex in ae.Flatten().InnerExceptions)
-        Console.WriteLine(ex.Message);
-}
-```
-
-<div align="right">
-    <b><a href="#table-of-contents">↥ back to top</a></b>
-</div>
-
-## Q. Will the `finally` block execute if an exception has not occurred? What is the C# syntax to catch any possible exception?
-
-```cs
-// finally ALWAYS runs — whether or not an exception occurred
-// Exceptions: StackOverflowException, process kill, Environment.FailFast
-
-// Case 1: No exception — finally still runs
-try
-{
-    Console.WriteLine("try: no exception");
-}
-catch (Exception ex)
-{
-    Console.WriteLine($"catch: {ex.Message}"); // NOT reached
-}
-finally
-{
-    Console.WriteLine("finally: always runs"); // … runs
-}
-
-// Case 2: Exception handled — finally runs after catch
-try
-{
-    throw new InvalidOperationException("oops");
-}
-catch (InvalidOperationException ex)
-{
-    Console.WriteLine($"catch: {ex.Message}");
-}
-finally
-{
-    Console.WriteLine("finally: runs after catch"); // … runs
-}
-
-// Case 3: Exception NOT caught — finally still runs, then exception propagates
-try
-{
-    try { throw new Exception("unhandled"); }
-    finally { Console.WriteLine("finally: runs before propagation"); } // … runs
-}
-catch (Exception ex) { Console.WriteLine($"outer catch: {ex.Message}"); }
-
-// Case 4: return in try — finally still runs before the method returns
-int Calculate()
-{
-    try    { return 42; }
-    finally { Console.WriteLine("finally: runs even with return"); } // …
-}
-Console.WriteLine(Calculate()); // finally runs first, then returns 42
-
-// Syntax to catch ANY exception:
-try { /* ... */ }
-catch (Exception ex) // catches all managed exceptions
-{
-    Console.WriteLine($"Caught: {ex.Message}");
-}
-
-// Or bare catch (legacy — don\'t use, doesn\'t capture exception reference):
-// try { } catch { }
+// Output:
+// Task 1 failed
+// Task 2 failed
 ```
 
 <div align="right">
@@ -14091,45 +12109,91 @@ catch (Exception ex) // catches all managed exceptions
 
 ## Q. What is the difference between `System.ApplicationException` and `System.SystemException`?
 
-| | `SystemException` | `ApplicationException` |
-|-|-----------------|----------------------|
-| **Thrown by** | The CLR / .NET runtime | User / application code |
-| **Examples** | `NullReferenceException`, `IOException`, `OverflowException` | Custom exceptions (historically) |
-| **Modern guidance** | Do not catch directly — catch specific types |  **Obsolete pattern** — avoid |
-| **Recommended now** | Catch specific `SystemException` subtypes | Derive directly from `Exception` |
+`System.SystemException` is the base class for predefined exceptions thrown by the .NET runtime (CLR), whereas `System.ApplicationException` was originally intended as the base class for custom, user-defined exceptions—though Microsoft now recommends inheriting directly from `System.Exception` instead.
+
+Both classes inherit directly from `System.Exception` and do not add any new properties or methods; they exist purely to differentiate the *source* of an error in the exception hierarchy.
+
+**Difference**
+
+| Feature | `System.SystemException` | `System.ApplicationException` |
+| :--- | :--- | :--- |
+| **Origin / Thrown By** | Thrown by the .NET Common Language Runtime (CLR) and core libraries. | Intended to be thrown by user applications (non-fatal application errors). |
+| **Base Class** | `System.Exception` | `System.Exception` |
+| **Added Functionality** | None (identical members to `System.Exception`). | None (identical members to `System.Exception`). |
+| **Common Subclasses** | `NullReferenceException`, `IndexOutOfRangeException`, `DivideByZeroException`, `InvalidCastException` | Legacy custom exceptions; even some .NET classes like `TargetInvocationException` inherited from it by mistake. |
+| **Modern C# Guidance** | Do not inherit from it in your own code; catch specific subclasses instead. | **Deprecated pattern:** Do not inherit from it; derive custom exceptions directly from `System.Exception`. |
+
+**Exception Class Hierarchy**
+
+```txt
+System.Object
+    |
+System.Exception
+    |
+    |--- System.ApplicationException
+    |
+    |--- System.SystemException
+            |
+            |--- NullReferenceException
+            |
+            |--- IndexOutOfRangeException
+            |
+            |--- InvalidCastException
+            |
+            |--- DivideByZeroException
+```
+
+**Example: ApplicationException**
 
 ```cs
-//  ApplicationException was originally meant as the base for app exceptions
-// — this guidance was ABANDONED in .NET 2.0 — the pattern is now discouraged
+using System;
 
-//  Old pattern (avoid)
-// public class MyException : ApplicationException { }
-
-// … Modern pattern — derive directly from Exception
-public sealed class OrderNotFoundException(int orderId)
-    : Exception($"Order {orderId} not found.")
+class Program
 {
-    public int OrderId { get; } = orderId;
+    static void Main()
+    {
+        try
+        {
+            int age = 15;
+            if (age < 18)
+            {
+                throw new ApplicationException("Age must be 18 or above");
+            }
+        }
+        catch (ApplicationException ex)
+        {
+            Console.WriteLine(ex.Message);
+        }
+    }
 }
 
-// SystemException examples (thrown by CLR):
-try
+// Output
+// Age must be 18 or above
+```
+
+**Example: SystemException**
+
+```cs
+using System;
+
+class Program
 {
-    string? s = null;
-    _ = s!.Length;                   // NullReferenceException : SystemException
-}
-catch (NullReferenceException ex)    // specific subtype — preferred
-{
-    Console.WriteLine(ex.Message);
+    static void Main()
+    {
+        try
+        {
+            int[] numbers = { 10, 20, 30 };
+            Console.WriteLine(numbers[5]);
+        }
+        catch (SystemException ex)
+        {
+            Console.WriteLine("System Exception: " + ex.Message);
+        }
+    }
 }
 
-// Catching SystemException directly is an anti-pattern — too broad
-// catch (SystemException ex) { }  catches way too much
-
-// Bottom line:
-// - Catching 'Exception' is the correct catch-all
-// - Catching 'systemException' or 'ApplicationException' directly — avoid
-// - Derive custom exceptions from 'Exception' directly
+// Output
+// System Exception: Index was outside the bounds of the array.
 ```
 
 <div align="right">
@@ -14138,100 +12202,71 @@ catch (NullReferenceException ex)    // specific subtype — preferred
 
 ## Q. What is the difference between `StackOverflowException` and `OutOfMemoryException`?
 
-| | `StackOverflowException` | `OutOfMemoryException` |
-|-|------------------------|----------------------|
-| **Cause** | Call stack exhausted (infinite/deep recursion) | Heap exhausted — no memory for allocation |
+`StackOverflowException` occurs when the call stack is exhausted, usually because of infinite recursion or excessive nested method calls. It generally cannot be caught and causes application termination.
+
+`OutOfMemoryException` occurs when the .NET runtime cannot allocate the requested memory, commonly because of excessive memory consumption, retained references, or large allocations. It can be caught using a **try-catch** block, although safe recovery is rarely guaranteed.
+
+|Feature        | `StackOverflowException` | `OutOfMemoryException` |
+|:--------------|:------------------------|:----------------------|
+| **Definition**  |  Occurs when the call stack runs out of space. | Occurs when the runtime cannot allocate the required memory. |
+| **Memory Area** | Stack memory | Usually managed heap memory |
+| **Common Cause** | Infinite recussion or excessive nested method calls | Large object allocations, memory leaks or insufficient available memory |
 | **Recoverable** |  Not catchable (terminates process in .NET) |  Sometimes catchable but rarely recoverable |
 | **Common trigger** | Infinite recursion, very deep call chains | Large allocations, memory leaks, huge arrays |
 | **Prevention** | Add base cases, use iteration, `Span<T>` | Pool objects, use `ArrayPool`, reduce allocations |
 
+**Example 1: `StackOverflowException`**
+
 ```cs
-// StackOverflowException — infinite recursion
-// int Factorial(int n) => n == 0 ? 1 : n * Factorial(n); // BUG: missing base case
-// ’ StackOverflowException — process terminates, cannot be caught!
+using System;
 
-// Correct: proper base case
-int Factorial(int n) => n <= 1 ? 1 : n * Factorial(n - 1); // …
-
-// Better for deep recursion: iterative or explicit stack
-int FactorialIterative(int n)
+class Program
 {
-    int result = 1;
-    for (int i = 2; i <= n; i++) result *= i;
-    return result;
+    static void Main()
+    {
+        RecursiveMethod();
+    }
+
+    static void RecursiveMethod()
+    {
+        RecursiveMethod(); // Infinite recursion
+    }
 }
 
-// OutOfMemoryException — allocation failure
-try
-{
-    // Allocating 10 GB array — likely to fail
-    var huge = new byte[10L * 1024 * 1024 * 1024];
-}
-catch (OutOfMemoryException ex)
-{
-    Console.WriteLine($"OOM: {ex.Message}");
-    // Rarely recoverable — GC.Collect() + trim memory pools then retry
-}
-
-// Preventing OOM:
-// Use ArrayPool<T> for large temporary buffers
-byte[] buffer = System.Buffers.ArrayPool<byte>.Shared.Rent(1024 * 1024);
-try { /* use buffer */ }
-finally { System.Buffers.ArrayPool<byte>.Shared.Return(buffer); }
-
-// Stream large files instead of loading all into memory
-await foreach (string line in File.ReadLinesAsync("huge.csv"))
-    Console.WriteLine(line); // never loads full file
+// Output:
+// Stack overflow.
 ```
 
-<div align="right">
-    <b><a href="#table-of-contents">↥ back to top</a></b>
-</div>
-
-## Q. Name different types of errors that can occur during program execution.
-
-| Error type | When | Examples | Detectable at |
-|-----------|------|---------|--------------|
-| **Syntax error** | Build time | Missing `;`, mismatched `{}` | Compile time |
-| **Semantic error** | Build time | Wrong types, undefined variable | Compile time |
-| **Runtime exception** | Execution | `NullReferenceException`, `DivideByZeroException` | Runtime |
-| **Logic error** | Execution | Wrong algorithm, off-by-one | Testing/runtime |
-| **Stack overflow** | Execution | Infinite recursion | Runtime (fatal) |
-| **OutOfMemory** | Execution | Huge allocation, memory leak | Runtime |
-| **I/O error** | Execution | File not found, network down | Runtime |
-| **Concurrency error** | Execution | Race conditions, deadlocks | Runtime (intermittent) |
-| **Configuration error** | Startup | Missing appsettings, bad connstr | Runtime |
+**Example 2: `OutOfMemoryException`**
 
 ```cs
-// Runtime exception — NullReferenceException
-string? s = null;
-try { _ = s!.Length; }
-catch (NullReferenceException ex) { Console.WriteLine($"Runtime: {ex.Message}"); }
+using System;
+using System.Collections.Generic;
 
-// Logic error — no exception, wrong result
-int Average(int[] nums) => nums.Sum(); // BUG: forgot to divide by nums.Length
-Console.WriteLine(Average([1, 2, 3])); // 6 instead of 2 — logic error
+class Program
+{
+    static void Main()
+    {
+        try
+        {
+            List<byte[]> data = new List<byte[]>();
 
-// Arithmetic error
-try { int x = 10 / 0; }
-catch (DivideByZeroException ex) { Console.WriteLine($"DivideByZero: {ex.Message}"); }
+            while (true)
+            {
+                data.Add(new byte[1024 * 1024]); // Allocates 1 MB repeatedly
+            }
+        }
+        catch (OutOfMemoryException ex)
+        {
+            Console.WriteLine("Memory allocation failed!");
+            Console.WriteLine(ex.Message);
+        }
+    }
+}
 
-// Type conversion error
-try { int x = int.Parse("abc"); }
-catch (FormatException ex) { Console.WriteLine($"Format: {ex.Message}"); }
-
-// Index out of range
-try { var arr = new int[3]; _ = arr[5]; }
-catch (IndexOutOfRangeException ex) { Console.WriteLine($"Index: {ex.Message}"); }
-
-// Null argument
-try { string.IsNullOrEmpty(null!); } // safe here, but:
-try { ArgumentNullException.ThrowIfNull(null, "param"); }
-catch (ArgumentNullException ex) { Console.WriteLine($"NullArg: {ex.Message}"); }
-
-// I/O error
-try { File.ReadAllText("missing.txt"); }
-catch (FileNotFoundException ex) { Console.WriteLine($"File: {ex.Message}"); }
+// Output:
+// Memory allocation failed!
+// Exception of type 'System.OutOfMemoryException' was thrown.
 ```
 
 <div align="right">
@@ -14240,17 +12275,26 @@ catch (FileNotFoundException ex) { Console.WriteLine($"File: {ex.Message}"); }
 
 ## Q. Explain the difference between the `finally` block and the `Finalize` method.
 
-| | `finally` block | `Finalize` / destructor |
-|-|----------------|------------------------|
-| **Type** | Exception-handling construct | Object lifecycle method (GC) |
-| **When runs** | End of `try/catch` block (deterministic) | When GC collects object (non-deterministic) |
-| **Called by** | Developer code flow | Garbage Collector |
-| **Purpose** | Cleanup after a try block | Release unmanaged resources as a safety net |
-| **Control** | Full developer control | Non-deterministic timing |
+In C#, the **`finally` block** guarantees immediate code execution after a `try` block exits, whereas the **`Finalize` method** (written as a destructor `~ClassName()`) is used by the Garbage Collector to clean up unmanaged resources before an object is destroyed.
+
+**Key Differences**
+
+| Feature | `finally` Block | `Finalize` Method |
+| :--- | :--- | :--- |
+| **Purpose** | Ensures cleanup code runs regardless of whether an exception occurs. | Frees unmanaged resources (e.g., file handles, database connections) before object destruction. |
+| **Syntax** | A code block paired with `try` (and optionally `catch`). | Declared as a destructor using a tilde (`~ClassName()`). |
+| **Execution Timing** | **Deterministic:** Runs immediately when control leaves the `try`/`catch` block. | **Non-deterministic:** Runs at an unpredictable time determined by the Garbage Collector (GC). |
+| **Who Invokes It** | The runtime flow of the current thread. | The Garbage Collector (GC) on a dedicated finalizer thread. |
+| **Performance Impact** | Minimal overhead. | High overhead; promotes objects to an older GC generation and delays memory reclamation. |
 | **Preferred alternative** | Inherent to `try` structure | `IDisposable.Dispose` + `using` |
 
+**1. The `finally` Block**
+
+The `finally` block is part of structured exception handling. Code inside `finally` executes whether an exception is thrown, caught, or not thrown at all—even if a `return` statement is encountered inside the `try` or `catch` block.
+
+**Example:**
+
 ```cs
-// finally — deterministic cleanup, runs at end of try/catch
 void ReadFile(string path)
 {
     StreamReader? reader = null;
@@ -14269,36 +12313,48 @@ void ReadFile(string path)
         Console.WriteLine("finally: reader disposed");
     }
 }
+```
 
-// Finalize / destructor — GC safety net for unmanaged resources
-public class UnmanagedWrapper
+> **Note:** In modern C#, a `using` statement is preferred over manual `try-finally` blocks for objects implementing `IDisposable`.
+
+**2. The `Finalize` Method**
+
+The `Finalize()` method is associated with Garbage Collection (GC). It allows an object to perform cleanup before its memory is reclaimed. In C#, `Finalize` is implemented using a destructor (`~ClassName()`).
+
+**Example:**
+
+```csharp
+class Employee
 {
-    private IntPtr _handle;
-
-    public UnmanagedWrapper() => _handle = AllocateResource();
-
-    // Finalizer — called by GC if Dispose was not called
-    ~UnmanagedWrapper()
+    public Employee()
     {
-        // Safety net only — do NOT rely on timing
-        FreeResource(_handle);
-        Console.WriteLine("Finalizer ran");
+        Console.WriteLine("Constructor called");
     }
 
-    // … Implement IDisposable for deterministic cleanup
-    public void Dispose()
+    ~Employee()
     {
-        FreeResource(_handle);
-        GC.SuppressFinalize(this); // tell GC: no need to finalize
-        Console.WriteLine("Dispose called");
+        Console.WriteLine("Finalize method called");
     }
-
-    private static IntPtr AllocateResource() => new IntPtr(1);
-    private static void FreeResource(IntPtr h) { }
 }
 
-// … Always prefer using/Dispose over relying on finalizer
-using var wrapper = new UnmanagedWrapper(); // Dispose called deterministically
+class Program
+{
+    static void CreateEmployee()
+    {
+        Employee emp = new Employee();
+    }
+
+    static void Main()
+    {
+        CreateEmployee();
+        GC.Collect();
+        GC.WaitForPendingFinalizers();
+    }
+}
+
+// Output:
+// Constructor called
+// Finalize method called
 ```
 
 <div align="right">
@@ -14307,134 +12363,83 @@ using var wrapper = new UnmanagedWrapper(); // Dispose called deterministically
 
 ## Q. Can multiple catch blocks execute for a single exception in C#? What are the most commonly used exception types in .NET?
 
-**No.** Only **one** catch block executes per exception — the first matching block. Subsequent catch blocks are skipped.
+**No**, only one `catch` block can execute for a single exception in C#. The runtime evaluates catch blocks from top to bottom, runs the **first matching block**, and then skips all remaining catch blocks (proceeding directly to `finally`, if present).
+
+**Example: Ordering `catch` Blocks**
 
 ```cs
-// Only the FIRST matching catch block runs
 try
 {
-    throw new ArgumentNullException("param");
+    string text = File.ReadAllText("numbers.txt");
+    int value = int.Parse(text);
 }
-catch (ArgumentNullException ex)
+catch (FileNotFoundException ex) // 1. Most specific
 {
-    Console.WriteLine($"1st: {ex.GetType().Name}"); // … This runs
+    Console.WriteLine("File was not found.");
 }
-catch (ArgumentException ex)
+catch (IOException ex)           // 2. More general I/O error
 {
-    Console.WriteLine($"2nd: {ex.GetType().Name}"); //  NEVER reached
+    Console.WriteLine($"I/O error: {ex.Message}");
 }
-catch (Exception ex)
+catch (FormatException ex)       // 3. Unrelated specific exception
 {
-    Console.WriteLine($"3rd: {ex.GetType().Name}"); //  NEVER reached
+    Console.WriteLine("File content is not a valid number.");
 }
-
-// Correct ordering: most specific ’ most general
-try { /* ... */ }
-catch (FileNotFoundException ex) { /* most specific */ }
-catch (IOException ex)           { /* less specific */ }
-catch (Exception ex)             { /* catch-all last */ }
+catch (Exception ex)             // 4. Most general (catch-all)
+{
+    Console.WriteLine($"Unexpected error: {ex.Message}");
+}
 ```
 
 **Most commonly used exception types in .NET:**
 
+**1. Argument & State Exceptions**
+
 | Exception | Cause |
-|-----------|-------|
-| `NullReferenceException` | Accessing member of null reference |
-| `ArgumentNullException` | `null` passed where not allowed |
+| :--- | :--- |
 | `ArgumentException` | Invalid method argument |
-| `ArgumentOutOfRangeException` | Argument outside valid range |
-| `InvalidOperationException` | Object in wrong state for operation |
-| `NotSupportedException` | Operation not supported |
-| `NotImplementedException` | Method not yet implemented |
-| `IndexOutOfRangeException` | Array index out of bounds |
-| `KeyNotFoundException` | Dictionary key not found |
-| `FormatException` | String format is invalid (e.g., `int.Parse`) |
-| `OverflowException` | Arithmetic overflow in `checked` context |
-| `DivideByZeroException` | Division by zero |
-| `StackOverflowException` | Call stack exhausted |
-| `OutOfMemoryException` | Heap exhausted |
-| `IOException` | I/O operation failure |
-| `FileNotFoundException` | File not found |
-| `UnauthorizedAccessException` | No permission for operation |
-| `TimeoutException` | Operation timed out |
-| `TaskCanceledException` | Task was cancelled |
-| `OperationCanceledException` | Async operation was cancelled |
-| `HttpRequestException` | HTTP request failure |
-| `SqlException` | SQL Server error |
-| `AggregateException` | Multiple Task/Parallel exceptions |
+| `ArgumentNullException` | `null` passed where not allowed *(inherits from `ArgumentException`)* |
+| `ArgumentOutOfRangeException` | Argument outside valid range *(inherits from `ArgumentException`)* |
+| `NullReferenceException` | Accessing a member of a `null` reference |
+| `InvalidOperationException` | Object is in an invalid state for the requested operation |
+| `NotSupportedException` | Operation is not supported by the object or stream |
+| `NotImplementedException` | Method or operation is not yet implemented |
 
-<div align="right">
-    <b><a href="#table-of-contents">↥ back to top</a></b>
-</div>
+**2. Collections, Parsing & Arithmetic Exceptions**
 
-## Q. What are the different ways to handle errors in C#?
+| Exception | Cause |
+| :--- | :--- |
+| `IndexOutOfRangeException` | Array or collection index is out of bounds |
+| `KeyNotFoundException` | Specified dictionary key was not found |
+| `FormatException` | String format is invalid (e.g., `int.Parse("abc")`) |
+| `OverflowException` | Arithmetic overflow in a `checked` context |
+| `DivideByZeroException` | Integer or `decimal` division by zero |
 
-```cs
-// 1. try/catch/finally — standard structured handling
-try { ProcessOrder(order); }
-catch (OrderNotFoundException ex) { logger.LogWarning(ex, "Order not found"); }
-catch (Exception ex) { logger.LogError(ex, "Unexpected error"); throw; }
-finally { /* cleanup */ }
+**3. I/O, Security & Network Exceptions**
 
-// 2. Exception filters — when clause
-try { await CallExternalApiAsync(); }
-catch (HttpRequestException ex) when ((int?)ex.StatusCode >= 500)
-    { Console.WriteLine("Server error — retry"); }
+| Exception | Cause |
+| :--- | :--- |
+| `IOException` | General I/O operation failure |
+| `FileNotFoundException` | Attempt to access a file that does not exist *(inherits from `IOException`)* |
+| `UnauthorizedAccessException` | Operating system denies access due to permissions or an I/O error |
+| `HttpRequestException` | HTTP request failure (`System.Net.Http`) |
+| `SqlException` | SQL Server error *(from `Microsoft.Data.SqlClient` / `System.Data.SqlClient`)* |
 
-// 3. Result pattern — no exceptions for expected failures (functional style)
-public readonly record struct Result<T>(T? Value, string? Error, bool IsSuccess)
-{
-    public static Result<T> Ok(T value)    => new(value, null, true);
-    public static Result<T> Fail(string e) => new(default, e, false);
-}
+**4. Async, Parallel & Timeout Exceptions**
 
-Result<Order> result = TryGetOrder(id);
-if (result.IsSuccess) Process(result.Value!);
-else Console.WriteLine(result.Error);
+| Exception | Cause |
+| :--- | :--- |
+| `TimeoutException` | Time allotted for an operation has expired |
+| `OperationCanceledException` | Async or cooperative operation was cancelled |
+| `TaskCanceledException` | A `Task` was cancelled *(inherits from `OperationCanceledException`)* |
+| `AggregateException` | Wraps one or more exceptions thrown during `Task` or parallel execution |
 
-// 4. Nullable return / null-coalescing — for optional data
-Order? order = await _repo.FindAsync(id);
-Order resolved = order ?? Order.Default;
+**5. System & Runtime Exceptions**
 
-// 5. TryXxx pattern — like int.TryParse
-if (int.TryParse(input, out int value))
-    Console.WriteLine(value);
-else
-    Console.WriteLine("Invalid number");
-
-// 6. ArgumentException helpers (.NET 6+)
-void Process(string name, IEnumerable<int> items, int count)
-{
-    ArgumentNullException.ThrowIfNull(name);
-    ArgumentException.ThrowIfNullOrWhiteSpace(name);
-    ArgumentNullException.ThrowIfNull(items);
-    ArgumentOutOfRangeException.ThrowIfNegative(count);
-    ArgumentOutOfRangeException.ThrowIfGreaterThan(count, 1000);
-}
-
-// 7. Global handlers — last-resort logging
-AppDomain.CurrentDomain.UnhandledException += (_, e) =>
-    Console.Error.WriteLine($"Fatal: {(e.ExceptionObject as Exception)?.Message}");
-
-TaskScheduler.UnobservedTaskException += (_, e) =>
-{
-    Console.Error.WriteLine($"Unobserved: {e.Exception.Message}");
-    e.SetObserved();
-};
-
-// 8. Polly — resilience policies (retry, circuit breaker, timeout)
-// dotnet add package Polly
-// var pipeline = new ResiliencePipelineBuilder()
-//     .AddRetry(new RetryStrategyOptions { MaxRetryAttempts = 3 })
-//     .AddTimeout(TimeSpan.FromSeconds(10))
-//     .Build();
-// await pipeline.ExecuteAsync(async ct => await CallApiAsync(ct));
-
-Result<Order> TryGetOrder(int id) =>
-    id > 0 ? Result<Order>.Ok(new Order()) : Result<Order>.Fail("Invalid id");
-void Process(Order o) { }
-record Order { public static Order Default { get; } = new(); }
-```
+| Exception | Cause |
+| :--- | :--- |
+| `OutOfMemoryException` | Insufficient memory to continue execution (managed heap exhausted) |
+| `StackOverflowException` | Execution stack overflowed due to deep or infinite recursion |
 
 <div align="right">
     <b><a href="#table-of-contents">↥ back to top</a></b>
@@ -14442,80 +12447,39 @@ record Order { public static Order Default { get; } = new(); }
 
 ## Q. What are exception filters (`when` clause) in C# and how are they used?
 
-**Exception filters** (C# 6+) allow you to conditionally catch an exception only when a boolean expression evaluates to `true`. The `when` keyword attaches a filter to a `catch` block. If the filter is `false`, the exception is not caught and continues to propagate — **without unwinding the stack**, which preserves the original call stack for debugging.
+In C#, **Exception filters** (C# 6+) allow you to conditionally catch an exception only when a boolean expression evaluates to `true`. The `when` keyword attaches a filter to a `catch` block. If the filter is `false`, the exception is not caught and continues to propagate — **without unwinding the stack**, which preserves the original call stack for debugging.
+
+**Syntax:**
 
 ```cs
-//  1. Basic exception filter ———————————————————————————————————
 try
 {
-    int result = int.Parse(Console.ReadLine() ?? "");
-    Console.WriteLine(100 / result);
+    // Code that may throw
 }
-catch (FormatException ex) when (ex.Message.Contains("Input string"))
+catch (ExceptionType ex) when (booleanCondition)
 {
-    Console.WriteLine("Please enter a valid integer.");
+    // Runs only if the type matches AND booleanCondition is true
 }
-catch (DivideByZeroException) when (DateTime.Now.DayOfWeek != DayOfWeek.Sunday)
-{
-    Console.WriteLine("Division by zero on a weekday.");
-}
+```
 
-//  2. Filter on HttpStatusCode —————————————————————————————————
-static async Task FetchDataAsync(string url)
-{
-    try
-    {
-        using var client = new System.Net.Http.HttpClient();
-        var response = await client.GetAsync(url);
-        response.EnsureSuccessStatusCode();
-    }
-    catch (System.Net.Http.HttpRequestException ex)
-        when ((int?)ex.StatusCode == 404)
-    {
-        Console.WriteLine($"Resource not found: {url}");
-    }
-    catch (System.Net.Http.HttpRequestException ex)
-        when ((int?)ex.StatusCode >= 500)
-    {
-        Console.WriteLine($"Server error ({ex.StatusCode}): {url}");
-    }
-}
+**Example:**
 
-//  3. Logging filter (side-effect without catching) ————————————
-static bool Log(Exception ex)
-{
-    Console.Error.WriteLine($"[LOG] {ex.GetType().Name}: {ex.Message}");
-    return false;   //  never catch — just log and re-throw
-}
-
+```cs
 try
 {
-    throw new InvalidOperationException("Something went wrong");
+    ProcessFile(path);
 }
-catch (Exception ex) when (Log(ex))   // Log is called, returns false ’ not caught
+catch (IOException ex) when (ex.Message.Contains("access denied"))
 {
-    // Never reached
+    Console.WriteLine("Check file permissions.");
 }
-// The exception propagates with the original stack intact
-
-//  4. Multiple filters on the same exception type ———————————————
-static void ProcessOrder(int orderId)
+catch (IOException ex) when (ex.Message.Contains("not found"))
 {
-    try
-    {
-        if (orderId <= 0)
-            throw new ArgumentOutOfRangeException(nameof(orderId), orderId, "Must be > 0");
-        if (orderId > 1_000_000)
-            throw new ArgumentOutOfRangeException(nameof(orderId), orderId, "Must be <= 1 000 000");
-    }
-    catch (ArgumentOutOfRangeException ex) when (ex.ActualValue is int v && v <= 0)
-    {
-        Console.WriteLine("Order ID must be positive.");
-    }
-    catch (ArgumentOutOfRangeException ex) when (ex.ActualValue is int v && v > 1_000_000)
-    {
-        Console.WriteLine("Order ID too large.");
-    }
+    Console.WriteLine("File does not exist.");
+}
+catch (IOException)
+{
+    Console.WriteLine("Other I/O error.");
 }
 ```
 
@@ -14534,114 +12498,119 @@ static void ProcessOrder(int orderId)
 
 ## Q. What are the common built-in exception types in C# and when are they thrown?
 
-.NET defines a rich hierarchy of exception types under `System.Exception`. Understanding when each is thrown helps write targeted `catch` blocks.
+Built-in exceptions in C# are standard classes in the .NET base class library (inheriting from `System.Exception`) that the runtime or framework methods throw when specific error conditions occur.
+
+**1. Argument & Null Reference Exceptions**
+
+| Exception Type | When It Is Thrown |
+| :--- | :--- |
+| **`NullReferenceException`** | Accessing a property, method, or field on an object reference that is `null`. |
+| **`ArgumentException`** | A method receives an argument that does not meet its parameter requirements. |
+| **`ArgumentNullException`** | A `null` reference is passed to a method that does not allow `null` *(inherits from `ArgumentException`)*. |
+| **`ArgumentOutOfRangeException`** | An argument value is outside the allowed range *(inherits from `ArgumentException`)*. |
+
+**2. State & Implementation Exceptions**
+
+| Exception Type | When It Is Thrown |
+| :--- | :--- |
+| **`InvalidOperationException`** | A method call is invalid for the object\'s current state. |
+| **`NotSupportedException`** | An invoked method or operation is not supported by the object. |
+| **`NotImplementedException`** | A method or property has been declared (often as a stub) but not yet implemented. |
+| **`ObjectDisposedException`** | An operation is performed on an object after `Dispose()` has been called on it. |
+
+**3. Collections, Indexing & Casting Exceptions**
+
+| Exception Type | When It Is Thrown |
+| :--- | :--- |
+| **`IndexOutOfRangeException`** | Accessing an array or span element with an index `< 0` or `>= Length`. |
+| **`KeyNotFoundException`** | Retrieving a key from a dictionary or keyed collection that does not exist. |
+| **`InvalidCastException`** | An explicit type conversion or cast fails at runtime. |
+
+**4. Parsing & Arithmetic Exceptions**
+
+| Exception Type | When It Is Thrown |
+| :--- | :--- |
+| **`FormatException`** | Converting a string to another type fails because the format is invalid. |
+| **`DivideByZeroException`** | Dividing an integer or `decimal` value by zero. |
+| **`OverflowException`** | An arithmetic operation, cast, or conversion exceeds the target type\'s bounds in a `checked` context. |
+
+**5. I/O, Network & Security Exceptions**
+
+| Exception Type | When It Is Thrown |
+| :--- | :--- |
+| **`IOException`** | A general input/output error occurs while accessing files, directories, or streams. |
+| **`FileNotFoundException`** | Attempting to access a file on disk that does not exist *(inherits from `IOException`)*. |
+| **`UnauthorizedAccessException`** | The OS denies access due to insufficient permissions or read-only restrictions. |
+| **`HttpRequestException`** | An HTTP request made with `HttpClient` fails due to network, DNS, or server errors. |
+
+**6. Async, Parallel & Timeout Exceptions**
+
+| Exception Type | When It Is Thrown |
+| :--- | :--- |
+| **`TimeoutException`** | The time allotted for an operation expires before completion. |
+| **`OperationCanceledException`** | An asynchronous or cooperative operation is canceled via a `CancellationToken`. |
+| **`TaskCanceledException`** | A `Task` is canceled before completion *(inherits from `OperationCanceledException`)*. |
+| **`AggregateException`** | One or more exceptions occur during parallel execution (`Parallel.For`, `Task.WaitAll`). |
+
+**7. System & Runtime Exceptions**
+
+| Exception Type | When It Is Thrown |
+| :--- | :--- |
+| **`OutOfMemoryException`** | The CLR cannot allocate enough memory on the managed heap to continue. |
+| **`StackOverflowException`** | The execution stack overflows due to excessively deep or infinite recursion. |
+
+**Example:**
 
 ```cs
-//  Exception hierarchy (simplified) ———————————————————————————
-// System.Exception
-//  System.SystemException          (runtime errors)
-//     ArgumentException
-//        ArgumentNullException
-//        ArgumentOutOfRangeException
-//     InvalidOperationException
-//     NullReferenceException
-//     IndexOutOfRangeException
-//     InvalidCastException
-//     OverflowException
-//     DivideByZeroException
-//     StackOverflowException      (non-catchable)
-//     OutOfMemoryException
-//     NotImplementedException
-//     NotSupportedException
-//     TimeoutException
-//     OperationCanceledException
-//        TaskCanceledException
-//     IOException
-//         FileNotFoundException
-//         DirectoryNotFoundException
-//         EndOfStreamException
-//  System.ApplicationException    (app-level — rarely used directly)
-
-//  Demonstration of common exceptions ——————————————————————————
 // 1. ArgumentNullException
-static void Greet(string name)
+static void PrintName(string name)
 {
-    ArgumentNullException.ThrowIfNull(name);         // .NET 6+ helper
-    Console.WriteLine($"Hello, {name}!");
+    ArgumentNullException.ThrownIfNull(name);
+    Console.WriteLine(name);
 }
+PrintName(null);
 
 // 2. ArgumentOutOfRangeException
-static string GetElement(string[] arr, int i)
+int GetItem(int[] arr, int i)
 {
     ArgumentOutOfRangeException.ThrowIfNegative(i);
     ArgumentOutOfRangeException.ThrowIfGreaterThanOrEqual(i, arr.Length);
     return arr[i];
 }
 
-// 3. InvalidOperationException — wrong state
-class EmailSender
-{
-    private bool _connected;
-    public void Connect() => _connected = true;
-    public void Send(string msg)
-    {
-        if (!_connected) throw new InvalidOperationException("Call Connect() first.");
-        Console.WriteLine($"Sent: {msg}");
-    }
-}
+// 3. InvalidOperationException (wrong object state)
+var emptyList = new List<int>();
+try { emptyList.First(); }
+catch (InvalidOperationException) { Console.WriteLine("Sequence contains no elements."); }
 
-// 4. NullReferenceException — accessing null member
-string? s = null;
-try { _ = s!.Length; }
-catch (NullReferenceException) { Console.WriteLine("Null ref"); }
+// 4. NullReferenceException
+string name = null;
+Console.WriteLine(name.Length);
 
 // 5. IndexOutOfRangeException
-int[] nums = [1, 2, 3];
-try { _ = nums[5]; }
-catch (IndexOutOfRangeException ex) { Console.WriteLine(ex.Message); }
+int[] numbers = {10, 20, 30};
+
+Console.WriteLine(numbers[5]);
 
 // 6. InvalidCastException
 object obj = "hello";
-try { int n = (int)obj; }
-catch (InvalidCastException) { Console.WriteLine("Bad cast"); }
 
-// 7. OverflowException (inside checked block)
-try { int x = checked(int.MaxValue + 1); }
-catch (OverflowException) { Console.WriteLine("Arithmetic overflow"); }
+int number = (int)obj;
+
+
+// 7. OverflowException (requires checked context)
+int number = int.MaxValue;
+int result = checked(number + 1);
 
 // 8. FileNotFoundException
-try { string _ = File.ReadAllText(@"C:\missing.txt"); }
-catch (FileNotFoundException ex) { Console.WriteLine($"File not found: {ex.FileName}"); }
+try { File.ReadAllText("missing.txt"); }
+catch (FileNotFoundException) { Console.WriteLine("File not found."); }
 
 // 9. OperationCanceledException / TaskCanceledException
-using var cts = new CancellationTokenSource(millisecondsDelay: 10);
-try
-{
-    await Task.Delay(1000, cts.Token);
-}
-catch (OperationCanceledException)
-{
-    Console.WriteLine("Task cancelled.");
-}
+using var cts = new CancellationTokenSource(10);
+try { await Task.Delay(1000, cts.Token); }
+catch (OperationCanceledException) { Console.WriteLine("Task canceled."); }
 ```
-
-**Common exception types summary:**
-
-| Exception | Thrown when |
-|-----------|-------------|
-| `ArgumentNullException` | `null` passed for non-nullable parameter |
-| `ArgumentOutOfRangeException` | Value outside allowed range |
-| `InvalidOperationException` | Object in wrong state for operation |
-| `NullReferenceException` | Dereferencing a `null` object |
-| `IndexOutOfRangeException` | Array/string index out of bounds |
-| `InvalidCastException` | Invalid type cast |
-| `OverflowException` | Arithmetic overflow in `checked` context |
-| `DivideByZeroException` | Integer division by zero |
-| `FileNotFoundException` | File path does not exist |
-| `NotImplementedException` | Method body not yet written |
-| `NotSupportedException` | Operation not supported by this type |
-| `TaskCanceledException` | `CancellationToken` cancelled a `Task` |
-| `AggregateException` | One or more async/parallel task failures |
 
 <div align="right">
     <b><a href="#table-of-contents">↥ back to top</a></b>
@@ -14649,140 +12618,98 @@ catch (OperationCanceledException)
 
 ## Q. What are the best practices for exception handling in C#?
 
+Effective exception handling in C# relies on catching only the errors you can meaningfully recover from, preserving stack traces when rethrowing, and avoiding exceptions for normal program flow.
+
+**Example:**
+
 ```cs
-using System.IO;
-
-//  1. Catch only what you can handle ———————————————————————————
-//  Swallowing all exceptions hides bugs
-try { /*  */ }
-catch (Exception) { }    // silent swallow — avoid
-
-// … Catch the most specific type you can actually handle
+// 1. Catch specific exceptions (never swallow with an empty catch)
 try
 {
     string data = File.ReadAllText("config.json");
 }
 catch (FileNotFoundException)
 {
-    // Handle missing config specifically
     Console.WriteLine("Config not found — using defaults.");
 }
 
-//  2. Use `finally` or `using` for resource cleanup ————————————
-// … using — preferred for IDisposable resources
-await using var conn = new System.Data.SqlClient.SqlConnection("");
-await conn.OpenAsync();
+// 2. Use `using` for automatic IDisposable cleanup
+using var reader = new StreamReader("data.csv");
+Console.WriteLine(reader.ReadLine());
 
-//  3. Re-throw with `throw;` not `throw ex;` ———————————————————
-static void LoadData()
+// 3. Rethrow with `throw;` (not `throw ex;`) to preserve the stack trace
+try
 {
-    try { File.ReadAllText("data.csv"); }
-    catch (IOException ex)
-    {
-        //  throw ex;  — resets the stack trace
-        // … throw;     — preserves original stack trace
-        Console.Error.WriteLine($"Failed to load: {ex.Message}");
-        throw;
-    }
+    File.ReadAllText("data.csv");
+}
+catch (IOException ex)
+{
+    Console.Error.WriteLine($"I/O error: {ex.Message}");
+    throw; // Preserves original stack trace
 }
 
-//  4. Wrap low-level exceptions in meaningful ones —————————————
-public class UserRepository
+// 4. Wrap low-level exceptions with `InnerException`
+try
 {
-    public User FindById(int id)
-    {
-        try
-        {
-            // DB call 
-            throw new System.Data.SqlClient.SqlException(); // simulated
-        }
-        catch (System.Data.SqlClient.SqlException ex)
-        {
-            throw new RepositoryException($"Failed to load user {id}.", ex); // preserves inner
-        }
-    }
+    File.ReadAllText("users.json");
+}
+catch (IOException ex)
+{
+    throw new InvalidOperationException("Failed to load user data.", ex);
 }
 
-// Custom exception
-public class RepositoryException : Exception
+// 5. Use `when` filters for conditional handling
+try
 {
-    public RepositoryException(string message, Exception inner) : base(message, inner) { }
+    SendRequest();
 }
-public record User(int Id, string Name);
-
-//  5. Use exception filters for conditional handling ———————————
-try { /* network call */ }
-catch (TimeoutException ex) when (ex.Message.Contains("read"))
+catch (HttpRequestException ex) when (ex.StatusCode == System.Net.HttpStatusCode.NotFound)
 {
-    Console.WriteLine("Read timeout — retry.");
+    Console.WriteLine("Resource not found.");
 }
 
-//  6. Validate early — avoid exceptions as control flow ————————
-//  Using exceptions as flow control
-static int ParseAgeException(string s)
+// 6. Use Try* methods instead of exceptions for control flow
+int age = int.TryParse(input, out int parsed) ? parsed : -1;
+
+// 7. Log full exception details (`ex`, not just `ex.Message`) with context
+try
 {
-    try { return int.Parse(s); }
-    catch (FormatException) { return -1; }
+    ProcessOrder(orderId);
+}
+catch (Exception ex)
+{
+    Console.Error.WriteLine($"[ERROR] Order {orderId} failed: {ex}");
+    throw;
 }
 
-// … Use TryParse / guard clauses
-static int ParseAgeSafe(string s)
-    => int.TryParse(s, out int age) ? age : -1;
+// 8. Never catch fatal runtime errors (StackOverflowException, OutOfMemoryException)
+// Let the process terminate when critical runtime state is corrupted.
 
-//  7. Log exceptions with context ——————————————————————————————
-static void ProcessOrder(int orderId)
+// 9. Catch specific exceptions inside `async` methods
+async Task<string> DownloadAsync(string url)
 {
-    try { /*  */ }
-    catch (Exception ex)
-    {
-        // Log full exception (type, message, stack trace, inner)
-        Console.Error.WriteLine($"[ERROR] ProcessOrder({orderId}): {ex}");
-        throw;  // re-throw — don\'t hide the exception from callers
-    }
-}
-
-//  8. Never catch StackOverflowException / ExecutionEngineException
-// These are non-recoverable — the process must terminate.
-
-//  9. Handle async exceptions properly —————————————————————————
-static async Task<string> DownloadAsync(string url)
-{
-    using var client = new System.Net.Http.HttpClient();
+    using var client = new HttpClient();
     try
     {
         return await client.GetStringAsync(url);
     }
-    catch (System.Net.Http.HttpRequestException ex)
+    catch (HttpRequestException ex)
     {
-        Console.Error.WriteLine($"HTTP error: {ex.StatusCode} — {ex.Message}");
+        Console.Error.WriteLine($"Request failed: {ex.StatusCode}");
         return string.Empty;
     }
 }
-
-//  10. Global unhandled exception handlers —————————————————————
-// In Program.cs / top-level setup:
-AppDomain.CurrentDomain.UnhandledException += (_, e) =>
-    Console.Error.WriteLine($"Unhandled: {e.ExceptionObject}");
-
-TaskScheduler.UnobservedTaskException += (_, e) =>
-{
-    Console.Error.WriteLine($"Unobserved task: {e.Exception.Message}");
-    e.SetObserved();
-};
 ```
 
 **Best practice checklist:**
 
-| Practice | Reason |
-|----------|--------|
-| Catch specific exception types | Avoids hiding unexpected errors |
-| Never swallow exceptions silently | Bugs become invisible |
-| Use `throw;` not `throw ex;` | Preserves original stack trace |
-| Wrap with meaningful exception | Adds domain context |
-| Use `finally`/`using` for cleanup | Resources released even on failure |
-| Validate inputs early | Prevents exceptions as flow control |
-| Log full exception object | Stack trace + inner exception captured |
-| Don\'t catch non-recoverable exceptions | `StackOverflowException`, `OutOfMemoryException` |
+| Do | Don\'t |
+| :--- | :--- |
+| Order `catch` blocks from most specific to most general. | Catch `System.Exception` everywhere or leave `catch` blocks empty. |
+| Use `throw;` to preserve the original stack trace. | Use `throw ex;`, which resets the stack trace. |
+| Use `TryParse` / `TryGetValue` and null checks to prevent exceptions. | Use `try-catch` blocks for normal business logic or user input validation. |
+| Use `using` statements to dispose resources deterministically. | Throw exceptions inside a `finally` block. |
+| Throw specific types (`ArgumentException`, `InvalidOperationException`). | Throw `new Exception(...)` or `new NullReferenceException(...)`. |
 
 <div align="right">
     <b><a href="#table-of-contents">↥ back to top</a></b>
